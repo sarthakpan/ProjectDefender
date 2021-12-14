@@ -3,7 +3,7 @@ import java.util.List;
 public class mobileCombustion {
 	int facilityId, activityAmount, year;
 	String activityType, vehicleType, fuelSource, unitOfFuel;
-	DataModule ob = CSVModule.init();
+	DataModule ob = MongoModule.init();
 
 	public mobileCombustion(int year, int facilityId, String activityType, String fuelSource, String vehicleType,
 			int activityAmount, String unitOfFuel) {
@@ -20,7 +20,7 @@ public class mobileCombustion {
 		String searchResult = "";
 
 		List<List<String>> tableData = ob.getTableData(searchTableName);
-		for (int i = 1; i < tableData.size(); i++) {
+		for (int i = 0; i < tableData.size(); i++) {
 			if ((tableData.get(i).get(0).strip()).equals(searchValue)) {
 				searchResult = tableData.get(i).get(searchColumn);
 			}

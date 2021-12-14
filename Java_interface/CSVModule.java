@@ -10,13 +10,15 @@ import com.opencsv.CSVReader;
 
 public class CSVModule implements DataModule {
 
-	public static List<List<String>> readCsvFile(String fileName) throws Exception {
+	public static List<List<String>> readData(String fileName) {
 		List<List<String>> records = new ArrayList<List<String>>();
 		try (CSVReader csvReader = new CSVReader(new FileReader(fileName));) {
 			String[] values = null;
 			while ((values = csvReader.readNext()) != null) {
 				records.add(Arrays.asList(values));
 			}
+		} catch (Exception e) {
+			System.out.print("File Read Error!\n" + e);
 		}
 		return records;
 	}
@@ -58,7 +60,7 @@ public class CSVModule implements DataModule {
 		File[] fileList = getFileNames("./Data/");
 		for (File file : fileList) {
 			try {
-				temp.put(file.getName().split("[.]")[0], readCsvFile(file.getPath()));
+				temp.put(file.getName().split("[.]")[0], readData(file.getPath()));
 			} catch (Exception e) {
 				System.out.print(e);
 			}
@@ -74,10 +76,10 @@ public class CSVModule implements DataModule {
 
 		File[] fileList = ob.getFileNames("./Data/");
 		for (File file : fileList) {
-			temp.put(file.getName().split("[.]")[0], ob.readCsvFile(file.getPath()));
+			temp.put(file.getName().split("[.]")[0], ob.readData(file.getPath()));
 		}
 
-		ob.getTableNames();
-		// System.out.println(ob.getTableData("Conversions"));
+//		ob.getTableNames();
+		System.out.println(ob.getTableData("Conversions"));
 	}
 }
