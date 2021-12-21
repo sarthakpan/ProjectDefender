@@ -6,6 +6,6 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 
 import first.model.EmissionFactor;
 
-public interface emissionFactorRepository extends MongoRepository<EmissionFactor, String> {
+public interface EmissionFactorRepository extends MongoRepository<EmissionFactor, String> {
 	public List<EmissionFactor> findByVersion(String version);
 }

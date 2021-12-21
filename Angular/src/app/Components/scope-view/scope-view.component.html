@@ -1,0 +1,91 @@
+<!-- <div class="container-fluid"> -->
+  <div class="row justify-content-center">
+    <!-- <div class="col-11 col-sm-9 text-center p-0 mt-3 mb-2"> -->
+      <h2 id="heading">Emission Data</h2>
+      <div class="card card-nav-tabs px-0 pt-4 pb-0 mt-3 mb-3">
+        <div class="card-header card-header-primary">
+          <div class="nav-tabs-navigation">
+            <div class="nav-tabs-wrapper">
+              <ul
+                class="nav nav-tabs justify-content-center"
+                id="tabs"
+                data-tabs="tabs"
+              >
+                <li class="nav-item">
+                  <a
+                    class="nav-link active"
+                    href="#S1Sc{{ idx }}"
+                    data-toggle="tab"
+                    >Scope 1 - Stationary Combustion</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#S1Mc{{ idx }}" data-toggle="tab"
+                    >Scope 1 - Mobile Combustion</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#S1R{{ idx }}" data-toggle="tab"
+                    >Scope 1 - Refrigerants</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#S2Pe{{ idx }}" data-toggle="tab"
+                    >Scope 2 - Purchased Electricity</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#S3T{{ idx }}" data-toggle="tab"
+                    >Scope 3 - Transportation</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="msform">
+            <div class="tab-content text-center">
+              <div
+                class="tab-pane form-card text-center"
+                *ngFor="
+                  let item of ScopeData | keyvalue: unsorted;
+                  let i = index
+                "
+                [ngClass]="{ active: i == 0 }"
+                id="{{ item.key }}{{ idx }}"
+              >
+                <fieldset>
+                  <div class="form-card">
+                    <ng-container
+                      *ngFor="let field of item.value | keyvalue: unsorted"
+                    >
+                      <label class="fieldlabels">{{ field.key }}: </label>
+                      <input value="{{ field.value }}" disabled />
+                    </ng-container>
+                  </div>
+                </fieldset>
+                <ng-container *ngIf="!isApproved">
+                <input
+                  type="submit"
+                  name="approve"
+                  class="action-button icon"
+                  value="Approve &#xf164;"
+                  (click)="updateApprove(true)"
+                />
+                <input
+                  type="button"
+                  name="disapprove"
+                  class="action-button-previous icon"
+                  value="Disapprove &#xf165;"
+                  (click)="updateApprove(false)"
+                />
+                </ng-container>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    <!-- </div> -->
+  </div>
+<!-- </div> -->

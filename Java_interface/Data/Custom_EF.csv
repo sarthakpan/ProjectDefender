@@ -1,6 +1,0 @@
-﻿Name of custom EF,Scope,Activity Type,Source of Emission Factor,Fossil CO2,CH4,N2O,Biofuel CO2,CO2e,Unit of Emission Factors (numerator unit),Unit of Emission Factors (denominator unit)
-Example S1,Scope 1,Stationary Combustion,Company operations,5,0.1,0.05,,22.400,kg,mmBtu
-Example S3,Scope 3,Transportation,National transport website,3,0.01,0.001,,3.548,kg,mile
-Example S2,Scope 2,Purchased Electricity - Market Based,Utility provider,3,0.05,0.02,,10.210,kg,kWh
-Example S1 - Mobile,Scope 1,Mobile Combustion,Vehicle information,2,0.02,0.002,,3.096,kg,gal (US)
-Example S2 - heat,Scope 2,Heat,Heat provider,1,0.01,0.005,,2.740,kg,kWh
