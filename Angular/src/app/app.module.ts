@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
 import { AppRoutingModule } from './Services/app-routing.module';
 import { AppComponent } from './app.component';
 import { ScopeInputsComponent } from './Components/scope-inputs/scope-inputs.component';
@@ -54,9 +54,9 @@ import { ResetUsernameComponent } from './Components/reset-username/reset-userna
   imports: [
     BrowserModule,
     AppRoutingModule,
-    CommonModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    HttpClientModule 
   ],
   providers: [],
   bootstrap: [AppComponent]

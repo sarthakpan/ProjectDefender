@@ -14,4 +14,6 @@ public interface UsersRepository extends MongoRepository<Users, String> {
 	public List<Users> findByemailId(String email);
 
 	public List<Users> findBycompanyId(String companyId);
+
+	public boolean existsByemailId(String emailId);
 }

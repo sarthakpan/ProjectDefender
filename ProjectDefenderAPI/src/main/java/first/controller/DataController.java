@@ -43,7 +43,7 @@ import first.repository.UsersRepository;
 import first.service.ScopeUserDataServices;
 import first.service.UsersServices;
 
-@CrossOrigin(origins = "http://localhost:8088")
+@CrossOrigin(origins = "http://127.0.0.1:4200/")
 @RestController
 @RequestMapping("/api")
 public class DataController extends BaseController {
@@ -183,9 +183,9 @@ public class DataController extends BaseController {
 	}
 
 	@GetMapping("/validateemail")
-	public ResponseEntity getcheckEmail(@RequestParam(required = true) String emailId) {
-		List<Users> udata = UsersRepository.findByemailId(emailId);
-		if (udata.isEmpty()) {
+	public ResponseEntity checkEmail(@RequestParam(required = true) String emailId) {
+		boolean udata = UsersRepository.existsByemailId(emailId);
+		if (!udata) {
 			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Collections.singletonMap("isValid", "false"));
 		} else {
 			return ResponseEntity.status(HttpStatus.OK).body(Collections.singletonMap("isValid", "true"));

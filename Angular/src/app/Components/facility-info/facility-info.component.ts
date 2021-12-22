@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { APIService } from 'src/app/Services/api.services';
 
 @Component({
   selector: 'app-facility-info',
@@ -7,9 +8,13 @@ import { Component, OnInit } from '@angular/core';
 })
 export class FacilityInfoComponent implements OnInit {
 
-  constructor() { }
+  constructor(private api: APIService) { }
 
   ngOnInit(): void {
+    this.api.getBussiness("comp1").subscribe(data => {
+      console.log(data);
+
+    })
   }
   submit(fid:string,finfo:string,loc1:String,loc2:String,grid:String){
     alert(fid+' '+finfo+' '+loc1+' '+loc2+' '+grid)
