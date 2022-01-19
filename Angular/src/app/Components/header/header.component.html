@@ -1,108 +1,83 @@
 <!--Navbar -->
-<nav
-  class="navbar navbar-expand-lg navbar-dark sticky-top"
-  style="background-color: var(--accent-color);"
->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: var(--accent-color);">
   <a class="navbar-brand" href="#">GHG Emissions</a>
-  <button
-    class="navbar-toggler"
-    type="button"
-    data-toggle="collapse"
-    data-target="#navbarSupportedContent-555"
-    aria-controls="navbarSupportedContent-555"
-    aria-expanded="false"
-    aria-label="Toggle navigation"
-  >
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent-555"
+    aria-controls="navbarSupportedContent-555" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>
   <div class="collapse navbar-collapse" id="navbarSupportedContent-555">
     <ul class="navbar-nav mr-auto">
-      <li
-        class="nav-item"
-        [routerLink]="['/home']"
-        [routerLinkActive]="['active']"
-      >
-        <a class="nav-link" href="/home">Home </a>
+      <li class="nav-item" [routerLink]="['/home']" [routerLinkActive]="['active']">
+        <a class="nav-link" [routerLink]="['home']">Home </a>
       </li>
-      <li
-        class="nav-item"
-        [routerLink]="['/about']"
-        [routerLinkActive]="['active']"
-      >
-        <a class="nav-link" href="/about">About Us</a>
+
+      <li class="nav-item" [routerLink]="['/about']" [routerLinkActive]="['active']">
+        <a class="nav-link" [routerLink]="['about']">About Us</a>
       </li>
-      <li
-        class="nav-item"
-        [routerLink]="['/approvals']"
-        [routerLinkActive]="['active']"
-      >
-        <a class="nav-link" href="/approvals">Approvals</a>
-      </li>
-      <li class="nav-item dropdown">
-        <a
-          class="nav-link dropdown-toggle"
-          href="#"
-          id="navbarDropdownMenuLink"
-          data-toggle="dropdown"
-          aria-haspopup="true"
-          aria-expanded="false"
-        >
-          Services
-        </a>
-        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-          <a class="dropdown-item" href="/addData">Add New Emissions Data</a>
-          <a class="dropdown-item" href="/scopeView">View Scope Data</a>
-          <a class="dropdown-item" href="/scopeDashboard">Scope Dashboard</a>
-        </div>
-      </li>
+      <ng-container *ngIf="isLoggedin()">
+        <li class="nav-item" [routerLink]="['/approvals']" [routerLinkActive]="['active']">
+          <a class="nav-link" [routerLink]="['approvals']">
+            <ng-container *ngIf="isApprover(); else elseBlock">Approvals</ng-container>
+            <ng-template #elseBlock>Requests</ng-template>
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"
+            aria-haspopup="true" aria-expanded="false">
+            Company
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+            <a class="dropdown-item" [routerLink]="['customeemission']" *ngIf="isApprover()">Add Custom Emissions</a>
+            <a class="dropdown-item" [routerLink]="['inventorydata']" *ngIf="isApprover()">Add Inventory</a>
+            <a class="dropdown-item" [routerLink]="['facilityinfo']" *ngIf="isApprover()">Add Facility</a>
+            <a class="dropdown-item" [routerLink]="['businessview']">View All Parameters</a>
+          </div>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"
+            aria-haspopup="true" aria-expanded="false">
+            Services
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+            <a class="dropdown-item" [routerLink]="['addData']">Add New Emissions Data</a>
+            <a class="dropdown-item" [routerLink]="['scopeDashboard']">Scope Dashboard</a>
+          </div>
+        </li>
+      </ng-container>
     </ul>
-    <div>
+    <div *ngIf="!isLoggedin()">
       <ul class="navbar-nav ml-auto nav-flex-icons">
         <li class="nav-item">
-          <a class="nav-link waves-effect waves-light" href="/register"
-            >Register
+          <a class="nav-link waves-effect waves-light" [routerLink]="['register']">Register
             <i class="fa-solid fa-user-plus"></i>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link waves-effect waves-light" href="/login"
-            >Login
+          <a class="nav-link waves-effect waves-light" [routerLink]="['login']">Login
             <i class="fa-solid fa-arrow-right-to-bracket"></i>
           </a>
         </li>
       </ul>
     </div>
-    <div>
+    <div *ngIf="isLoggedin()">
       <ul class="navbar-nav ml-auto nav-flex-icons">
         <li class="nav-item">
-          <a class="nav-link waves-effect waves-light"
-            >1
+          <a class="nav-link waves-effect waves-light">1
             <i class="far fa-bell"></i>
             <i class="far fa-bell-exclamation"></i>
           </a>
         </li>
         <li class="nav-item avatar dropdown">
-          <a
-            class="nav-link dropdown-toggle"
-            id="navbarDropdownMenuLink-55"
-            data-toggle="dropdown"
-            aria-haspopup="true"
-            aria-expanded="false"
-          >
-            <img
-              src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
-              class="rounded-circle"
-              alt="avatar image"
-              height="30"
-            />
+          <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink-55" data-toggle="dropdown" aria-haspopup="true"
+            aria-expanded="false">
+            <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
+              class="rounded-circle" alt="avatar image" height="30" />
           </a>
-          <div
-            class="dropdown-menu dropdown-menu-lg-right dropdown-secondary"
-            aria-labelledby="navbarDropdownMenuLink-55"
-          >
-            <a class="dropdown-item" href="/profile">My Profile</a>
-            <a class="dropdown-item" href="/changepassword">Change Password</a>
-            <a class="dropdown-item" href="#">Log Out</a>
+          <div class="dropdown-menu dropdown-menu-lg-right dropdown-secondary"
+            aria-labelledby="navbarDropdownMenuLink-55">
+            <a class="dropdown-item" [routerLink]="['profile']">My Profile</a>
+            <a class="dropdown-item" [routerLink]="['changepassword']">Change Password</a>
+            <a class="dropdown-item" (click)="logout()" [routerLink]="['home']">Log Out</a>
           </div>
         </li>
       </ul>

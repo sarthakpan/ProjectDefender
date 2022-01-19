@@ -1,7 +1,5 @@
 package first.model;
 
-import java.util.List;
-
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -18,33 +16,42 @@ public class ScopeUserData {
 	private String userId;
 	@Field("companyId")
 	private String companyId;
+	@Field("timestamp")
+	private String timestamp;
+	@Field("nameOfCreator")
+	private String nameOfCreator;
 	@Field("year")
 	private String year;
 	@Field("dataset")
 	private String dataset;
 	@Field("stationaryCombustion")
-	private List<StationaryCombustionUD> stationaryCombustion;
+	private StationaryCombustionUD stationaryCombustion;
 	@Field("mobileCombustion")
-	private List<MobileCombustionUD> mobileCombustion;
+	private MobileCombustionUD mobileCombustion;
 	@Field("refrigerants")
-	private List<RefrigerantsUD> refrigerants;
+	private RefrigerantsUD refrigerants;
 	@Field("purchasedElectricity")
-	private List<PurchasedElectricityUD> purchasedElectricity;
+	private PurchasedElectricityUD purchasedElectricity;
 	@Field("transportation")
-	private List<TransportUD> transportation;
-	@Field("isApproved")
-	private String isApproved;
+	private TransportUD transportation;
+	@Field("status")
+	private String status;
+	@Field("message")
+	private String message = "";
 
 	public ScopeUserData() {
 
 	}
 
-	public ScopeUserData(String userId, String companyId, String year, String dataset,
-			List<StationaryCombustionUD> stationaryCombustion, List<MobileCombustionUD> mobileCombustion,
-			List<RefrigerantsUD> refrigerants, List<PurchasedElectricityUD> purchasedElectricity,
-			List<TransportUD> transportation, String isApproved) {
+	public ScopeUserData(String userId, String companyId, String timestamp, String nameOfCreator, String year,
+			String dataset, StationaryCombustionUD stationaryCombustion, MobileCombustionUD mobileCombustion,
+			RefrigerantsUD refrigerants, PurchasedElectricityUD purchasedElectricity, TransportUD transportation,
+			String status, String message) {
+		super();
 		this.userId = userId;
 		this.companyId = companyId;
+		this.timestamp = timestamp;
+		this.nameOfCreator = nameOfCreator;
 		this.year = year;
 		this.dataset = dataset;
 		this.stationaryCombustion = stationaryCombustion;
@@ -52,7 +59,8 @@ public class ScopeUserData {
 		this.refrigerants = refrigerants;
 		this.purchasedElectricity = purchasedElectricity;
 		this.transportation = transportation;
-		this.isApproved = isApproved;
+		this.status = status;
+		this.message = message;
 	}
 
 	public String getId() {
@@ -79,6 +87,22 @@ public class ScopeUserData {
 		this.companyId = companyId;
 	}
 
+	public String getTimestamp() {
+		return timestamp;
+	}
+
+	public void setTimestamp(String timestamp) {
+		this.timestamp = timestamp;
+	}
+
+	public String getNameOfCreator() {
+		return nameOfCreator;
+	}
+
+	public void setNameOfCreator(String nameOfCreator) {
+		this.nameOfCreator = nameOfCreator;
+	}
+
 	public String getYear() {
 		return year;
 	}
@@ -95,52 +119,60 @@ public class ScopeUserData {
 		this.dataset = dataset;
 	}
 
-	public List<StationaryCombustionUD> getStationaryCombustion() {
+	public StationaryCombustionUD getStationaryCombustion() {
 		return stationaryCombustion;
 	}
 
-	public void setStationaryCombustion(List<StationaryCombustionUD> stationaryCombustion) {
+	public void setStationaryCombustion(StationaryCombustionUD stationaryCombustion) {
 		this.stationaryCombustion = stationaryCombustion;
 	}
 
-	public List<MobileCombustionUD> getMobileCombustion() {
+	public MobileCombustionUD getMobileCombustion() {
 		return mobileCombustion;
 	}
 
-	public void setMobileCombustion(List<MobileCombustionUD> mobileCombustion) {
+	public void setMobileCombustion(MobileCombustionUD mobileCombustion) {
 		this.mobileCombustion = mobileCombustion;
 	}
 
-	public List<RefrigerantsUD> getRefrigerants() {
+	public RefrigerantsUD getRefrigerants() {
 		return refrigerants;
 	}
 
-	public void setRefrigerants(List<RefrigerantsUD> refrigerants) {
+	public void setRefrigerants(RefrigerantsUD refrigerants) {
 		this.refrigerants = refrigerants;
 	}
 
-	public List<PurchasedElectricityUD> getPurchasedElectricity() {
+	public PurchasedElectricityUD getPurchasedElectricity() {
 		return purchasedElectricity;
 	}
 
-	public void setPurchasedElectricity(List<PurchasedElectricityUD> purchasedElectricity) {
+	public void setPurchasedElectricity(PurchasedElectricityUD purchasedElectricity) {
 		this.purchasedElectricity = purchasedElectricity;
 	}
 
-	public List<TransportUD> getTransportation() {
+	public TransportUD getTransportation() {
 		return transportation;
 	}
 
-	public void setTransportation(List<TransportUD> transportation) {
+	public void setTransportation(TransportUD transportation) {
 		this.transportation = transportation;
 	}
 
-	public String getIsApproved() {
-		return isApproved;
+	public String getStatus() {
+		return status;
 	}
 
-	public void setIsApproved(String isApproved) {
-		this.isApproved = isApproved;
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public String getMessage() {
+		return message;
+	}
+
+	public void setMessage(String message) {
+		this.message = message;
 	}
 
 	public static class StationaryCombustionUD {
@@ -439,9 +471,9 @@ public class ScopeUserData {
 
 		@Override
 		public String toString() {
-			return description + " $$ " + facilityId + " $$ " + actType + " $$ " + fuelSource + " $$ " + vehicleType
-					+ " $$ " + actAmt + " $$ " + unit + " $$ " + co2 + " $$ " + ch4 + " $$ " + n2o + " $$ " + co2e
-					+ " $$ " + biofuelCo2 + " $$ " + efCo2e;
+			return facilityId + " $$ " + actType + " $$ " + fuelSource + " $$ " + vehicleType + " $$ " + actAmt + " $$ "
+					+ unit + " $$ " + co2 + " $$ " + ch4 + " $$ " + n2o + " $$ " + co2e + " $$ " + biofuelCo2 + " $$ "
+					+ efCo2e + " $$ " + description;
 		}
 
 	}
@@ -977,9 +1009,9 @@ public class ScopeUserData {
 
 		@Override
 		public String toString() {
-			return description + " $$ " + category + " $$ " + efDataset + " $$ " + modeTransport + " $$ " + activityType
-					+ " $$ " + vehicleType + " $$ " + amtActType + " $$ " + unit + " $$ " + co2 + " $$ " + ch4 + " $$ "
-					+ n2o + " $$ " + co2e + " $$ " + biofuelCo2 + " $$ " + efCo2e;
+			return category + " $$ " + efDataset + " $$ " + modeTransport + " $$ " + activityType + " $$ " + vehicleType
+					+ " $$ " + amtActType + " $$ " + unit + " $$ " + co2 + " $$ " + ch4 + " $$ " + n2o + " $$ " + co2e
+					+ " $$ " + biofuelCo2 + " $$ " + efCo2e + " $$ " + description;
 		}
 	}
 }

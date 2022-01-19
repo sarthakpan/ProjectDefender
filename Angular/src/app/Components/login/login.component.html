@@ -9,23 +9,13 @@
               <label class="fieldlabels">Email:</label>
               <input type="email" name="email" placeholder="Email" #email />
               <label class="fieldlabels">Password:</label>
-              <input
-                type="password"
-                name="password"
-                placeholder="Password"
-                #password
-              />
+              <input type="password" name="password" placeholder="Password" #password />
             </div>
-            <input
-              type="button"
-              name="login"
-              class="action-button icon"
-              value="Login"
-              (click)="submit(email.value, password.value)"
-            />
+            <p *ngIf="isInvalid" class="text-danger">Invalid email or password!</p>
+            <input type="button" name="login" class="action-button icon" value="Login"
+              (click)="submit(email.value, password.value)" />
             <div id="register-link" class="text-left">
-              <a href="/forgetuser" class="text-info">Forget Username?</a><br />
-              <a href="/forgetpassword" class="text-info">Forget Password?</a>
+              <a [routerLink]="'/forgetpassword'" class="text-info">Forget Password?</a>
             </div>
           </fieldset>
           <p></p>

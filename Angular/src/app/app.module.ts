@@ -15,7 +15,7 @@ import { RegisterComponent } from './Components/register/register.component';
 import { LoginComponent } from './Components/login/login.component';
 import { ScopeViewComponent } from './Components/scope-view/scope-view.component';
 import { ScopeDashboardComponent } from './Components/scope-dashboard/scope-dashboard.component';
-import { SearchFilterPipe } from './Services/search-filter.pipe';
+import { FilterPipe, SearchFilterPipe } from './Services/search-filter.pipe';
 import { ChangePasswordComponent } from './Components/change-password/change-password.component';
 import { CustomEmissionComponent } from './Components/custom-emission/custom-emission.component';
 import { FacilityInfoComponent } from './Components/facility-info/facility-info.component';
@@ -25,6 +25,11 @@ import { InventorDataComponent } from './Components/inventor-data/inventor-data.
 import { ProfileComponent } from './Components/profile/profile.component';
 import { ResetPasswordComponent } from './Components/reset-password/reset-password.component';
 import { ResetUsernameComponent } from './Components/reset-username/reset-username.component';
+import { GlobalsService } from './Services/globals.service';
+import { AuthGuardService, LoggedInAuthGuard } from './Services/auth-guard.service';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+import { BusinessViewComponent } from './Components/business-view/business-view.component';
+import { NgxEchartsModule } from 'ngx-echarts';
 
 @NgModule({
   declarations: [
@@ -49,16 +54,22 @@ import { ResetUsernameComponent } from './Components/reset-username/reset-userna
     ProfileComponent,
     ResetPasswordComponent,
     ResetUsernameComponent,
-    SearchFilterPipe
+    SearchFilterPipe,
+    FilterPipe,
+    BusinessViewComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
     ReactiveFormsModule,
-    HttpClientModule 
+    HttpClientModule,
+    SweetAlert2Module.forRoot(),
+    NgxEchartsModule.forRoot({
+      echarts: () => import('echarts')
+    })
   ],
-  providers: [],
+  providers: [AuthGuardService, LoggedInAuthGuard],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -1,36 +1,26 @@
 <div class="container-fluid">
-    <div class="row justify-content-center">
-      <div class="text-center p-0 mt-3 mb-2 col-md-4 col-sm-6">
-        <div class="card px-0 pt-4 pb-0 mt-3 mb-3">
-          <h2 id="heading">Reset Username</h2>
-          <form id="msform">
-            <fieldset>
-              <div class="form-card">
-                <label class="fieldlabels">OTP Code:</label>
-                <input
-                  type="password"
-                  name="OTP"
-                  placeholder="******"
-                  #otp
-                /><br>
-                <label class="fieldlabels">New User Name:</label>
-                <input
-                  type="text"
-                  name="username"
-                  placeholder="User Name"
-                  #username
-                /><br>
-                <button  type="button"
-                name="reset"
-                class="action-button icon"
-                value="Reset"
-                (click)="reset(otp.value,username.value)">RESET</button>
-                <p *ngIf="isInvalidOtp" class="text-danger">*Invalid OTP, Remaining Attempts:{{3-otpCounter}}</p>
-              </div>
-            </fieldset>
-          </form>
-        </div>
+  <div class="row justify-content-center">
+    <div class="text-center p-0 mt-3 mb-2 col-md-4 col-sm-6">
+      <div class="card px-0 pt-4 pb-0 mt-3 mb-3">
+        <h2 id="heading">Reset Username</h2>
+        <form id="msform">
+          <fieldset>
+            <div class="form-card">
+              <label class="fieldlabels">OTP Code:</label>
+              <input type="password" name="OTP" placeholder="******" #otp /><br />
+              <label class="fieldlabels">New User Name:</label>
+              <input type="text" name="username" placeholder="User Name" #username /><br />
+              <button type="button" name="reset" class="action-button icon" value="Reset"
+                (click)="reset(otp.value, username.value)">
+                RESET
+              </button>
+              <p *ngIf="isInvalidOtp" class="text-danger">
+                *Invalid OTP, Remaining Attempts:{{ 3 - otpCounter }}
+              </p>
+            </div>
+          </fieldset>
+        </form>
       </div>
     </div>
-    </div>
-
+  </div>
+</div>

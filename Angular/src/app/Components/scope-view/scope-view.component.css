@@ -110,7 +110,7 @@ small {
   background-color: #000000;
 }
 .icon {
-    font-family: Arial, FontAwesome;
+  font-family: Arial, FontAwesome;
 }
 .container .title {
   color: #3c4858;
@@ -216,4 +216,47 @@ div.card .card-header-primary {
 }
 .nav .nav-item {
   position: relative;
+}
+
+#msform .action-button-pending {
+  width: 150px;
+  background: rgb(255, 187, 0);
+  font-weight: bold;
+  color: white;
+  border: 0 none;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 10px 5px;
+  margin: 10px 0px 10px 5px;
+  margin-right: 10px;
+  /* float:inherit; */
+}
+
+#msform .action-button-pending:hover,
+#msform .action-button-pending:focus {
+  background-color: rgb(160, 104, 0);
+}
+
+#msform .action-button-edit {
+  width: 150px;
+  background: rgb(32, 189, 181);
+  font-weight: bold;
+  color: white;
+  border: 0 none;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 10px 5px;
+  margin: 10px 0px 10px 5px;
+  margin-right: 10px;
+  /* float:inherit; */
+}
+
+#msform .action-button-edit:hover,
+#msform .action-button-edit:focus {
+  background-color: rgb(22, 109, 104);
+}
+
+.form-row>.col, .form-row>[class*=col-] {
+    padding-right: 25px;
+    padding-left: 25px;
 }

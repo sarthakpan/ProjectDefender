@@ -15,7 +15,6 @@ import first.model.EmissionFactor.PurchasedElectricityEF;
 import first.model.EmissionFactor.RefrigerantsEF;
 import first.model.EmissionFactor.StationaryCombustionEF;
 import first.model.EmissionFactor.TransportEF;
-import first.model.ScopeUserData;
 
 public class BaseController {
 	static List<EmissionFactor> efData;
@@ -23,9 +22,17 @@ public class BaseController {
 //	static List<Dropdown> dropdownData;
 	static List<Conversions> conversionsData;
 //	static List<Users> userData;
-	static List<ScopeUserData> sudData;
+//	static List<ScopeUserData> sudData;
 
-	public List<List<String>> getTableData(String tableName) {
+	public Business getBusinessByCompany(String companyId) {
+		for (Business each : businessData) {
+			if (each.getCompanyId().equals(companyId))
+				return each;
+		}
+		return new Business();
+	}
+
+	public List<List<String>> getTableData(String tableName, String companyId) {
 		List<List<String>> records = new ArrayList<List<String>>();
 		if (tableName.equals("Mobile Combustion")) {
 			List<MobileCombustionEF> mcData = efData.get(0).getMobileCombustion();
@@ -64,22 +71,23 @@ public class BaseController {
 
 			}
 
-		} else if (tableName.equals("Facility")) {
-			List<FacilityInformation> fData = businessData.get(0).getFacilityInformation();
-			for (FacilityInformation each : fData) {
-				List<String> list = new ArrayList<>();
-				Collections.addAll(list, each.getFacilityID(), each.getGridRegion());
-				records.add(list);
-
-			}
-		} else if (tableName.equals("Custom_EF")) {
-			List<CustomEmissionFactors> cData = businessData.get(0).getCustomEmissionFactors();
-			for (CustomEmissionFactors each : cData) {
-				List<String> list = Arrays.asList(each.toString().split("\\s*\\$\\$\\s*"));
-				records.add(list);
-			}
 		} else {
-			System.out.print("\n\nTable Not Found: " + tableName + "\n\n");
+			if (tableName.equals("Facility")) {
+				List<FacilityInformation> fData = getBusinessByCompany(companyId).getFacilityInformation();
+				for (FacilityInformation each : fData) {
+					List<String> list = new ArrayList<>();
+					Collections.addAll(list, each.getFacilityID(), each.getGridRegion());
+					records.add(list);
+				}
+			} else if (tableName.equals("Custom_EF")) {
+				List<CustomEmissionFactors> cData = getBusinessByCompany(companyId).getCustomEmissionFactors();
+				for (CustomEmissionFactors each : cData) {
+					List<String> list = Arrays.asList(each.toString().split("\\s*\\$\\$\\s*"));
+					records.add(list);
+				}
+			} else {
+				System.out.print("\n\nTable Not Found: " + tableName + "\n\n");
+			}
 		}
 		return records;
 

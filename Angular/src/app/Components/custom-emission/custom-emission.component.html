@@ -1,108 +1,71 @@
 <div class="container-fluid">
-    <div class="row justify-content-center">
-      <div class="col-11 col-sm-9 text-center p-0 mt-3 mb-2">
-        <div class="card px-0 pt-4 pb-0 mt-3 mb-3">
-          <h2 id="heading">Custom Emission Form</h2>
-          
-          <form id="msform">
-            <!-- fieldsets -->
-            <fieldset>
-              <div class="form-card">
-                
-                <label class="fieldlabels">Name of Custom Emission Factor: * </label>
-                <input
-                  type="text"
-                  name="cef"
-                  
-                  placeholder="Name of Custom Emission Factor"
-                  #cef
-                />
-                <label class="fieldlabels">Scope: *</label>
-                <input
-                  type="text"
-                  name="scope" 
-                   placeholder="Scope"
-                  #scope
-                />
-                <label class="fieldlabels">Activity Type: *</label>
-                <input
-                  type="text"
-                  name="activity type"
-                  placeholder="Activity Type"
-                  #at
-                />
-                <label class="fieldlabels">Source of Emission Factor: *</label>
-                <input
-                  type="text"
-                  name="sef"
-                  placeholder="Source of Emission Factor"
-                  #sef
-                />
-                <label class="fieldlabels">Fossil CO2: *</label>
-                <input
-                  type="number"
-                  name="fossile co2"
-                  placeholder="Fossil CO2"
-                  #fco2
-                />
-                <label class="fieldlabels">CH4: *</label>
-                <input
-                  type="number"
-                  name="CH4"
-                  placeholder="CH4"
-                  #CH4
-                />
-                <label class="fieldlabels">N2O: *</label>
-                <input
-                  type="number"
-                  name="N2O"
-                  placeholder="N2O"
-                  #N2O
-                />
-                <label class="fieldlabels">Bio Fuel CO2: *</label>
-                <input
-                  type="number"
-                  name="bfCO2"
-                  placeholder="Bio Fuel CO2"
-                  #bfCO2
-                />
-                <label class="fieldlabels">CO2e: *</label>
-                <input
-                  type="number"
-                  name="CO2e"
-                  placeholder="CO2e"
-                  #CO2e
-                />
-                <label class="fieldlabels">Unit of Emission Factors(Numerator): *</label>
-                <input
-                  type="text"
-                  name="nunit"
-                  placeholder="Unit of Emission Factors(Numerator)"
-                  #nunit
-                />
-                <label class="fieldlabels">Unit of Emission Factors(Denomirator): *</label>
-                <input
-                  type="text"
-                  name="dunit"
-                  placeholder="Unit of Emission Factors(Denomirator)"
-                  #dunit
-                />
-                
-                
-              </div>
-              <input
-              type="button"
-              name="submit"
-              class="action-button icon"
-              value="Submit"
-              (click)="submit()"
-             
-            />
-             </fieldset>
-            
-          </form>
-        </div>
+  <div class="row justify-content-center">
+    <div class="col-11 col-sm-9 text-center p-0 mt-3 mb-2">
+      <div class="card px-0 pt-4 pb-0 mt-3 mb-3">
+        <h2 id="heading">Custom Emission Form</h2>
+        <form id="msform" [formGroup]="CustomEfForm">
+          <!-- fieldsets -->
+          <fieldset>
+            <div class="form-card">
+              <label class="fieldlabels">Name of Custom Emission Factor: * </label>
+              <input type="text" placeholder="Name of Custom Emission Factor" formControlName="name" />
+              <label class="fieldlabels">Scope: *</label>
+              <select formControlName="facilscopeityInfo">
+                <option *ngFor="let item of dropdowns?.scope" [value]="item.scopeType">
+                  {{ item.scopeType }}
+                </option>
+              </select>
+              <label class="fieldlabels">Activity Type: *</label>
+              <select formControlName="activityType">
+                <option
+                  *ngFor="let item of dropdowns?.scope|filter :'scopeType':CustomEfForm.get('facilscopeityInfo')?.value:'scopeCategory'"
+                  [value]="item">
+                  {{ item }}
+                </option>
+              </select>
+              <label class="fieldlabels">Source of Emission Factor: *</label>
+              <input type="text" placeholder="Source of Emission Factor" formControlName="source" />
+              <label class="fieldlabels">Fossil CO2: *</label>
+              <input type="text" placeholder="Fossil CO2" formControlName="fossilCo2" />
+              <label class="fieldlabels">CH4: *</label>
+              <input type="text" placeholder="CH4" formControlName="ch4" />
+              <label class="fieldlabels">N2O: *</label>
+              <input type="text" placeholder="N2O" formControlName="n2o" />
+              <label class="fieldlabels">Bio Fuel CO2: *</label>
+              <input type="text" placeholder="Bio Fuel CO2" formControlName="biofuelCo2" />
+              <label class="fieldlabels">CO2e: *</label>
+              <input type="text" placeholder="CO2e" formControlName="co2e" />
+              <label class="fieldlabels">Unit of Emission Factors(Numerator): *</label>
+              <select formControlName="numeratorUnit">
+                <option *ngFor="let item of dropdowns?.customNumeratorUnit" [value]="item">
+                  {{ item }}
+                </option>
+              </select>
+              <label class="fieldlabels">Unit of Emission Factors(Denomirator): *</label>
+              <select formControlName="denominatorUnit" [ngSwitch]="CustomEfForm.get('activityType')?.value">
+                <ng-container *ngSwitchCase="'Mobile Combustion'">
+                  <option *ngFor="let item of dropdowns?.fuelConsumptionUnits" [value]="item">
+                    {{ item }}
+                  </option>
+                </ng-container>
+                <ng-container *ngSwitchCase="'Transportation'">
+                  <option *ngFor="let item of dropdowns?.s3Units" [value]="item">
+                    {{ item }}
+                  </option>
+                </ng-container>
+                <ng-container *ngSwitchDefault>
+                  <option *ngFor="let item of dropdowns?.energyUnits" [value]="item">
+                    {{ item }}
+                  </option>
+                </ng-container>
+              </select>
+              <label class="fieldlabels">Note: *</label>
+              <input type="text" placeholder="Note" formControlName="notes" />
+            </div>
+            <input type="button" name="submit" class="action-button icon" value="Submit" (click)="submit()" />
+          </fieldset>
+        </form>
       </div>
     </div>
   </div>
-  
+</div>

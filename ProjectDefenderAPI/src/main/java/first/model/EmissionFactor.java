@@ -85,7 +85,7 @@ public class EmissionFactor {
 		@Field("n2oFactor")
 		private double n2oFactor;
 		@Field("biofuel")
-		private String biofuel = "";
+		private String biofuel = "0";
 		@Field("ar4")
 		private double ar4;
 		@Field("ar5")

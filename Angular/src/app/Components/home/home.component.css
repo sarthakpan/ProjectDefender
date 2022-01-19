@@ -1,0 +1,11 @@
+.w-100 {
+  width: 100% !important;
+  height: 100vh;
+}
+
+.carousel-caption {
+  transform: translateY(-50%);
+  bottom: initial;
+  top: 50%;
+  font-size: 200;
+}

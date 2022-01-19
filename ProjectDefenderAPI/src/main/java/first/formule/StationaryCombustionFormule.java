@@ -6,19 +6,21 @@ import first.controller.BaseController;
 
 public class StationaryCombustionFormule {
 	int amountOfFuel;
-	String customEmissionFactors, fuel, units;
+	String customEmissionFactors, fuel, units, companyId;
 	BaseController ob = new BaseController();
 
-	public StationaryCombustionFormule(String customEmissionFactors, String fuel, int amountOfFuel, String units) {
+	public StationaryCombustionFormule(String customEmissionFactors, String fuel, int amountOfFuel, String units,
+			String companyId) {
 		this.customEmissionFactors = customEmissionFactors;
 		this.fuel = fuel;
 		this.amountOfFuel = amountOfFuel;
 		this.units = units;
+		this.companyId = companyId;
 	}
 
 	public String search(String searchTableName, String searchValue, int searchColumn) {
 		String searchResult = "";
-		List<List<String>> tableData = ob.getTableData(searchTableName);
+		List<List<String>> tableData = ob.getTableData(searchTableName, companyId);
 		for (int i = 0; i < tableData.size(); i++) {
 			if ((tableData.get(i).get(0).strip()).equals(searchValue)) {
 				searchResult = tableData.get(i).get(searchColumn);
@@ -37,7 +39,7 @@ public class StationaryCombustionFormule {
 		float conversionValue = 0;
 		double calculatedValue = 0.0;
 		String conversionUnit = "";
-		if (customEmissionFactors.equals("No")) {
+		if (customEmissionFactors.equals("false")) {
 			factorvalue = Float.parseFloat(search("Stationary Combustion", fuel, factorColumn));
 			conversionUnit = search("Stationary Combustion", fuel, 8) + "_to_" + units;
 			conversionValue = Float.parseFloat(search("Conversions", conversionUnit, 3));
@@ -45,7 +47,7 @@ public class StationaryCombustionFormule {
 			if (factorColumn == 3 || factorColumn == 4) {
 				calculatedValue = calculatedValue / 1000;
 			}
-		} else if (customEmissionFactors.equals("Yes")) {
+		} else if (customEmissionFactors.equals("true")) {
 			factorvalue = Float.parseFloat(search("Custom_EF", fuel, factorColumn + 2));
 			conversionUnit = search("Custom_EF", fuel, 9) + "_to_kg";
 			conversionValue = Float.parseFloat(search("Conversions", conversionUnit, 3));
@@ -84,7 +86,7 @@ public class StationaryCombustionFormule {
 
 	public double efFactor(String dataset) {
 		double ef = 0;
-		if (customEmissionFactors.equals("No")) {
+		if (customEmissionFactors.equals("false")) {
 			if (dataset.equals("2014 IPCC Fifth Assessment")) {
 				ef = Double.parseDouble(search("Stationary Combustion", fuel, 7));
 			} else {

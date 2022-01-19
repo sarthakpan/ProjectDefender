@@ -11,7 +11,7 @@ export class FooterComponent implements OnInit {
 
   ngOnInit(): void {
   }
-  onSubmit(email:string){
+  onSubmit(email: string) {
     alert(email);
   }
 

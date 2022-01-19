@@ -1,13 +1,24 @@
 package first.controller;
 
+import java.math.BigDecimal;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Random;
 
+import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,6 +28,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import first.formule.MobileCombustionFormule;
 import first.formule.PurchasedFormule;
@@ -27,6 +41,7 @@ import first.model.Business;
 import first.model.Business.CustomEmissionFactors;
 import first.model.Business.FacilityInformation;
 import first.model.Business.InventoryData;
+import first.model.Company;
 import first.model.Dropdown;
 import first.model.EmissionFactor.RefrigerantsEF;
 import first.model.ScopeUserData;
@@ -37,6 +52,7 @@ import first.model.ScopeUserData.StationaryCombustionUD;
 import first.model.ScopeUserData.TransportUD;
 import first.model.Users;
 import first.repository.BusinessRepository;
+import first.repository.CompanyRepository;
 import first.repository.DropdownRepository;
 import first.repository.ScopeUserDataRepository;
 import first.repository.UsersRepository;
@@ -63,6 +79,28 @@ public class DataController extends BaseController {
 	ScopeUserDataRepository ScopeUserDataRepository;
 	@Autowired
 	DropdownRepository DropdownRepository;
+	@Autowired
+	CompanyRepository CompanyRepository;
+	@Autowired
+	private JavaMailSender emailSender;
+
+	public void sendEmail(String to, String resetcode) {
+		SimpleMailMessage message = new SimpleMailMessage();
+		message.setFrom("sarthakpannew@gmail.com");
+		message.setTo(to);
+		message.setSubject("Password Reset Code");
+		String body = "Hello,\n\n" + "You have requested to reset your password.\n" + "OTP to change your password: "
+				+ resetcode + "\n\n"
+				+ "Ignore this email if you do remember your password, or you have not made the request.";
+		message.setText(body);
+		emailSender.send(message);
+	}
+
+	public String generateOTP() {
+		Random random = new Random();
+		String otp = String.valueOf(100000 + random.nextInt(900000));
+		return otp;
+	}
 
 	@GetMapping("/test")
 	public ResponseEntity<String> test() {
@@ -72,11 +110,11 @@ public class DataController extends BaseController {
 	@GetMapping("/business")
 	public ResponseEntity<List<Business>> getAllBusiness(@RequestParam(required = false) String companyId) {
 		try {
-			businessData = new ArrayList<Business>();
+			List<Business> businessData = new ArrayList<Business>();
 			if (companyId == null)
 				BusinessRepository.findAll().forEach(businessData::add);
 			else
-				BusinessRepository.findByCompanyId(companyId).forEach(businessData::add);
+				businessData.add(BusinessRepository.findByCompanyId(companyId));
 
 			if (businessData.isEmpty()) {
 				return new ResponseEntity<>(HttpStatus.NO_CONTENT);
@@ -92,52 +130,52 @@ public class DataController extends BaseController {
 	@PutMapping("/business/inventorydata/{companyId}")
 	public ResponseEntity<Business> updateInventory(@PathVariable("companyId") String companyId,
 			@RequestBody InventoryData reqData) {
-		List<Business> bdata = BusinessRepository.findByCompanyId(companyId);
+		Business bData = BusinessRepository.findByCompanyId(companyId);
 
-		if (bdata.isEmpty()) {
-			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-		} else {
-			Business B = bdata.get(0);
-			List<InventoryData> I = B.getInventoryData();
-			I.add(reqData);
-			B.setInventoryData(I);
-			BusinessRepository.save(B);
-			return new ResponseEntity<>(HttpStatus.OK);
+		List<InventoryData> iData = bData.getInventoryData();
+		if (iData == null) {
+			iData = new ArrayList<InventoryData>();
 		}
+		iData.add(reqData);
+		bData.setInventoryData(iData);
+		BusinessRepository.save(bData);
+		businessData.clear();
+		BusinessRepository.findAll().forEach(businessData::add);
+		return new ResponseEntity<>(HttpStatus.OK);
 	}
 
 	@PutMapping("/business/facilityinfo/{companyId}")
 	public ResponseEntity<Business> updateFacilityInfo(@PathVariable("companyId") String companyId,
 			@RequestBody FacilityInformation reqData) {
-		List<Business> bdata = BusinessRepository.findByCompanyId(companyId);
+		Business bData = BusinessRepository.findByCompanyId(companyId);
 
-		if (bdata.isEmpty()) {
-			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-		} else {
-			Business B = bdata.get(0);
-			List<FacilityInformation> I = B.getFacilityInformation();
-			I.add(reqData);
-			B.setFacilityInformation(I);
-			BusinessRepository.save(B);
-			return new ResponseEntity<>(HttpStatus.OK);
+		List<FacilityInformation> fData = bData.getFacilityInformation();
+		if (fData == null) {
+			fData = new ArrayList<FacilityInformation>();
 		}
+		fData.add(reqData);
+		bData.setFacilityInformation(fData);
+		BusinessRepository.save(bData);
+		businessData.clear();
+		BusinessRepository.findAll().forEach(businessData::add);
+		return new ResponseEntity<>(HttpStatus.OK);
 	}
 
 	@PutMapping("/business/customef/{companyId}")
 	public ResponseEntity<Business> updateCustomeEF(@PathVariable("companyId") String companyId,
 			@RequestBody CustomEmissionFactors reqData) {
-		List<Business> bdata = BusinessRepository.findByCompanyId(companyId);
+		Business bData = BusinessRepository.findByCompanyId(companyId);
 
-		if (bdata.isEmpty()) {
-			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-		} else {
-			Business B = bdata.get(0);
-			List<CustomEmissionFactors> I = B.getCustomEmissionFactors();
-			I.add(reqData);
-			B.setCustomEmissionFactors(I);
-			BusinessRepository.save(B);
-			return new ResponseEntity<>(HttpStatus.OK);
+		List<CustomEmissionFactors> cData = bData.getCustomEmissionFactors();
+		if (cData == null) {
+			cData = new ArrayList<CustomEmissionFactors>();
 		}
+		cData.add(reqData);
+		bData.setCustomEmissionFactors(cData);
+		BusinessRepository.save(bData);
+		businessData.clear();
+		BusinessRepository.findAll().forEach(businessData::add);
+		return new ResponseEntity<>(HttpStatus.OK);
 	}
 
 	@GetMapping("/user")
@@ -148,16 +186,17 @@ public class DataController extends BaseController {
 			if (userId == null && companyId == null)
 				UsersRepository.findAll().forEach(userData::add);
 			else if (userId != null && companyId == null)
-				UsersRepository.findByuserId(userId).forEach(userData::add);
+				userData.add(UsersRepository.findById(userId).get());
 			else if (userId == null && companyId != null)
 				UsersRepository.findBycompanyId(companyId).forEach(userData::add);
 
 			else {
-				for (Users var : UsersRepository.findByuserId(userId)) {
-					if ((var.getCompanyId()).equals(companyId)) {
-						userData.add(var);
-					}
-				}
+				userData.add(UsersRepository.findByIdAndCompanyId(userId, companyId));
+//				for (Users var : UsersRepository.findById(userId)) {
+//					if ((var.getCompanyId()).equals(companyId)) {
+//						userData.add(var);
+//					}
+//				}
 			}
 
 			if (userData.isEmpty()) {
@@ -171,13 +210,32 @@ public class DataController extends BaseController {
 		}
 	}
 
+	@GetMapping("/login")
+	public ResponseEntity<Object> validateLogin(@RequestParam(required = true) String emailId,
+			@RequestParam(required = true) String password) {
+		try {
+			Users user = UsersRepository.findByEmailIdAndPassword(emailId, password);
+
+			if (user == null) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+			} else {
+				return new ResponseEntity<>(user, HttpStatus.OK);
+			}
+		} catch (Exception e) {
+			System.out.print("Error!" + e);
+			return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+
 	// cache businessData on user login with userid passed
 	// BusinessRepository.findByCompanyId(companyId).forEach(businessData::add);
 	@PostMapping("/user")
-	public ResponseEntity<Users> addUser(@RequestBody Users user) {
+	public ResponseEntity<Object> addUser(@RequestBody Users user) {
 		if (user.getCompanyId() != null && user.getEmailId() != null && user.getPassword() != null) {
+			if (UsersRepository.existsByemailId(user.getEmailId()))
+				return ResponseEntity.status(HttpStatus.CONFLICT).body("emailid");
 			usersServices.addUser(user);
-			return ResponseEntity.status(HttpStatus.CREATED).build();
+			return new ResponseEntity<Object>(user, HttpStatus.CREATED);
 		}
 		return ResponseEntity.status(HttpStatus.PARTIAL_CONTENT).build();
 	}
@@ -186,9 +244,11 @@ public class DataController extends BaseController {
 	public ResponseEntity checkEmail(@RequestParam(required = true) String emailId) {
 		boolean udata = UsersRepository.existsByemailId(emailId);
 		if (!udata) {
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Collections.singletonMap("isValid", "false"));
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
 		} else {
-			return ResponseEntity.status(HttpStatus.OK).body(Collections.singletonMap("isValid", "true"));
+			String otp = generateOTP();
+			sendEmail(emailId, otp);
+			return ResponseEntity.status(HttpStatus.OK).body(Collections.singletonMap("Otp", otp));
 		}
 	}
 
@@ -202,34 +262,54 @@ public class DataController extends BaseController {
 			Users u = udata.get(0);
 			u.setPassword(password);
 			UsersRepository.save(u);
-			return new ResponseEntity<>(HttpStatus.OK);
+			return new ResponseEntity<>(u, HttpStatus.OK);
 		}
 	}
 
-	@PutMapping("/resetusername")
-	public ResponseEntity resetusername(@RequestParam(required = true) String emailId,
-			@RequestParam(required = true) String userName) {
+	@PutMapping("/changepassword")
+	public ResponseEntity getresetpassword(@RequestParam(required = true) String emailId,
+			@RequestBody Map<String, String> passData) {
 		List<Users> udata = UsersRepository.findByemailId(emailId);
 		if (udata.isEmpty()) {
 			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 		} else {
 			Users u = udata.get(0);
-			u.setUserName(userName);
-			UsersRepository.save(u);
-			return new ResponseEntity<>(HttpStatus.OK);
+			if (u.getPassword().equals(passData.get("oldpassword"))) {
+				u.setPassword(passData.get("newpassword"));
+				UsersRepository.save(u);
+				return ResponseEntity.status(HttpStatus.OK).body(Collections.singletonMap("status", "true"));
+			} else {
+				return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Collections.singletonMap("status", "false"));
+			}
 		}
 	}
 
-	@PutMapping("/updatestatus")
-	public ResponseEntity setisApproved(@RequestParam(required = true) String companyId) {
-		List<ScopeUserData> sdata = ScopeUserDataRepository.findBycompanyId(companyId);
+//	@PutMapping("/resetusername")
+//	public ResponseEntity resetusername(@RequestParam(required = true) String emailId,
+//			@RequestParam(required = true) String userName) {
+//		List<Users> udata = UsersRepository.findByemailId(emailId);
+//		if (udata.isEmpty()) {
+//			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+//		} else {
+//			Users u = udata.get(0);
+//			u.setUserName(userName);
+//			UsersRepository.save(u);
+//			return new ResponseEntity<>(HttpStatus.OK);
+//		}
+//	}
+
+	@PutMapping("/scopeuserdata")
+	public ResponseEntity setisApproved(@RequestParam(required = true) String Id,
+			@RequestBody Map<String, Object> reqData) {
+		Optional<ScopeUserData> sdata = ScopeUserDataRepository.findById(Id);
 		if (sdata.isEmpty()) {
-			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
 		} else {
-			ScopeUserData s = sdata.get(0);
-			s.setIsApproved("Yes");
+			ScopeUserData s = sdata.get();
+			s.setStatus((String) reqData.get("status"));
+			s.setMessage((String) reqData.get("message"));
 			ScopeUserDataRepository.save(s);
-			return new ResponseEntity<>(HttpStatus.OK);
+			return ResponseEntity.status(HttpStatus.OK).build();
 		}
 
 	}
@@ -238,7 +318,7 @@ public class DataController extends BaseController {
 	public ResponseEntity<List<ScopeUserData>> getAllScopeUserData(@RequestParam(required = false) String userId,
 			@RequestParam(required = false) String CompanyId) {
 		try {
-			sudData = new ArrayList<ScopeUserData>();
+			List<ScopeUserData> sudData = new ArrayList<ScopeUserData>();
 			if (userId == null && CompanyId == null)
 				ScopeUserDataRepository.findAll().forEach(sudData::add);
 			else if (userId != null && CompanyId == null)
@@ -273,80 +353,223 @@ public class DataController extends BaseController {
 		return Float.parseFloat(s);
 	}
 
+	public static String toString(double s) {
+		return BigDecimal.valueOf(s).toPlainString();
+	}
+
 	@PostMapping("/scopeuserdata")
 	public ResponseEntity<ScopeUserData> addScopedata(@RequestBody ScopeUserData data) throws Exception {
+		double co2Factor, ch4Factor, n2oFactor;
+		String companyId = data.getCompanyId();
+		MobileCombustionUD mobileData = data.getMobileCombustion();
+		if (mobileData.getFacilityId() != null && !mobileData.getFacilityId().equals("")) {
+			MobileCombustionFormule mobj = new MobileCombustionFormule(mobileData.getActType(),
+					mobileData.getFuelSource(), mobileData.getVehicleType(), toInt(mobileData.getActAmt()),
+					mobileData.getUnit(), companyId);
+			co2Factor = mobj.co2Factor();
+			ch4Factor = mobj.ch4Factor();
+			n2oFactor = mobj.n2oFactor();
+			mobileData.setCo2(toString(co2Factor));
+			mobileData.setCh4(toString(ch4Factor));
+			mobileData.setN2o(toString(n2oFactor));
+			mobileData.setBiofuelCo2(toString(mobj.bioCo2Factor()));
+			mobileData.setCo2e(toString(mobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+			mobileData.setEfCo2e(toString(mobj.efFactor(data.getDataset())));
+//			System.out.println(mobileData.toString());
+		} else {
+			mobileData = new MobileCombustionUD();
+		}
 
-		MobileCombustionUD mobileData = data.getMobileCombustion().get(0);
-		MobileCombustionFormule mobj = new MobileCombustionFormule(mobileData.getActType(), mobileData.getFuelSource(),
-				mobileData.getVehicleType(), toInt(mobileData.getActAmt()), mobileData.getUnit());
-		double co2Factor = mobj.co2Factor();
-		double ch4Factor = mobj.ch4Factor();
-		double n2oFactor = mobj.n2oFactor();
-		mobileData.setCo2(String.valueOf(co2Factor));
-		mobileData.setCh4(String.valueOf(ch4Factor));
-		mobileData.setN2o(String.valueOf(n2oFactor));
-		mobileData.setBiofuelCo2(String.valueOf(mobj.bioCo2Factor()));
-		mobileData.setCo2e(String.valueOf(mobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
-		mobileData.setEfCo2e(String.valueOf(mobj.efFactor(data.getDataset())));
-//		System.out.println(mobileData.toString());
+		StationaryCombustionUD stationaryData = data.getStationaryCombustion();
+		if (stationaryData.getFacilityId() != null && !stationaryData.getFacilityId().equals("")) {
+			StationaryCombustionFormule sobj = new StationaryCombustionFormule(stationaryData.getCustomEF(),
+					stationaryData.getFuel(), toInt(stationaryData.getAmtFuel()), stationaryData.getUnits(), companyId);
+			co2Factor = sobj.co2Factor();
+			ch4Factor = sobj.ch4Factor();
+			n2oFactor = sobj.n2oFactor();
+			stationaryData.setCo2(toString(co2Factor));
+			stationaryData.setCh4(toString(ch4Factor));
+			stationaryData.setN2o(toString(n2oFactor));
+			stationaryData.setCo2e(toString(sobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+			stationaryData.setBiofuelCo2(toString(sobj.bioCo2Factor()));
+			stationaryData.setEfCo2e(toString(sobj.efFactor(data.getDataset())));
+//			System.out.println(stationaryData.toString());
+		} else {
+			stationaryData = new StationaryCombustionUD();
+		}
 
-		StationaryCombustionUD stationaryData = data.getStationaryCombustion().get(0);
-		StationaryCombustionFormule sobj = new StationaryCombustionFormule(stationaryData.getCustomEF(),
-				stationaryData.getFuel(), toInt(stationaryData.getAmtFuel()), stationaryData.getUnits());
-		co2Factor = sobj.co2Factor();
-		ch4Factor = sobj.ch4Factor();
-		n2oFactor = sobj.n2oFactor();
-		stationaryData.setCo2(String.valueOf(co2Factor));
-		stationaryData.setCh4(String.valueOf(ch4Factor));
-		stationaryData.setN2o(String.valueOf(n2oFactor));
-		stationaryData.setCo2e(String.valueOf(sobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
-		stationaryData.setBiofuelCo2(String.valueOf(sobj.bioCo2Factor()));
-		stationaryData.setEfCo2e(String.valueOf(sobj.efFactor(data.getDataset())));
-//		System.out.println(stationaryData.toString());
+		TransportUD transportData = data.getTransportation();
+		if (transportData.getCategory() != null && !transportData.getCategory().equals("")) {
+			TransportationFormule tobj = new TransportationFormule(toInt(transportData.getAmtActType()),
+					transportData.getEfDataset(), transportData.getActivityType(), transportData.getVehicleType(),
+					transportData.getUnit(), companyId);
+			co2Factor = tobj.co2Factor();
+			ch4Factor = tobj.ch4Factor();
+			n2oFactor = tobj.n2oFactor();
+			transportData.setCo2(toString(co2Factor));
+			transportData.setCh4(toString(ch4Factor));
+			transportData.setN2o(toString(n2oFactor));
+			transportData.setCo2e(toString(tobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+			transportData.setBiofuelCo2(toString(tobj.bioCo2Factor()));
+			transportData.setEfCo2e(toString(tobj.efFactor(data.getDataset())));
+//			System.out.println(transportData.toString());
+		} else {
+			transportData = new TransportUD();
+		}
 
-		TransportUD transportData = data.getTransportation().get(0);
-		TransportationFormule tobj = new TransportationFormule(toInt(transportData.getAmtActType()),
-				transportData.getEfDataset(), transportData.getActivityType(), transportData.getVehicleType(),
-				transportData.getUnit());
-		co2Factor = tobj.co2Factor();
-		ch4Factor = tobj.ch4Factor();
-		n2oFactor = tobj.n2oFactor();
-		transportData.setCo2(String.valueOf(co2Factor));
-		transportData.setCh4(String.valueOf(ch4Factor));
-		transportData.setN2o(String.valueOf(n2oFactor));
-		transportData.setBiofuelCo2(String.valueOf(tobj.bioCo2Factor()));
-		transportData.setEfCo2e(String.valueOf(tobj.efFactor(data.getDataset())));
-//		System.out.println(transportData.toString());
+		PurchasedElectricityUD purchasedData = data.getPurchasedElectricity();
+		if (purchasedData.getFacilityId() != null && !purchasedData.getFacilityId().equals("")) {
+			PurchasedFormule pobj = new PurchasedFormule(toInt(purchasedData.getFacilityId()),
+					toInt(purchasedData.getAmtElecConsumption()), purchasedData.getUnits(), purchasedData.getCalcAppr(),
+					purchasedData.getTypeEF(), purchasedData.getCustomEF(), companyId);
+			co2Factor = pobj.co2Factor();
+			ch4Factor = pobj.ch4Factor();
+			n2oFactor = pobj.n2oFactor();
+			purchasedData.setCo2(toString(co2Factor));
+			purchasedData.setCh4(toString(ch4Factor));
+			purchasedData.setN2o(toString(n2oFactor));
+			purchasedData.setCo2e(toString(pobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+			purchasedData.setEfCo2e(toString(pobj.purchased_EF(data.getDataset())));
+//			System.out.println(purchasedData.toString());
+		} else {
+			purchasedData = new PurchasedElectricityUD();
+		}
 
-		PurchasedElectricityUD purchasedData = data.getPurchasedElectricity().get(0);
-		PurchasedFormule pobj = new PurchasedFormule(toInt(purchasedData.getFacilityId()),
-				toInt(purchasedData.getAmtElecConsumption()), purchasedData.getUnits(), purchasedData.getCalcAppr(),
-				purchasedData.getTypeEF(), purchasedData.getCustomEF());
-		purchasedData.setCo2(String.valueOf(pobj.co2Factor()));
-		purchasedData.setCh4(String.valueOf(pobj.ch4Factor()));
-		purchasedData.setN2o(String.valueOf(pobj.n2oFactor()));
-//		System.out.println(purchasedData.toString());
+		RefrigerantsUD refrigerantData = data.getRefrigerants();
+		if (refrigerantData.getFacilityId() != null && !refrigerantData.getFacilityId().equals("")) {
+			RefrigerantsFormule robj = new RefrigerantsFormule(toFloat(refrigerantData.getRefInvtryBgnYear()),
+					toFloat(refrigerantData.getRefInvtryEndYear()), toFloat(refrigerantData.getRefPurchased()),
+					toFloat(refrigerantData.getRefReturnedByUsers()),
+					toFloat(refrigerantData.getRefReturnedRecycling()),
+					toFloat(refrigerantData.getRefChargedEquipment()), toFloat(refrigerantData.getRefDelivered()),
+					toFloat(refrigerantData.getRefReturnedProducers()), toFloat(refrigerantData.getRefSentRecycling()),
+					toFloat(refrigerantData.getRefSentDestruction()), refrigerantData.getRefUsed(),
+					toFloat(refrigerantData.getNameplateCap()), toFloat(refrigerantData.getParticalCharge()),
+					toFloat(refrigerantData.getFullCharge()), companyId);
+			refrigerantData.setCo2Equivalent(String.valueOf(robj.factorCalculate()));
+			refrigerantData.setRefChargedEquipmentZ(String.valueOf(robj.refCharged()));
+//			System.out.println(refrigerantData.toString());
+		} else {
+			refrigerantData = new RefrigerantsUD();
+		}
 
-		RefrigerantsUD refrigerantData = data.getRefrigerants().get(0);
-		RefrigerantsFormule robj = new RefrigerantsFormule(toFloat(refrigerantData.getRefInvtryBgnYear()),
-				toFloat(refrigerantData.getRefInvtryEndYear()), toFloat(refrigerantData.getRefPurchased()),
-				toFloat(refrigerantData.getRefReturnedByUsers()), toFloat(refrigerantData.getRefReturnedRecycling()),
-				toFloat(refrigerantData.getRefChargedEquipment()), toFloat(refrigerantData.getRefDelivered()),
-				toFloat(refrigerantData.getRefReturnedProducers()), toFloat(refrigerantData.getRefSentRecycling()),
-				toFloat(refrigerantData.getRefSentDestruction()), refrigerantData.getRefUsed(),
-				toFloat(refrigerantData.getNameplateCap()), toFloat(refrigerantData.getParticalCharge()),
-				toFloat(refrigerantData.getFullCharge()));
-		refrigerantData.setCo2Equivalent(String.valueOf(robj.factorCalculate()));
-		refrigerantData.setRefChargedEquipmentZ(String.valueOf(robj.refCharged()));
-//		System.out.println(refrigerantData.toString());
-
-		ScopeUserData sudobj = new ScopeUserData(data.getUserId(), data.getCompanyId(), data.getYear(),
-				data.getDataset(), Arrays.asList(stationaryData), Arrays.asList(mobileData),
-				Arrays.asList(refrigerantData), Arrays.asList(purchasedData), Arrays.asList(transportData),
-				data.getIsApproved());
+		ScopeUserData sudobj = new ScopeUserData(data.getUserId(), data.getCompanyId(), data.getTimestamp(),
+				data.getNameOfCreator(), data.getYear(), data.getDataset(), stationaryData, mobileData, refrigerantData,
+				purchasedData, transportData, data.getStatus(), data.getMessage());
 		scopeServices.addScopeUserData(sudobj);
 
 		return ResponseEntity.status(HttpStatus.CREATED).build();
+
+	}
+
+	@PutMapping("/scopeuserdataupdate")
+	public ResponseEntity<ScopeUserData> updateScopedata(@RequestParam(required = true) String Id,
+			@RequestBody ScopeUserData data) throws Exception {
+		double co2Factor, ch4Factor, n2oFactor;
+		String companyId = data.getCompanyId();
+		MobileCombustionUD mobileData = data.getMobileCombustion();
+		if (!mobileData.getFacilityId().equals("0")) {
+			MobileCombustionFormule mobj = new MobileCombustionFormule(mobileData.getActType(),
+					mobileData.getFuelSource(), mobileData.getVehicleType(), toInt(mobileData.getActAmt()),
+					mobileData.getUnit(), companyId);
+			co2Factor = mobj.co2Factor();
+			ch4Factor = mobj.ch4Factor();
+			n2oFactor = mobj.n2oFactor();
+			mobileData.setCo2(toString(co2Factor));
+			mobileData.setCh4(toString(ch4Factor));
+			mobileData.setN2o(toString(n2oFactor));
+			mobileData.setBiofuelCo2(toString(mobj.bioCo2Factor()));
+			mobileData.setCo2e(toString(mobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+			mobileData.setEfCo2e(toString(mobj.efFactor(data.getDataset())));
+//			System.out.println(mobileData.toString());
+		} else {
+			mobileData = new MobileCombustionUD();
+		}
+
+		StationaryCombustionUD stationaryData = data.getStationaryCombustion();
+		if (!stationaryData.getFacilityId().equals("0")) {
+			StationaryCombustionFormule sobj = new StationaryCombustionFormule(stationaryData.getCustomEF(),
+					stationaryData.getFuel(), toInt(stationaryData.getAmtFuel()), stationaryData.getUnits(), companyId);
+			co2Factor = sobj.co2Factor();
+			ch4Factor = sobj.ch4Factor();
+			n2oFactor = sobj.n2oFactor();
+			stationaryData.setCo2(toString(co2Factor));
+			stationaryData.setCh4(toString(ch4Factor));
+			stationaryData.setN2o(toString(n2oFactor));
+			stationaryData.setCo2e(toString(sobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+			stationaryData.setBiofuelCo2(toString(sobj.bioCo2Factor()));
+			stationaryData.setEfCo2e(toString(sobj.efFactor(data.getDataset())));
+//			System.out.println(stationaryData.toString());
+		} else {
+			stationaryData = new StationaryCombustionUD();
+		}
+
+		TransportUD transportData = data.getTransportation();
+		if (!transportData.getCategory().equals("")) {
+			TransportationFormule tobj = new TransportationFormule(toInt(transportData.getAmtActType()),
+					transportData.getEfDataset(), transportData.getActivityType(), transportData.getVehicleType(),
+					transportData.getUnit(), companyId);
+			co2Factor = tobj.co2Factor();
+			ch4Factor = tobj.ch4Factor();
+			n2oFactor = tobj.n2oFactor();
+			transportData.setCo2(toString(co2Factor));
+			transportData.setCh4(toString(ch4Factor));
+			transportData.setN2o(toString(n2oFactor));
+			transportData.setCo2e(toString(tobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+			transportData.setBiofuelCo2(toString(tobj.bioCo2Factor()));
+			transportData.setEfCo2e(toString(tobj.efFactor(data.getDataset())));
+//			System.out.println(transportData.toString());
+		} else {
+			transportData = new TransportUD();
+		}
+
+		PurchasedElectricityUD purchasedData = data.getPurchasedElectricity();
+		if (!purchasedData.getFacilityId().equals("0")) {
+			PurchasedFormule pobj = new PurchasedFormule(toInt(purchasedData.getFacilityId()),
+					toInt(purchasedData.getAmtElecConsumption()), purchasedData.getUnits(), purchasedData.getCalcAppr(),
+					purchasedData.getTypeEF(), purchasedData.getCustomEF(), companyId);
+			co2Factor = pobj.co2Factor();
+			ch4Factor = pobj.ch4Factor();
+			n2oFactor = pobj.n2oFactor();
+			purchasedData.setCo2(toString(co2Factor));
+			purchasedData.setCh4(toString(ch4Factor));
+			purchasedData.setN2o(toString(n2oFactor));
+			purchasedData.setCo2e(toString(pobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+			purchasedData.setEfCo2e(toString(pobj.purchased_EF(data.getDataset())));
+//			System.out.println(purchasedData.toString());
+		} else {
+			purchasedData = new PurchasedElectricityUD();
+		}
+
+		RefrigerantsUD refrigerantData = data.getRefrigerants();
+		if (!refrigerantData.getFacilityId().equals("0")) {
+			RefrigerantsFormule robj = new RefrigerantsFormule(toFloat(refrigerantData.getRefInvtryBgnYear()),
+					toFloat(refrigerantData.getRefInvtryEndYear()), toFloat(refrigerantData.getRefPurchased()),
+					toFloat(refrigerantData.getRefReturnedByUsers()),
+					toFloat(refrigerantData.getRefReturnedRecycling()),
+					toFloat(refrigerantData.getRefChargedEquipment()), toFloat(refrigerantData.getRefDelivered()),
+					toFloat(refrigerantData.getRefReturnedProducers()), toFloat(refrigerantData.getRefSentRecycling()),
+					toFloat(refrigerantData.getRefSentDestruction()), refrigerantData.getRefUsed(),
+					toFloat(refrigerantData.getNameplateCap()), toFloat(refrigerantData.getParticalCharge()),
+					toFloat(refrigerantData.getFullCharge()), companyId);
+			refrigerantData.setCo2Equivalent(String.valueOf(robj.factorCalculate()));
+			refrigerantData.setRefChargedEquipmentZ(String.valueOf(robj.refCharged()));
+//		System.out.println(refrigerantData.toString());
+		} else {
+			refrigerantData = new RefrigerantsUD();
+		}
+
+		ScopeUserData sudobj = new ScopeUserData(data.getUserId(), data.getCompanyId(), data.getTimestamp(),
+				data.getNameOfCreator(), data.getYear(), data.getDataset(), stationaryData, mobileData, refrigerantData,
+				purchasedData, transportData, data.getStatus(), data.getMessage());
+
+		if (ScopeUserDataRepository.findById(Id).isEmpty()) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+		} else {
+			sudobj.setId(Id);
+			ScopeUserDataRepository.save(sudobj);
+			return ResponseEntity.status(HttpStatus.OK).build();
+		}
 
 	}
 
@@ -372,5 +595,131 @@ public class DataController extends BaseController {
 			System.out.print("Error!" + e);
 			return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
+	}
+
+	@GetMapping("/company")
+	public ResponseEntity<List<Company>> getCompany() {
+		try {
+			List<Company> companyData = new ArrayList<Company>();
+
+			CompanyRepository.findAll().forEach(companyData::add);
+
+			if (companyData.isEmpty()) {
+				return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+			}
+
+			return new ResponseEntity<>(companyData, HttpStatus.OK);
+		} catch (Exception e) {
+			System.out.print("Error!" + e);
+			return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+
+	@GetMapping("/summary")
+	public ResponseEntity<Map<String, Object>> getSummary(@RequestParam(required = true) String companyId) {
+		Map<String, Object> value = scopeServices.summary(companyId);
+		return new ResponseEntity<Map<String, Object>>(value, HttpStatus.OK);
+	}
+
+	@Value("${upload.path}")
+	private String uploadPath;
+
+	@PostMapping("/upload")
+	public ResponseEntity handleFileUpload(@RequestParam("body") String body,
+			@RequestParam("file") MultipartFile file) {
+		Path root = Paths.get(uploadPath);
+		Map<String, Object> map = null;
+		ObjectMapper mapper = new ObjectMapper();
+		DataFormatter df = new DataFormatter();
+		ScopeUserData data = new ScopeUserData();
+
+		try {
+			map = mapper.readValue(body, Map.class);
+			XSSFWorkbook wb = new XSSFWorkbook(file.getInputStream());
+			XSSFSheet sheet = wb.getSheetAt(0);
+
+			data.setId((String) map.get("userId"));
+			data.setCompanyId((String) map.get("companyId"));
+			data.setTimestamp((String) map.get("timestamp"));
+			data.setNameOfCreator((String) map.get("nameOfCreator"));
+			data.setStatus((String) map.get("status"));
+			data.setMessage((String) map.get("message"));
+
+//			for (Row row : sheet) {
+//				String key = df.formatCellValue(row.getCell(0));
+//				String value = df.formatCellValue(row.getCell(1));
+//				System.out.println(key + " " + value);
+//			}
+
+			data.setYear(df.formatCellValue(sheet.getRow(0).getCell(1)));
+			data.setDataset(df.formatCellValue(sheet.getRow(1).getCell(1)));
+
+			StationaryCombustionUD scData = new StationaryCombustionUD();
+			scData.setFacilityId(df.formatCellValue(sheet.getRow(3).getCell(1)));
+			scData.setCustomEF(df.formatCellValue(sheet.getRow(4).getCell(1)));
+			scData.setFuel(df.formatCellValue(sheet.getRow(5).getCell(1)));
+			scData.setAmtFuel(df.formatCellValue(sheet.getRow(6).getCell(1)));
+			scData.setUnits(df.formatCellValue(sheet.getRow(7).getCell(1)));
+			data.setStationaryCombustion(scData);
+
+			MobileCombustionUD mcData = new MobileCombustionUD();
+			mcData.setFacilityId(df.formatCellValue(sheet.getRow(9).getCell(1)));
+			mcData.setActType(df.formatCellValue(sheet.getRow(10).getCell(1)));
+			mcData.setFuelSource(df.formatCellValue(sheet.getRow(11).getCell(1)));
+			mcData.setVehicleType(df.formatCellValue(sheet.getRow(12).getCell(1)));
+			mcData.setActAmt(df.formatCellValue(sheet.getRow(13).getCell(1)));
+			mcData.setUnit(df.formatCellValue(sheet.getRow(14).getCell(1)));
+			mcData.setDescription(df.formatCellValue(sheet.getRow(15).getCell(1)));
+			data.setMobileCombustion(mcData);
+
+			RefrigerantsUD rData = new RefrigerantsUD();
+			rData.setFacilityId(df.formatCellValue(sheet.getRow(17).getCell(1)));
+			rData.setTypeACandRefEquip(df.formatCellValue(sheet.getRow(18).getCell(1)));
+			rData.setRefUsed(df.formatCellValue(sheet.getRow(19).getCell(1)));
+			rData.setRefInvtryBgnYear(df.formatCellValue(sheet.getRow(20).getCell(1)));
+			rData.setRefInvtryEndYear(df.formatCellValue(sheet.getRow(21).getCell(1)));
+			rData.setRefPurchased(df.formatCellValue(sheet.getRow(22).getCell(1)));
+			rData.setRefReturnedByUsers(df.formatCellValue(sheet.getRow(23).getCell(1)));
+			rData.setRefReturnedRecycling(df.formatCellValue(sheet.getRow(24).getCell(1)));
+			rData.setRefChargedEquipment(df.formatCellValue(sheet.getRow(25).getCell(1)));
+			rData.setRefDelivered(df.formatCellValue(sheet.getRow(26).getCell(1)));
+			rData.setRefReturnedProducers(df.formatCellValue(sheet.getRow(27).getCell(1)));
+			rData.setRefSentRecycling(df.formatCellValue(sheet.getRow(28).getCell(1)));
+			rData.setRefSentDestruction(df.formatCellValue(sheet.getRow(29).getCell(1)));
+			rData.setNameplateCap(df.formatCellValue(sheet.getRow(30).getCell(1)));
+			rData.setParticalCharge(df.formatCellValue(sheet.getRow(31).getCell(1)));
+			rData.setFullCharge(df.formatCellValue(sheet.getRow(32).getCell(1)));
+			data.setRefrigerants(rData);
+
+			PurchasedElectricityUD pData = new PurchasedElectricityUD();
+			pData.setFacilityId(df.formatCellValue(sheet.getRow(34).getCell(1)));
+			pData.setCalcAppr(df.formatCellValue(sheet.getRow(35).getCell(1)));
+			pData.setTypeEF(df.formatCellValue(sheet.getRow(36).getCell(1)));
+			pData.setCustomEF(df.formatCellValue(sheet.getRow(37).getCell(1)));
+			pData.setAmtElecConsumption(df.formatCellValue(sheet.getRow(38).getCell(1)));
+			pData.setUnits(df.formatCellValue(sheet.getRow(39).getCell(1)));
+			data.setPurchasedElectricity(pData);
+
+			TransportUD tData = new TransportUD();
+			tData.setCategory(df.formatCellValue(sheet.getRow(41).getCell(1)));
+			tData.setEfDataset(df.formatCellValue(sheet.getRow(42).getCell(1)));
+			tData.setModeTransport(df.formatCellValue(sheet.getRow(43).getCell(1)));
+			tData.setActivityType(df.formatCellValue(sheet.getRow(44).getCell(1)));
+			tData.setVehicleType(df.formatCellValue(sheet.getRow(45).getCell(1)));
+			tData.setAmtActType(df.formatCellValue(sheet.getRow(46).getCell(1)));
+			tData.setUnit(df.formatCellValue(sheet.getRow(47).getCell(1)));
+			tData.setDescription(df.formatCellValue(sheet.getRow(48).getCell(1)));
+			data.setTransportation(tData);
+
+			addScopedata(data);
+//			Files.copy(file.getInputStream(), root.resolve(file.getOriginalFilename()));
+
+//			System.out.println(file.getOriginalFilename());
+			return ResponseEntity.status(HttpStatus.OK).build();
+		} catch (Exception e) {
+			System.out.println(e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+		}
+
 	}
 }

@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { APIService } from 'src/app/Services/api.services';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-forget-password',
@@ -7,12 +10,30 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ForgetPasswordComponent implements OnInit {
 
-  constructor() { }
+  constructor(private router: Router, private api: APIService) { }
 
   ngOnInit(): void {
   }
-  confirm(email:string){
-    alert("OTP is sent to "+email);
+  isInvalid = false;
+  timerInterval: any
+  confirm(email: string) {
+    Swal.fire({
+      title: 'Alert',
+      html: "Validating your email " + email,
+      timer: 5000,
+      timerProgressBar: true,
+      didOpen: () => {
+        Swal.showLoading(),
+          this.api.getValidateEmail(email).subscribe(res => {
+            this.router.navigateByUrl('/resetpassword', { state: { "Otp": res['Otp'], "emailId": email } });
+            Swal.fire('OTP', 'Otp is sent to ' + email)
+          }, error => { this.isInvalid = true })
+      },
+      willClose: () => {
+        clearInterval(this.timerInterval)
+      }
+    })
+
   }
 
 }

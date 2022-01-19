@@ -6,22 +6,23 @@ import first.controller.BaseController;
 
 public class TransportationFormule {
 	int amountOfActivityType;
-	String emissionFactorDataset, activityType, vehicleType, units;
+	String emissionFactorDataset, activityType, vehicleType, units, companyId;
 	BaseController ob = new BaseController();
 
 	public TransportationFormule(int amountOfActivityType, String emissionFactorDataset, String activityType,
-			String vehicleType, String units) {
+			String vehicleType, String units, String companyId) {
 		this.amountOfActivityType = amountOfActivityType;
 		this.emissionFactorDataset = emissionFactorDataset;
 		this.activityType = activityType;
 		this.vehicleType = vehicleType;
 		this.units = units;
+		this.companyId = companyId;
 	}
 
 	public String search(String searchTableName, String searchValue, int searchColumn) {
 		String searchResult = "";
 
-		List<List<String>> tableData = ob.getTableData(searchTableName);
+		List<List<String>> tableData = ob.getTableData(searchTableName, companyId);
 		for (int i = 0; i < tableData.size(); i++) {
 			if ((tableData.get(i).get(0).strip()).equals(searchValue)) {
 				searchResult = tableData.get(i).get(searchColumn);

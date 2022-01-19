@@ -8,9 +8,9 @@ describe('FacilityInfoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FacilityInfoComponent ]
+      declarations: [FacilityInfoComponent]
     })
-    .compileComponents();
+      .compileComponents();
   });
 
   beforeEach(() => {

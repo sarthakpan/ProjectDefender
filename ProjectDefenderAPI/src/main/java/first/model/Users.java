@@ -12,10 +12,8 @@ public class Users {
 	@JsonSerialize(using = ToStringSerializer.class)
 	@Id
 	private String id;
-	@Field("userId")
-	private String userId;
-	@Field("userName")
-	private String userName;
+	@Field("name")
+	private String name;
 	@Field("companyName")
 	private String companyName;
 	@Field("companyId")
@@ -41,20 +39,12 @@ public class Users {
 		this.id = id;
 	}
 
-	public String getUserId() {
-		return userId;
+	public String getName() {
+		return name;
 	}
 
-	public void setUserId(String userId) {
-		this.userId = userId;
-	}
-
-	public String getUserName() {
-		return userName;
-	}
-
-	public void setUserName(String userName) {
-		this.userName = userName;
+	public void setName(String name) {
+		this.name = name;
 	}
 
 	public String getCompanyName() {

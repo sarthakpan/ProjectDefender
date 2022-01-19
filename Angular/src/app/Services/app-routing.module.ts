@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AboutComponent } from '../Components/about/about.component';
 import { ApprovalsComponent } from '../Components/approvals/approvals.component';
+import { BusinessViewComponent } from '../Components/business-view/business-view.component';
 import { ChangePasswordComponent } from '../Components/change-password/change-password.component';
 import { CustomEmissionComponent } from '../Components/custom-emission/custom-emission.component';
 import { FacilityInfoComponent } from '../Components/facility-info/facility-info.component';
@@ -18,33 +19,33 @@ import { ResetUsernameComponent } from '../Components/reset-username/reset-usern
 import { ScopeDashboardComponent } from '../Components/scope-dashboard/scope-dashboard.component';
 import { ScopeInputsComponent } from '../Components/scope-inputs/scope-inputs.component';
 import { ScopeViewComponent } from '../Components/scope-view/scope-view.component';
+import { AuthGuardService, LoggedInAuthGuard } from './auth-guard.service';
 
 
 
 const routes: Routes = [
   { path: 'home', component: HomeComponent },
-  { path: 'addData', component: ScopeInputsComponent },
+  { path: 'addData', component: ScopeInputsComponent, canActivate: [AuthGuardService] },
   { path: 'about', component: AboutComponent },
-  { path: 'approvals', component: ApprovalsComponent },
-  { path: 'register', component: RegisterComponent },
-  { path: 'login', component: LoginComponent },
-  { path: 'scopeView', component: ScopeViewComponent },
-  { path: 'changepassword', component: ChangePasswordComponent },
-  { path: 'customeemission', component: CustomEmissionComponent },
-  { path: 'facilityinfo', component: FacilityInfoComponent },
+  { path: 'approvals', component: ApprovalsComponent, canActivate: [AuthGuardService] },
+  { path: 'register', component: RegisterComponent, canActivate: [LoggedInAuthGuard] },
+  { path: 'login', component: LoginComponent, canActivate: [LoggedInAuthGuard] },
+  { path: 'scopeView', component: ScopeViewComponent, canActivate: [AuthGuardService] },
+  { path: 'changepassword', component: ChangePasswordComponent, canActivate: [AuthGuardService] },
+  { path: 'customeemission', component: CustomEmissionComponent, canActivate: [AuthGuardService] },
+  { path: 'facilityinfo', component: FacilityInfoComponent, canActivate: [AuthGuardService] },
   { path: 'forgetpassword', component: ForgetPasswordComponent },
-  { path: 'forgetuser', component: ForgetUserComponent },
-  { path: 'inventorydata', component: InventorDataComponent },
-  { path: 'profile', component: ProfileComponent },
+  { path: 'inventorydata', component: InventorDataComponent, canActivate: [AuthGuardService] },
+  { path: 'profile', component: ProfileComponent, canActivate: [AuthGuardService] },
   { path: 'resetpassword', component: ResetPasswordComponent },
-  { path: 'resetusername', component: ResetUsernameComponent },
-  { path: 'scopeDashboard', component: ScopeDashboardComponent },
-  { path: '', redirectTo: 'home', pathMatch: 'full'},
+  { path: 'scopeDashboard', component: ScopeDashboardComponent, canActivate: [AuthGuardService] },
+  { path: 'businessview', component: BusinessViewComponent, canActivate: [AuthGuardService] },
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '**', component: PageNotFoundComponent },
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { onSameUrlNavigation: 'reload' })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

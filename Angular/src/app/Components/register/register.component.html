@@ -4,65 +4,66 @@
       <div class="card px-0 pt-4 pb-0 mt-3 mb-3">
         <h2 id="heading">Register</h2>
         <form id="msform">
-          <fieldset>
+          <fieldset [formGroup]="RegisterForm">
             <div class="form-card">
               <label class="fieldlabels">Email:</label>
-              <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                #email
-              />
-              <label class="fieldlabels">User Name:</label>
-              <input
-                type="text"
-                name="text"
-                placeholder="Username"
-                #username
-              />
+              <span *ngIf="RegisterForm.get('emailId')?.invalid && RegisterForm.get('emailId')?.touched"
+                class="text-danger">
+                This field is required.
+              </span>
+              <input type="email" placeholder="Email" name="emailId" formControlName="emailId" required />
+              <label class="fieldlabels">Full Name:</label>
+              <span *ngIf="RegisterForm.get('name')?.invalid && RegisterForm.get('name')?.touched" class="text-danger">
+                This field is required.
+              </span>
+              <input type="text" placeholder="fullname" formControlName="name" name="fullname" required />
               <label class="fieldlabels">Password:</label>
-              <input
-                type="password"
-                name="password"
-                placeholder="Password"
-                #password
-              />
+              <span *ngIf="RegisterForm.get('password')?.invalid && RegisterForm.get('password')?.touched"
+                class="text-danger">
+                This field is required.
+              </span>
+              <input type="password" placeholder="Password" formControlName="password" required />
               <label class="fieldlabels">Confirm Password:</label>
-              <input
-                type="password"
-                name="password"
-                placeholder="Confirm Password"
-                #cpassword
-              />
+              <span *ngIf="RegisterForm.get('cpassword')?.invalid && RegisterForm.get('cpassword')?.touched"
+                class="text-danger">
+                This field is required.
+              </span>
+              <span
+                *ngIf="RegisterForm.get('cpassword')?.value != RegisterForm.get('password')?.value && RegisterForm.get('cpassword')?.valid"
+                class="text-danger">
+                Confirm Password didn't match.
+              </span>
+              <input type="password" placeholder="Confirm Password" formControlName="cpassword" required />
               <label class="fieldlabels">Company Name:</label>
-              <input
-                type="text"
-                name="cname"
-                placeholder="Company Name"
-                #cname
-              />
+              <span *ngIf="RegisterForm.get('companyName')?.invalid && RegisterForm.get('companyName')?.touched"
+                class="text-danger">
+                This field is required.
+              </span>
+              <select formControlName="companyName" placeholder="Company Name" required>
+                <option *ngFor="let item of company" [value]="item.name">
+                  {{ item.name }}
+                </option>
+              </select>
               <label class="fieldlabels">Role:</label>
-              <input
-                type="text"
-                name="crole"
-                placeholder="Role"
-                #crole
-              />
-              <label class="fieldlabels">Phone Number:</label>
-              <input
-                type="tel"
-                name="cnum"
-                placeholder="Phone Number"
-                #cnum
-              />
+              <section id="rolebtn">
+                <input type="radio" id="control_01" value="Editor" checked formControlName="role">
+                <label for="control_01">
+                  <b>Editor</b>
+                </label>
+                <input type="radio" id="control_02" value="Approver" formControlName="role">
+                <label for="control_02">
+                  <b>Approver</b>
+                </label>
+              </section>
+              <label class="fieldlabels">Phone Number:</label><span
+                *ngIf="RegisterForm.get('phoneNumber')?.invalid && RegisterForm.get('phoneNumber')?.touched"
+                class="text-danger">
+                This field is required.
+              </span>
+              <input type="tel" placeholder="Phone Number" formControlName="phoneNumber" required />
             </div>
-            <input
-              type="button"
-              name="register"
-              class="action-button icon"
-              value="Register"
-              (click)="submit(email.value,password.value)"
-            />
+            <input type="button" class="action-button icon" value="Register" (click)="submit()"
+              [disabled]="RegisterForm?.status==='INVALID'" />
           </fieldset>
         </form>
       </div>

@@ -1,13 +1,13 @@
 package first.repository;
 
-import java.util.List;
-
 import org.springframework.data.mongodb.repository.MongoRepository;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import first.model.Business;
 
-@Component
+@Repository
 public interface BusinessRepository extends MongoRepository<Business, String> {
-	public List<Business> findByCompanyId(String companyId);
+	public Business findByCompanyId(String companyId);
+
+	public boolean existsByCompanyId(String id);
 }

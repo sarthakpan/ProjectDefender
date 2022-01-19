@@ -1,0 +1,119 @@
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-13 col-sm-11 text-center p-0 mt-3 mb-2">
+            <h2 id="heading">Company Informations</h2>
+            <div class="card card-nav-tabs px-0 pt-4 pb-0 mt-3 mb-3">
+                <div class="card-header card-header-primary">
+                    <div class="nav-tabs-navigation">
+                        <div class="nav-tabs-wrapper">
+                            <ul class="nav nav-tabs justify-content-center" id="tabs" data-tabs="tabs">
+                                <li class="nav-item">
+                                    <a class="nav-link active" href="#inventory" data-toggle="tab">Inventory</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#facility" data-toggle="tab">Facility</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#customemission" data-toggle="tab">Custom Emission</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <form id="msform">
+                        <div class="tab-content">
+                            <div class="tab-pane table-responsive fade show active" id="inventory">
+                                <table class="table" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>Inventory Year</th>
+                                            <th>Start Date</th>
+                                            <th>End Date</th>
+                                            <th>Exclusions</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let item of business.inventoryData">
+                                            <td>{{item.inventoryYear}}</td>
+                                            <td>{{item.startDate}}</td>
+                                            <td>{{item.endDate}}</td>
+                                            <td>{{item.exclusions}}</td>
+                                            <td><a class="text-danger" title="Delete" data-toggle="tooltip"
+                                                    (click)="onDelete()"><i class="fas fa-trash-alt"></i></a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="tab-pane table-responsive form-card text-center fade" id="facility">
+                                <table class="table" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>Facility ID</th>
+                                            <th>Facility info</th>
+                                            <th>Location (City)</th>
+                                            <th>Location (Country)</th>
+                                            <th>Grid Region</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let item of business.facilityInformation">
+                                            <td>{{item.facilityID}}</td>
+                                            <td>{{item.facilityInfo}}</td>
+                                            <td>{{item.locationCity}}</td>
+                                            <td>{{item.locationCountry}}</td>
+                                            <td>{{item.gridRegion}}</td>
+                                            <td><a class="text-danger" title="Delete" data-toggle="tooltip"
+                                                    (click)="onDelete()"><i class="fas fa-trash-alt"></i></a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="tab-pane table-responsive form-card text-center fade" id="customemission">
+                                <table class="table" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Scope</th>
+                                            <th>Activity Type</th>
+                                            <th>Source</th>
+                                            <th>Fossil CO2</th>
+                                            <th>CH4</th>
+                                            <th>N2O</th>
+                                            <th>Biofuel CO2</th>
+                                            <th>CO2e</th>
+                                            <th>Unit (numerator)</th>
+                                            <th>Unit (denominator)</th>
+                                            <th>Notes</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let item of business.customEmissionFactors">
+                                            <td>{{item.name}}</td>
+                                            <td>{{item.scope}}</td>
+                                            <td>{{item.activityType}}</td>
+                                            <td>{{item.source}}</td>
+                                            <td>{{item.fossilCo2}}</td>
+                                            <td>{{item.ch4}}</td>
+                                            <td>{{item.n2o}}</td>
+                                            <td>{{item.biofuelCo2}}</td>
+                                            <td>{{item.co2e}}</td>
+                                            <td>{{item.numeratorUnit}}</td>
+                                            <td>{{item.denominatorUnit}}</td>
+                                            <td>{{item.notes}}</td>
+                                            <td><a class="text-danger" title="Delete" data-toggle="tooltip"
+                                                    (click)="onDelete()"><i class="fas fa-trash-alt"></i></a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

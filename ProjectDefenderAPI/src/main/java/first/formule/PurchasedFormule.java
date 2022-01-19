@@ -6,22 +6,23 @@ import first.controller.BaseController;
 
 public class PurchasedFormule {
 	int facilityId, amountOfElectricityConsumption;
-	String units, CalculationApproach, TypeOfEmissionFactor, CustomEmissionFactor;
+	String units, CalculationApproach, TypeOfEmissionFactor, CustomEmissionFactor, companyId;
 	BaseController ob = new BaseController();
 
 	public PurchasedFormule(int facilityId, int amountOfElectricityConsumption, String units,
-			String CalculationApproach, String TypeOfEmissionFactor, String CustomEmissionFactor) {
+			String CalculationApproach, String TypeOfEmissionFactor, String CustomEmissionFactor, String companyId) {
 		this.facilityId = facilityId;
 		this.amountOfElectricityConsumption = amountOfElectricityConsumption;
 		this.units = units;
 		this.CalculationApproach = CalculationApproach;
 		this.TypeOfEmissionFactor = TypeOfEmissionFactor;
 		this.CustomEmissionFactor = CustomEmissionFactor;
+		this.companyId = companyId;
 	}
 
 	public String search(String searchTableName, String searchValue, int searchColumn) {
 		String searchResult = "";
-		List<List<String>> tableData = ob.getTableData(searchTableName);
+		List<List<String>> tableData = ob.getTableData(searchTableName, companyId);
 		for (int i = 0; i < tableData.size(); i++) {
 			if ((tableData.get(i).get(0).strip()).equals(searchValue)) {
 				searchResult = tableData.get(i).get(searchColumn);
@@ -37,7 +38,7 @@ public class PurchasedFormule {
 
 	public String search(String searchTableName, String searchValue, int searchColumn, String searchCategory) {
 		String searchResult = "";
-		List<List<String>> tableData = ob.getTableData(searchTableName);
+		List<List<String>> tableData = ob.getTableData(searchTableName, companyId);
 		for (int i = 0; i < tableData.size(); i++) {
 			if ((tableData.get(i).get(0).strip()).equals(searchValue)
 					&& tableData.get(i).get(8).strip().equals(searchCategory)) {

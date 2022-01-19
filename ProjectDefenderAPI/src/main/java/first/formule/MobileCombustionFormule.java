@@ -6,22 +6,23 @@ import first.controller.BaseController;
 
 public class MobileCombustionFormule {
 	int activityAmount;
-	String activityType, vehicleType, fuelSource, unitOfFuel;
+	String activityType, vehicleType, fuelSource, unitOfFuel, companyId;
 	BaseController ob = new BaseController();
 
 	public MobileCombustionFormule(String activityType, String fuelSource, String vehicleType, int activityAmount,
-			String unitOfFuel) {
+			String unitOfFuel, String companyId) {
 		this.activityType = activityType;
 		this.vehicleType = vehicleType;
 		this.fuelSource = fuelSource;
 		this.unitOfFuel = unitOfFuel;
 		this.activityAmount = activityAmount;
+		this.companyId = companyId;
 	}
 
 	public String search(String searchTableName, String searchValue, int searchColumn) {
 		String searchResult = "";
 
-		List<List<String>> tableData = ob.getTableData(searchTableName);
+		List<List<String>> tableData = ob.getTableData(searchTableName, companyId);
 		for (int i = 0; i < tableData.size(); i++) {
 
 			if ((tableData.get(i).get(0).strip()).equals(searchValue)) {
@@ -47,7 +48,7 @@ public class MobileCombustionFormule {
 			conversionUnit = mpgUnits + "_to_" + unitOfFuel;
 			conversionValue = Float.parseFloat(search("Conversions", conversionUnit, 3));
 			factorvalue = Float.parseFloat(search("Mobile Combustion", searchMobileFuel, factorColumn));
-			calculatedValue = factorvalue / conversionValue * activityAmount / 1000;
+			calculatedValue = factorvalue / conversionValue * activityAmount / 1000.0;
 
 		} else if (activityType.equals("Distance Activity")) {
 			conversionUnit = "mile_to_" + unitOfFuel;

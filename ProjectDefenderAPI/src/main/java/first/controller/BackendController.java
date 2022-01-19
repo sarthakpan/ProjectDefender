@@ -14,9 +14,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import first.formule.MobileCombustionFormule;
+import first.model.Business;
+import first.model.Company;
 import first.model.Conversions;
 import first.model.EmissionFactor;
+import first.repository.BusinessRepository;
+import first.repository.CompanyRepository;
 import first.repository.ConversionsRepository;
 import first.repository.EmissionFactorRepository;
 
@@ -29,6 +32,10 @@ public class BackendController extends BaseController {
 	EmissionFactorRepository emissionFactorRepository;
 	@Autowired
 	ConversionsRepository ConversionsRepository;
+	@Autowired
+	CompanyRepository CompanyRepository;
+	@Autowired
+	BusinessRepository BusinessRepository;
 
 	@Bean
 	InitializingBean getInitialData() {
@@ -40,16 +47,30 @@ public class BackendController extends BaseController {
 		conversionsData = new ArrayList<Conversions>();
 		ConversionsRepository.findAll().forEach(conversionsData::add);
 
+		businessData = new ArrayList<Business>();
+		BusinessRepository.findAll().forEach(businessData::add);
+
+		// Auto create documents for business collection of new company
+		for (Company comp : CompanyRepository.findAll()) {
+			if (!BusinessRepository.existsByCompanyId(comp.getId())) {
+				Business bobj = new Business();
+				bobj.setCompanyId(comp.getId());
+				BusinessRepository.save(bobj);
+			}
+		}
+
 		return null;
 	}
 
 	@GetMapping("/test")
 	public ResponseEntity<String> test() {
-
-		MobileCombustionFormule ob = new MobileCombustionFormule("Distance Activity", "Motor Gasoline",
-				"Gasoline Passenger Cars", 100, "km");
-		System.out.print(ob.bioCo2Factor() + " " + ob.ch4Factor() + " " + ob.co2Factor() + " " + ob.n2oFactor());
-		System.out.print(getTableData("Custom emission factor"));
+		for (Company comp : CompanyRepository.findAll()) {
+			if (!BusinessRepository.existsById(comp.getId())) {
+				Business bobj = new Business();
+				bobj.setCompanyId(comp.getId());
+				BusinessRepository.save(bobj);
+			}
+		}
 		return new ResponseEntity<String>("It's working...!", HttpStatus.OK);
 	}
 

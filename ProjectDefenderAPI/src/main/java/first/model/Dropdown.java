@@ -43,8 +43,11 @@ public class Dropdown {
 	@Field("transportType")
 	private List<String> transportType;
 	@Field("s3ActivityType")
-	private List<String> S3TypeOfActivityData;
+	private List<String> s3ActivityType;
+	@Field("refCommonName")
 	private List<String> refCommonName;
+	@Field("s3VehicleType")
+	private List<S3VehicleType> s3VehicleType;
 
 	Dropdown() {
 	}
@@ -113,8 +116,31 @@ public class Dropdown {
 		return transportType;
 	}
 
-	public List<String> getS3TypeOfActivityData() {
-		return S3TypeOfActivityData;
+	public List<String> getS3ActivityType() {
+		return s3ActivityType;
+	}
+
+	public List<S3VehicleType> getS3VehicleType() {
+		return s3VehicleType;
+	}
+
+	class S3VehicleType {
+		@Field("name")
+		private String name;
+		@Field("type")
+		private List<String> type;
+
+		S3VehicleType() {
+		}
+
+		public String getName() {
+			return name;
+		}
+
+		public List<String> getType() {
+			return type;
+		}
+
 	}
 
 	class S1ActivityType {

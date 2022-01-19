@@ -1,4 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormControl } from '@angular/forms';
+import { APIService } from 'src/app/Services/api.services';
+import { GlobalsService } from 'src/app/Services/globals.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-custom-emission',
@@ -6,17 +10,42 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./custom-emission.component.css']
 })
 export class CustomEmissionComponent implements OnInit {
+  dropdowns: any;
 
-  constructor() { }
-
+  constructor(private api: APIService, private gs: GlobalsService) { }
+  CustomEfForm = new FormGroup({
+    name: new FormControl(),
+    facilscopeityInfo: new FormControl(),
+    activityType: new FormControl(),
+    source: new FormControl(),
+    fossilCo2: new FormControl("0"),
+    ch4: new FormControl("0"),
+    n2o: new FormControl("0"),
+    biofuelCo2: new FormControl("0"),
+    co2e: new FormControl("0"),
+    numeratorUnit: new FormControl(),
+    denominatorUnit: new FormControl(),
+    notes: new FormControl("")
+  })
   ngOnInit(): void {
+    this.api.getDropdowns().subscribe(res => {
+      this.dropdowns = res[0];
+    })
   }
-submit(){
+  submit() {
+    const body = this.CustomEfForm.value
+    this.api.putBusinessCustomEfData(this.gs.user.companyId, body).subscribe(res => {
+      Swal.fire(
+        'Inserted',
+        'Custom Emission Factor added Successfully!',
+        'success'
+      )
+    },
+      error => {
+        console.log(error);
 
-alert("Are you sure..?")
-}
+      })
+  }
 }
 
-//cef:string,scope:string,at:string,sef:string,fco2:number,CH4:number,N2O:number,bfCO2:number,CO2e:number,nunit:string,dunit:string
-//cef.value,scope.value,at.value,sef.value,fco2.value,CH4.value,N2O.value,bfCO2.value,CO2e.value,nunit.value,dunit.value
-//cef+' '+scope+' '+at+' '+sef+' '+fco2+' '+CH4+' '+N2O+' '+bfCO2+' '+CO2e+' '+nunit+' '+dunit
+
