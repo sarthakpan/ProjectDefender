@@ -10,6 +10,7 @@ import first.model.Business.CustomEmissionFactors;
 import first.model.Business.FacilityInformation;
 import first.model.Conversions;
 import first.model.EmissionFactor;
+import first.model.EmissionFactor.Materials;
 import first.model.EmissionFactor.MobileCombustionEF;
 import first.model.EmissionFactor.PurchasedElectricityEF;
 import first.model.EmissionFactor.RefrigerantsEF;
@@ -60,6 +61,12 @@ public class BaseController {
 		} else if (tableName.equals("Transport")) {
 			List<TransportEF> tData = efData.get(0).getTransport();
 			for (TransportEF each : tData) {
+				List<String> list = Arrays.asList(each.toString().split("\\s*\\$\\$\\s*"));
+				records.add(list);
+			}
+		} else if (tableName.equals("Materials")) {
+			List<Materials> tData = efData.get(0).getMaterials();
+			for (Materials each : tData) {
 				List<String> list = Arrays.asList(each.toString().split("\\s*\\$\\$\\s*"));
 				records.add(list);
 			}

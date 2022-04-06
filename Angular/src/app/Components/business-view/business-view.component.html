@@ -35,13 +35,13 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr *ngFor="let item of business.inventoryData">
+                                        <tr *ngFor="let item of business?.inventoryData">
                                             <td>{{item.inventoryYear}}</td>
                                             <td>{{item.startDate}}</td>
                                             <td>{{item.endDate}}</td>
                                             <td>{{item.exclusions}}</td>
-                                            <td><a class="text-danger" title="Delete" data-toggle="tooltip"
-                                                    (click)="onDelete()"><i class="fas fa-trash-alt"></i></a></td>
+                                            <td><a class="text-danger" title="Delete"
+                                                    (click)="onDelete(item.id,'inventorydata')"><i class="fas fa-trash-alt"></i></a></td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -59,14 +59,14 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr *ngFor="let item of business.facilityInformation">
+                                        <tr *ngFor="let item of business?.facilityInformation">
                                             <td>{{item.facilityID}}</td>
                                             <td>{{item.facilityInfo}}</td>
                                             <td>{{item.locationCity}}</td>
                                             <td>{{item.locationCountry}}</td>
                                             <td>{{item.gridRegion}}</td>
                                             <td><a class="text-danger" title="Delete" data-toggle="tooltip"
-                                                    (click)="onDelete()"><i class="fas fa-trash-alt"></i></a></td>
+                                                    (click)="onDelete(item.id,'facilityinfo')"><i class="fas fa-trash-alt"></i></a></td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -91,7 +91,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr *ngFor="let item of business.customEmissionFactors">
+                                        <tr *ngFor="let item of business?.customEmissionFactors">
                                             <td>{{item.name}}</td>
                                             <td>{{item.scope}}</td>
                                             <td>{{item.activityType}}</td>
@@ -105,7 +105,7 @@
                                             <td>{{item.denominatorUnit}}</td>
                                             <td>{{item.notes}}</td>
                                             <td><a class="text-danger" title="Delete" data-toggle="tooltip"
-                                                    (click)="onDelete()"><i class="fas fa-trash-alt"></i></a></td>
+                                                    (click)="onDelete(item.id,'customef')"><i class="fas fa-trash-alt"></i></a></td>
                                         </tr>
                                     </tbody>
                                 </table>

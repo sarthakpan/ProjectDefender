@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { ScopeUserData, Users } from './interface';
+import { Users } from './interface';
 
 @Injectable({
   providedIn: 'root',

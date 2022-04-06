@@ -28,6 +28,20 @@
     </div>
     <div class="card-body">
       <form id="msform">
+        <div class="form-row d-flex justify-content-center">
+          <div class="form-group col-md-3">
+            <label class="fieldlabels">Year:</label>
+            <input value="{{ general.year }}" disabled />
+          </div>
+          <div class="form-group col-md-3">
+            <label class="fieldlabels">Dataset:</label>
+            <input value="{{ general.dataset }}" disabled />
+          </div>
+          <div class="form-group col-md-3">
+            <label class="fieldlabels">Facility Name:</label>
+            <input value="{{ general.facilityName }}" disabled />
+          </div>
+        </div>
         <div class="tab-content text-center">
           <!-- <div
                 class="tab-pane form-card text-center"
@@ -53,10 +67,10 @@
             <fieldset>
               <div class="form-card">
                 <div class="form-row" style="align-items: baseline;">
-                  <div class="form-group col-md-3">
+                  <!-- <div class="form-group col-md-3">
                     <label class="fieldlabels">Facility ID :</label>
                     <input value="{{ S1Sc.facilityId }}" disabled />
-                  </div>
+                  </div> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">Custom Emission Factors?:</label>
                     <input value="{{ S1Sc.customEF }}" disabled />
@@ -69,8 +83,8 @@
                     <label class="fieldlabels">Amount of fuel :</label>
                     <input value="{{ S1Sc.amtFuel }}" disabled />
                   </div>
-                </div>
-                <div class="form-row" style="align-items: baseline;">
+                  <!-- </div>
+                <div class="form-row" style="align-items: baseline;"> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">Units :</label>
                     <input value="{{ S1Sc.units }}" disabled />
@@ -87,8 +101,8 @@
                     <label class="fieldlabels">N2O (tonnes) :</label>
                     <input value="{{ S1Sc.n2o }}" disabled />
                   </div>
-                </div>
-                <div class="form-row" style="align-items: baseline;">
+                  <!-- </div>
+                <div class="form-row" style="align-items: baseline;"> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">CO2e(tonnes) :</label>
                     <input value="{{ S1Sc.co2e }}" disabled />
@@ -109,10 +123,10 @@
             <fieldset>
               <div class="form-card">
                 <div class="form-row" style="align-items: baseline;">
-                  <div class="form-group col-md-3">
+                  <!-- <div class="form-group col-md-3">
                     <label class="fieldlabels">Facility ID :</label>
                     <input value="{{ S1Mc.facilityId }}" disabled />
-                  </div>
+                  </div> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">Activity Type :</label>
                     <input value="{{ S1Mc.actType }}" disabled />
@@ -125,8 +139,8 @@
                     <label class="fieldlabels">Vehicle Type :</label>
                     <input value="{{ S1Mc.vehicleType }}" disabled />
                   </div>
-                </div>
-                <div class="form-row" style="align-items: baseline;">
+                  <!-- </div>
+                <div class="form-row" style="align-items: baseline;"> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">Activity Amount :</label>
                     <input value="{{ S1Mc.actAmt }}" disabled />
@@ -143,8 +157,8 @@
                     <label class="fieldlabels">CH4 (tonnes) :</label>
                     <input value="{{ S1Mc.ch4 }}" disabled />
                   </div>
-                </div>
-                <div class="form-row" style="align-items: baseline;">
+                  <!-- </div>
+                <div class="form-row" style="align-items: baseline;"> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">N2O (tonnes) :</label>
                     <input value="{{ S1Mc.n2o }}" disabled />
@@ -175,25 +189,25 @@
             <fieldset>
               <div class="form-card">
                 <div class="form-row" style="align-items: baseline;">
-                  <div class="form-group col-md-3">
+                  <!-- <div class="form-group col-md-3">
                     <label class="fieldlabels">Facility ID :</label>
                     <input value="{{ S1R.facilityId }}" disabled />
+                  </div> -->
+                  <div class="form-group col-md-3">
+                    <label class="fieldlabels">Refrigerant Used :</label>
+                    <input value="{{ S1R.refUsed }}" disabled />
                   </div>
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">Type of Air Conditioning and Refrigeration Equipment :</label>
                     <input value="{{ S1R.typeACandRefEquip }}" disabled />
                   </div>
                   <div class="form-group col-md-3">
-                    <label class="fieldlabels">Refrigerant Used :</label>
-                    <input value="{{ S1R.refUsed }}" disabled />
-                  </div>
-                  <div class="form-group col-md-3">
                     <label class="fieldlabels">Refrigerant inventory (in storage, not equipment) at the beginning of the
                       year :</label>
                     <input value="{{ S1R.refInvtryBgnYear }}" disabled />
                   </div>
-                </div>
-                <div class="form-row" style="align-items: baseline;">
+                  <!-- </div>
+                <div class="form-row" style="align-items: baseline;"> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">Refrigerant inventory (in storage, not equipment) at the end of the year
                       :</label>
@@ -211,8 +225,8 @@
                     <label class="fieldlabels">Refrigerant returned after off-site recycling or reclamation :</label>
                     <input value="{{ S1R.refReturnedRecycling }}" disabled />
                   </div>
-                </div>
-                <div class="form-row" style="align-items: baseline;">
+                  <!-- </div>
+                <div class="form-row" style="align-items: baseline;"> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">Refrigerant charged into equipment* If not known, see steps A1 to A4 for
                       a
@@ -231,8 +245,8 @@
                     <label class="fieldlabels">Refrigerant sent off-site for recycling or reclamation :</label>
                     <input value="{{ S1R.refSentRecycling }}" disabled />
                   </div>
-                </div>
-                <div class="form-row" style="align-items: baseline;">
+                  <!-- </div>
+                <div class="form-row" style="align-items: baseline;"> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">Refrigerant sent off-site for destruction :</label>
                     <input value="{{ S1R.refSentDestruction }}" disabled />
@@ -245,13 +259,12 @@
                     <label class="fieldlabels">Density or Pressure** of partical charge :</label>
                     <input value="{{ S1R.particalCharge }}" disabled />
                   </div>
-
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">Density or Pressure** of full charge :</label>
                     <input value="{{ S1R.fullCharge }}" disabled />
                   </div>
-                </div>
-                <div class="form-row" style="align-items: baseline;">
+                  <!-- </div>
+                <div class="form-row" style="align-items: baseline;"> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">Refrigerant charged into equipment :</label>
                     <input value="{{ S1R.refChargedEquipmentZ }}" disabled />
@@ -268,10 +281,10 @@
             <fieldset>
               <div class="form-card">
                 <div class="form-row" style="align-items: baseline;">
-                  <div class="form-group col-md-3">
+                  <!-- <div class="form-group col-md-3">
                     <label class="fieldlabels">Facility ID :</label>
                     <input value="{{ S2Pe.facilityId }}" disabled />
-                  </div>
+                  </div> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">Amount of Electricity Consumption :</label>
                     <input value="{{ S2Pe.amtElecConsumption }}" disabled />
@@ -284,8 +297,8 @@
                     <label class="fieldlabels">Calculation Approach :</label>
                     <input value="{{ S2Pe.calcAppr }}" disabled />
                   </div>
-                </div>
-                <div class="form-row" style="align-items: baseline;">
+                  <!-- </div>
+                <div class="form-row" style="align-items: baseline;"> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">Type of Emission Factor :</label>
                     <input value="{{ S2Pe.typeEF }}" disabled />
@@ -302,8 +315,8 @@
                     <label class="fieldlabels">CH4 (tonnes) :</label>
                     <input value="{{ S2Pe.ch4 }}" disabled />
                   </div>
-                </div>
-                <div class="form-row" style="align-items: baseline;">
+                  <!-- </div>
+                <div class="form-row" style="align-items: baseline;"> -->
                   <div class="form-group col-md-3">
                     <label class="fieldlabels">N2O (tonnes) :</label>
                     <input value="{{ S2Pe.n2o }}" disabled />
@@ -322,72 +335,126 @@
           </div>
           <div class="tab-pane form-card text-center" id="S3T{{ idx }}">
             <fieldset>
-              <div class="form-card">
-                <div class="form-row" style="align-items: baseline;">
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">Category :</label>
-                    <input value="{{ S3T.category }}" disabled />
+              <ng-container *ngFor="let each of S3T">
+                <div class="form-card">
+                  <div class="form-row" style="align-items: baseline;">
+                    <div class="form-group col-md-3">
+                      <label class="fieldlabels">Category :</label>
+                      <input value="{{ each.category }}" disabled />
+                    </div>
+                    <div class="form-group col-md-3" *ngIf="
+                        each.category !==
+                          'End-of-Life Treatment of Sold Products' &&
+                        each.category !==
+                          'Waste Generated in Operations'
+                      ">
+                      <label class="fieldlabels">Emission Factor Dataset :</label>
+                      <input value="{{ each.efDataset }}" disabled />
+                    </div>
+                    <div class="form-group col-md-3" *ngIf="
+                        each.category !==
+                          'End-of-Life Treatment of Sold Products' &&
+                        each.category !==
+                          'Waste Generated in Operations'
+                      ">
+                      <label class="fieldlabels">Mode of Transport :</label>
+                      <input value="{{ each.modeTransport }}" disabled />
+                    </div>
+                    <div class="form-group col-md-3" *ngIf="
+                        each.category !==
+                          'End-of-Life Treatment of Sold Products' &&
+                        each.category !==
+                          'Waste Generated in Operations'
+                      ">
+                      <label class="fieldlabels">Activity Type :</label>
+                      <input value="{{ each.activityType }}" disabled />
+                    </div>
                   </div>
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">Emission Factor Dataset :</label>
-                    <input value="{{ S3T.efDataset }}" disabled />
-                  </div>
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">Mode of Transport :</label>
-                    <input value="{{ S3T.modeTransport }}" disabled />
-                  </div>
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">Activity Type :</label>
-                    <input value="{{ S3T.activityType }}" disabled />
+                  <div class="form-row" style="align-items: baseline;">
+                    <div class="form-group col-md-3">
+                      <label class="fieldlabels">Vehicle Type :</label>
+                      <input value="{{ each.vehicleType }}" disabled />
+                    </div>
+                    <div class="form-group col-md-3" *ngIf="
+                        each.category !==
+                          'End-of-Life Treatment of Sold Products' &&
+                        each.category !==
+                          'Waste Generated in Operations'
+                      ">
+                      <label class="fieldlabels">Amount of Activity Type :</label>
+                      <input value="{{ each.amtActType }}" disabled />
+                    </div>
+                    <ng-container *ngIf="
+                        each.category ===
+                          'End-of-Life Treatment of Sold Products' ||
+                        each.category ===
+                          'Waste Generated in Operations'
+                      ">
+                      <div class="form-group col-md-3">
+                        <label class="fieldlabels">Amount of Recycled Material :</label>
+                        <input value="{{ each.amtRyc }}" disabled />
+                      </div>
+                      <div class="form-group col-md-3">
+                        <label class="fieldlabels">Amount of Landfilled Material :</label>
+                        <input value="{{ each.amtLfl }}" disabled />
+                      </div>
+                      <div class="form-group col-md-3">
+                        <label class="fieldlabels">Amount of Combusted Material :</label>
+                        <input value="{{ each.amtComb }}" disabled />
+                      </div>
+                      <div class="form-group col-md-3">
+                        <label class="fieldlabels">Amount of Composted Material :</label>
+                        <input value="{{ each.amtComp }}" disabled />
+                      </div>
+                      <div class="form-group col-md-3">
+                        <label class="fieldlabels">Amount of Anaerobically Digested (Dry) Material :</label>
+                        <input value="{{ each.amtADd }}" disabled />
+                      </div>
+                      <div class="form-group col-md-3">
+                        <label class="fieldlabels">Amount of Anaerobically Digested (Wet) Material :</label>
+                        <input value="{{ each.amtADw }}" disabled />
+                      </div>
+                    </ng-container>
+                    <div class="form-group col-md-3">
+                      <label class="fieldlabels">Units of Measurement :</label>
+                      <input value="{{ each.unit }}" disabled />
+                    </div>
+                    <div class="form-group col-md-3">
+                      <label class="fieldlabels">CO2 (tonnes) :</label>
+                      <input value="{{ each.co2 }}" disabled />
+                    </div>
+                    <!-- </div>
+                <div class="form-row" style="align-items: baseline;"> -->
+                    <div class="form-group col-md-3">
+                      <label class="fieldlabels">CH4 (tonnes) :</label>
+                      <input value="{{ each.ch4 }}" disabled />
+                    </div>
+                    <div class="form-group col-md-3">
+                      <label class="fieldlabels">N2O (tonnes) :</label>
+                      <input value="{{ each.n2o }}" disabled />
+                    </div>
+                    <div class="form-group col-md-3">
+                      <label class="fieldlabels">CO2e (tonnes) :</label>
+                      <input value="{{ each.co2e }}" disabled />
+                    </div>
+                    <div class="form-group col-md-3">
+                      <label class="fieldlabels">Biofuel CO2(tonnes) :</label>
+                      <input value="{{ each.biofuelCo2 }}" disabled />
+                    </div>
+                    <!-- </div>
+                <div class="form-row" style="align-items: baseline;"> -->
+                    <div class="form-group col-md-3">
+                      <label class="fieldlabels">EF(kgCO2e/unit) :</label>
+                      <input value="{{ each.efCo2e }}" disabled />
+                    </div>
+                    <div class="form-group col-md-3">
+                      <label class="fieldlabels">Description :</label>
+                      <input value="{{ each.description }}" disabled />
+                    </div>
                   </div>
                 </div>
-                <div class="form-row" style="align-items: baseline;">
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">Vehicle Type :</label>
-                    <input value="{{ S3T.vehicleType }}" disabled />
-                  </div>
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">Amount of Activity Type :</label>
-                    <input value="{{ S3T.amtActType }}" disabled />
-                  </div>
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">Units of Measurement :</label>
-                    <input value="{{ S3T.unit }}" disabled />
-                  </div>
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">CO2 (tonnes) :</label>
-                    <input value="{{ S3T.co2 }}" disabled />
-                  </div>
-                </div>
-                <div class="form-row" style="align-items: baseline;">
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">CH4 (tonnes) :</label>
-                    <input value="{{ S3T.ch4 }}" disabled />
-                  </div>
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">N2O (tonnes) :</label>
-                    <input value="{{ S3T.n2o }}" disabled />
-                  </div>
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">CO2e (tonnes) :</label>
-                    <input value="{{ S3T.co2e }}" disabled />
-                  </div>
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">Biofuel CO2(tonnes) :</label>
-                    <input value="{{ S3T.biofuelCo2 }}" disabled />
-                  </div>
-                </div>
-                <div class="form-row" style="align-items: baseline;">
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">EF(kgCO2e/unit) :</label>
-                    <input value="{{ S3T.efCo2e }}" disabled />
-                  </div>
-                  <div class="form-group col-md-3">
-                    <label class="fieldlabels">Description :</label>
-                    <input value="{{ S3T.description }}" disabled />
-                  </div>
-                </div>
-              </div>
+                <hr>
+              </ng-container>
             </fieldset>
           </div>
           <pre class="alert alert-info"

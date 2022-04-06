@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AboutComponent } from '../Components/about/about.component';
+import { AdminDashboardComponent } from '../Components/admin-dashboard/admin-dashboard.component';
+import { AdminLoginComponent } from '../Components/admin-login/admin-login.component';
 import { ApprovalsComponent } from '../Components/approvals/approvals.component';
 import { BusinessViewComponent } from '../Components/business-view/business-view.component';
 import { ChangePasswordComponent } from '../Components/change-password/change-password.component';
@@ -40,6 +42,8 @@ const routes: Routes = [
   { path: 'resetpassword', component: ResetPasswordComponent },
   { path: 'scopeDashboard', component: ScopeDashboardComponent, canActivate: [AuthGuardService] },
   { path: 'businessview', component: BusinessViewComponent, canActivate: [AuthGuardService] },
+  { path: 'admin', component: AdminLoginComponent },
+  { path: 'admindashboard', component: AdminDashboardComponent },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '**', component: PageNotFoundComponent },
 ];

@@ -2,6 +2,7 @@ package first.model;
 
 import java.util.List;
 
+import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -68,6 +69,9 @@ public class Business {
 	}
 
 	public static class InventoryData {
+
+		@Field("id")
+		private String id;
 		@Field("inventoryYear")
 		private String inventoryYear;
 		@Field("startDate")
@@ -78,7 +82,7 @@ public class Business {
 		private String exclusions;
 
 		public InventoryData() {
-
+			id = new ObjectId().toString();
 		}
 
 		public InventoryData(String inventoryYear, String startDate, String endDate, String exclusions) {
@@ -87,6 +91,10 @@ public class Business {
 			this.startDate = startDate;
 			this.endDate = endDate;
 			this.exclusions = exclusions;
+		}
+
+		public String getId() {
+			return id;
 		}
 
 		public String getInventoryYear() {
@@ -124,6 +132,9 @@ public class Business {
 	}
 
 	public static class FacilityInformation {
+
+		@Field("id")
+		private String id;
 		@Field("facilityID")
 		private String facilityID;
 		@Field("facilityInfo")
@@ -136,7 +147,7 @@ public class Business {
 		private String gridRegion;
 
 		public FacilityInformation() {
-
+			id = new ObjectId().toString();
 		}
 
 		public FacilityInformation(String facilityID, String facilityInfo, String locationCity, String locationCountry,
@@ -147,6 +158,10 @@ public class Business {
 			this.locationCity = locationCity;
 			this.locationCountry = locationCountry;
 			this.gridRegion = gridRegion;
+		}
+
+		public String getId() {
+			return id;
 		}
 
 		public String getFacilityID() {
@@ -192,6 +207,9 @@ public class Business {
 	}
 
 	public static class CustomEmissionFactors {
+
+		@Field("id")
+		private String id;
 		@Field("name")
 		private String name;
 		@Field("scope")
@@ -218,7 +236,7 @@ public class Business {
 		private String notes;
 
 		public CustomEmissionFactors() {
-
+			id = new ObjectId().toString();
 		}
 
 		public CustomEmissionFactors(String name, String scope, String activityType, String source, String fossilCo2,
@@ -237,6 +255,10 @@ public class Business {
 			this.numeratorUnit = numeratorUnit;
 			this.denominatorUnit = denominatorUnit;
 			this.notes = notes;
+		}
+
+		public String getId() {
+			return id;
 		}
 
 		public String getName() {

@@ -331,6 +331,6 @@ input:checked + .slider:before {
 }
 
 .form-row>.col, .form-row>[class*=col-] {
-    padding-right: 55px;
-    padding-left: 55px;
+    padding-right: 30px;
+    padding-left: 30px;
 }

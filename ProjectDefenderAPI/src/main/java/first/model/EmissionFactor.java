@@ -38,6 +38,9 @@ public class EmissionFactor {
 	@Field("stationaryCombustion")
 	private List<StationaryCombustionEF> stationaryCombustion;
 
+	@Field("materials")
+	private List<Materials> materials;
+
 	public EmissionFactor() {
 
 	}
@@ -72,6 +75,10 @@ public class EmissionFactor {
 
 	public List<StationaryCombustionEF> getStationaryCombustion() {
 		return stationaryCombustion;
+	}
+
+	public List<Materials> getMaterials() {
+		return materials;
 	}
 
 	public class TransportEF {
@@ -436,5 +443,60 @@ public class EmissionFactor {
 					+ ar5 + " $$ " + source2;
 		}
 
+	}
+
+	public class Materials {
+		@Field("name")
+		private String name;
+		@Field("recycled")
+		private String recycled;
+		@Field("landfilled")
+		private String landfilled;
+		@Field("combusted")
+		private String combusted;
+		@Field("composted")
+		private String composted;
+		@Field("dry_digestate")
+		private String dry_digestate;
+		@Field("wet_digestate")
+		private String wet_digestate;
+
+		public Materials() {
+
+		}
+
+		public String getName() {
+			return name;
+		}
+
+		public String getRecycled() {
+			return recycled;
+		}
+
+		public String getLandfilled() {
+			return landfilled;
+		}
+
+		public String getCombusted() {
+			return combusted;
+		}
+
+		public String getComposted() {
+			return composted;
+		}
+
+		public String getDry_digestate() {
+			return dry_digestate;
+		}
+
+		public String getWet_digestate() {
+			return wet_digestate;
+		}
+
+		@Override
+		public String toString() {
+			return name + " $$ " + recycled + " $$ " + landfilled + " $$ " + combusted + " $$ " + composted + " $$ "
+					+ dry_digestate + " $$ " + wet_digestate;
+		}
 	}
 }

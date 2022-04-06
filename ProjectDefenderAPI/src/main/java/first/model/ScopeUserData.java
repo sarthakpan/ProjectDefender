@@ -1,5 +1,8 @@
 package first.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -16,6 +19,8 @@ public class ScopeUserData {
 	private String userId;
 	@Field("companyId")
 	private String companyId;
+	@Field("parentCompanyName")
+	private String parentCompanyName;
 	@Field("timestamp")
 	private String timestamp;
 	@Field("nameOfCreator")
@@ -24,6 +29,8 @@ public class ScopeUserData {
 	private String year;
 	@Field("dataset")
 	private String dataset;
+	@Field("facilityName")
+	private String facilityName;
 	@Field("stationaryCombustion")
 	private StationaryCombustionUD stationaryCombustion;
 	@Field("mobileCombustion")
@@ -33,7 +40,7 @@ public class ScopeUserData {
 	@Field("purchasedElectricity")
 	private PurchasedElectricityUD purchasedElectricity;
 	@Field("transportation")
-	private TransportUD transportation;
+	private List<TransportUD> transportation;
 	@Field("status")
 	private String status;
 	@Field("message")
@@ -43,17 +50,20 @@ public class ScopeUserData {
 
 	}
 
-	public ScopeUserData(String userId, String companyId, String timestamp, String nameOfCreator, String year,
-			String dataset, StationaryCombustionUD stationaryCombustion, MobileCombustionUD mobileCombustion,
-			RefrigerantsUD refrigerants, PurchasedElectricityUD purchasedElectricity, TransportUD transportation,
+	public ScopeUserData(String userId, String companyId, String parentCompanyName, String timestamp,
+			String nameOfCreator, String year, String dataset, String facilityName,
+			StationaryCombustionUD stationaryCombustion, MobileCombustionUD mobileCombustion,
+			RefrigerantsUD refrigerants, PurchasedElectricityUD purchasedElectricity, List<TransportUD> transportation,
 			String status, String message) {
 		super();
 		this.userId = userId;
 		this.companyId = companyId;
+		this.parentCompanyName = parentCompanyName;
 		this.timestamp = timestamp;
 		this.nameOfCreator = nameOfCreator;
 		this.year = year;
 		this.dataset = dataset;
+		this.facilityName = facilityName;
 		this.stationaryCombustion = stationaryCombustion;
 		this.mobileCombustion = mobileCombustion;
 		this.refrigerants = refrigerants;
@@ -85,6 +95,14 @@ public class ScopeUserData {
 
 	public void setCompanyId(String companyId) {
 		this.companyId = companyId;
+	}
+
+	public String getParentCompanyName() {
+		return parentCompanyName;
+	}
+
+	public void setParentCompanyName(String parentCompanyName) {
+		this.parentCompanyName = parentCompanyName;
 	}
 
 	public String getTimestamp() {
@@ -119,6 +137,14 @@ public class ScopeUserData {
 		this.dataset = dataset;
 	}
 
+	public String getFacilityName() {
+		return facilityName;
+	}
+
+	public void setFacilityName(String facilityName) {
+		this.facilityName = facilityName;
+	}
+
 	public StationaryCombustionUD getStationaryCombustion() {
 		return stationaryCombustion;
 	}
@@ -151,11 +177,11 @@ public class ScopeUserData {
 		this.purchasedElectricity = purchasedElectricity;
 	}
 
-	public TransportUD getTransportation() {
+	public List<TransportUD> getTransportation() {
 		return transportation;
 	}
 
-	public void setTransportation(TransportUD transportation) {
+	public void setTransportation(ArrayList<TransportUD> transportation) {
 		this.transportation = transportation;
 	}
 
@@ -177,8 +203,6 @@ public class ScopeUserData {
 
 	public static class StationaryCombustionUD {
 
-		@Field("facilityId")
-		private String facilityId = "0";
 		@Field("customEF")
 		private String customEF = "";
 		@Field("fuel")
@@ -204,9 +228,8 @@ public class ScopeUserData {
 
 		}
 
-		public StationaryCombustionUD(String facilityId, String customEF, String fuel, String amtFuel, String units,
-				String co2, String ch4, String n2o, String co2e, String biofuelCo2, String efCo2e) {
-			this.facilityId = facilityId;
+		public StationaryCombustionUD(String customEF, String fuel, String amtFuel, String units, String co2,
+				String ch4, String n2o, String co2e, String biofuelCo2, String efCo2e) {
 			this.customEF = customEF;
 			this.fuel = fuel;
 			this.amtFuel = amtFuel;
@@ -217,14 +240,6 @@ public class ScopeUserData {
 			this.co2e = co2e;
 			this.biofuelCo2 = biofuelCo2;
 			this.efCo2e = efCo2e;
-		}
-
-		public String getFacilityId() {
-			return facilityId;
-		}
-
-		public void setFacilityId(String facilityId) {
-			this.facilityId = facilityId;
 		}
 
 		public String getCustomEF() {
@@ -309,17 +324,13 @@ public class ScopeUserData {
 
 		@Override
 		public String toString() {
-			return facilityId + " $$ " + customEF + " $$ " + fuel + " $$ " + amtFuel + " $$ " + units + " $$ " + co2
-					+ " $$ " + ch4 + " $$ " + n2o + " $$ " + co2e + " $$ " + biofuelCo2 + " $$ " + efCo2e;
+			return customEF + " $$ " + fuel + " $$ " + amtFuel + " $$ " + units + " $$ " + co2 + " $$ " + ch4 + " $$ "
+					+ n2o + " $$ " + co2e + " $$ " + biofuelCo2 + " $$ " + efCo2e;
 		}
 
 	}
 
 	public static class MobileCombustionUD {
-		@Field("description")
-		private String description = "";
-		@Field("facilityId")
-		private String facilityId = "0";
 		@Field("actType")
 		private String actType = "";
 		@Field("fuelSource")
@@ -342,16 +353,17 @@ public class ScopeUserData {
 		private String biofuelCo2 = "0";
 		@Field("efCo2e")
 		private String efCo2e = "0";
+		@Field("description")
+		private String description = "";
 
 		public MobileCombustionUD() {
 
 		}
 
-		public MobileCombustionUD(String description, String facilityId, String actType, String fuelSource,
-				String vehicleType, String actAmt, String unit, String co2, String ch4, String n2o, String co2e,
-				String biofuelCo2, String efCo2e) {
+		public MobileCombustionUD(String description, String actType, String fuelSource, String vehicleType,
+				String actAmt, String unit, String co2, String ch4, String n2o, String co2e, String biofuelCo2,
+				String efCo2e) {
 			this.description = description;
-			this.facilityId = facilityId;
 			this.actType = actType;
 			this.fuelSource = fuelSource;
 			this.vehicleType = vehicleType;
@@ -371,14 +383,6 @@ public class ScopeUserData {
 
 		public void setDescription(String description) {
 			this.description = description;
-		}
-
-		public String getFacilityId() {
-			return facilityId;
-		}
-
-		public void setFacilityId(String facilityId) {
-			this.facilityId = facilityId;
 		}
 
 		public String getActType() {
@@ -471,16 +475,14 @@ public class ScopeUserData {
 
 		@Override
 		public String toString() {
-			return facilityId + " $$ " + actType + " $$ " + fuelSource + " $$ " + vehicleType + " $$ " + actAmt + " $$ "
-					+ unit + " $$ " + co2 + " $$ " + ch4 + " $$ " + n2o + " $$ " + co2e + " $$ " + biofuelCo2 + " $$ "
-					+ efCo2e + " $$ " + description;
+			return actType + " $$ " + fuelSource + " $$ " + vehicleType + " $$ " + actAmt + " $$ " + unit + " $$ " + co2
+					+ " $$ " + ch4 + " $$ " + n2o + " $$ " + co2e + " $$ " + biofuelCo2 + " $$ " + efCo2e + " $$ "
+					+ description;
 		}
 
 	}
 
 	public static class RefrigerantsUD {
-		@Field("facilityId")
-		private String facilityId = "0";
 		@Field("typeACandRefEquip")
 		private String typeACandRefEquip = "0";
 		@Field("refUsed")
@@ -520,12 +522,11 @@ public class ScopeUserData {
 
 		}
 
-		public RefrigerantsUD(String facilityId, String typeACandRefEquip, String refUsed, String refInvtryBgnYear,
+		public RefrigerantsUD(String typeACandRefEquip, String refUsed, String refInvtryBgnYear,
 				String refInvtryEndYear, String refPurchased, String refReturnedByUsers, String refReturnedRecycling,
 				String refChargedEquipment, String refDelivered, String refReturnedProducers, String refSentRecycling,
 				String refSentDestruction, String co2Equivalent, String nameplateCap, String particalCharge,
 				String fullCharge, String refChargedEquipmentZ) {
-			this.facilityId = facilityId;
 			this.typeACandRefEquip = typeACandRefEquip;
 			this.refUsed = refUsed;
 			this.refInvtryBgnYear = refInvtryBgnYear;
@@ -543,14 +544,6 @@ public class ScopeUserData {
 			this.particalCharge = particalCharge;
 			this.fullCharge = fullCharge;
 			this.refChargedEquipmentZ = refChargedEquipmentZ;
-		}
-
-		public String getFacilityId() {
-			return facilityId;
-		}
-
-		public void setFacilityId(String facilityId) {
-			this.facilityId = facilityId;
 		}
 
 		public String getTypeACandRefEquip() {
@@ -691,20 +684,17 @@ public class ScopeUserData {
 
 		@Override
 		public String toString() {
-			return facilityId + " $$ " + typeACandRefEquip + " $$ " + refUsed + " $$ " + refInvtryBgnYear + " $$ "
-					+ refInvtryEndYear + " $$ " + refPurchased + " $$ " + refReturnedByUsers + " $$ "
-					+ refReturnedRecycling + " $$ " + refChargedEquipment + " $$ " + refDelivered + " $$ "
-					+ refReturnedProducers + " $$ " + refSentRecycling + " $$ " + refSentDestruction + " $$ "
-					+ co2Equivalent + " $$ " + nameplateCap + " $$ " + particalCharge + " $$ " + fullCharge + " $$ "
-					+ refChargedEquipmentZ;
+			return typeACandRefEquip + " $$ " + refUsed + " $$ " + refInvtryBgnYear + " $$ " + refInvtryEndYear + " $$ "
+					+ refPurchased + " $$ " + refReturnedByUsers + " $$ " + refReturnedRecycling + " $$ "
+					+ refChargedEquipment + " $$ " + refDelivered + " $$ " + refReturnedProducers + " $$ "
+					+ refSentRecycling + " $$ " + refSentDestruction + " $$ " + co2Equivalent + " $$ " + nameplateCap
+					+ " $$ " + particalCharge + " $$ " + fullCharge + " $$ " + refChargedEquipmentZ;
 		}
 
 	}
 
 	public static class PurchasedElectricityUD {
 
-		@Field("facilityId")
-		private String facilityId = "0";
 		@Field("amtElecConsumption")
 		private String amtElecConsumption = "0";
 		@Field("units")
@@ -730,9 +720,8 @@ public class ScopeUserData {
 
 		}
 
-		public PurchasedElectricityUD(String facilityId, String amtElecConsumption, String units, String calcAppr,
-				String typeEF, String customEF, String co2, String ch4, String n2o, String co2e, String efCo2e) {
-			this.facilityId = facilityId;
+		public PurchasedElectricityUD(String amtElecConsumption, String units, String calcAppr, String typeEF,
+				String customEF, String co2, String ch4, String n2o, String co2e, String efCo2e) {
 			this.amtElecConsumption = amtElecConsumption;
 			this.units = units;
 			this.calcAppr = calcAppr;
@@ -743,14 +732,6 @@ public class ScopeUserData {
 			this.n2o = n2o;
 			this.co2e = co2e;
 			this.efCo2e = efCo2e;
-		}
-
-		public String getFacilityId() {
-			return facilityId;
-		}
-
-		public void setFacilityId(String facilityId) {
-			this.facilityId = facilityId;
 		}
 
 		public String getAmtElecConsumption() {
@@ -835,8 +816,8 @@ public class ScopeUserData {
 
 		@Override
 		public String toString() {
-			return facilityId + " $$ " + amtElecConsumption + " $$ " + units + " $$ " + calcAppr + " $$ " + typeEF
-					+ " $$ " + customEF + " $$ " + co2 + " $$ " + ch4 + " $$ " + n2o + " $$ " + co2e + " $$ " + efCo2e;
+			return amtElecConsumption + " $$ " + units + " $$ " + calcAppr + " $$ " + typeEF + " $$ " + customEF
+					+ " $$ " + co2 + " $$ " + ch4 + " $$ " + n2o + " $$ " + co2e + " $$ " + efCo2e;
 		}
 
 	}
@@ -855,6 +836,18 @@ public class ScopeUserData {
 		private String activityType = "";
 		@Field("vehicleType")
 		private String vehicleType = "";
+		@Field("amtRyc")
+		private String amtRyc = "0";
+		@Field("amtLfl")
+		private String amtLfl = "0";
+		@Field("amtComb")
+		private String amtComb = "0";
+		@Field("amtComp")
+		private String amtComp = "0";
+		@Field("amtADd")
+		private String amtADd = "0";
+		@Field("amtADw")
+		private String amtADw = "0";
 		@Field("amtActType")
 		private String amtActType = "0";
 		@Field("unit")
@@ -877,14 +870,21 @@ public class ScopeUserData {
 		}
 
 		public TransportUD(String description, String category, String efDataset, String modeTransport,
-				String activityType, String vehicleType, String amtActType, String unit, String co2, String ch4,
-				String n2o, String co2e, String biofuelCo2, String efCo2e) {
+				String activityType, String vehicleType, String amtRyc, String amtLfl, String amtComb, String amtComp,
+				String amtADd, String amtADw, String amtActType, String unit, String co2, String ch4, String n2o,
+				String co2e, String biofuelCo2, String efCo2e) {
 			this.description = description;
 			this.category = category;
 			this.efDataset = efDataset;
 			this.modeTransport = modeTransport;
 			this.activityType = activityType;
 			this.vehicleType = vehicleType;
+			this.amtRyc = amtRyc;
+			this.amtLfl = amtLfl;
+			this.amtComb = amtComb;
+			this.amtComp = amtComp;
+			this.amtADd = amtADd;
+			this.amtADw = amtADw;
 			this.amtActType = amtActType;
 			this.unit = unit;
 			this.co2 = co2;
@@ -941,6 +941,54 @@ public class ScopeUserData {
 
 		public void setVehicleType(String vehicleType) {
 			this.vehicleType = vehicleType;
+		}
+
+		public String getAmtRyc() {
+			return amtRyc;
+		}
+
+		public void setAmtRyc(String amtRyc) {
+			this.amtRyc = amtRyc;
+		}
+
+		public String getAmtLfl() {
+			return amtLfl;
+		}
+
+		public void setAmtLfl(String amtLfl) {
+			this.amtLfl = amtLfl;
+		}
+
+		public String getAmtComb() {
+			return amtComb;
+		}
+
+		public void setAmtComb(String amtComb) {
+			this.amtComb = amtComb;
+		}
+
+		public String getAmtComp() {
+			return amtComp;
+		}
+
+		public void setAmtComp(String amtComp) {
+			this.amtComp = amtComp;
+		}
+
+		public String getAmtADd() {
+			return amtADd;
+		}
+
+		public void setAmtADd(String amtADd) {
+			this.amtADd = amtADd;
+		}
+
+		public String getAmtADw() {
+			return amtADw;
+		}
+
+		public void setAmtADw(String amtADw) {
+			this.amtADw = amtADw;
 		}
 
 		public String getAmtActType() {
@@ -1009,9 +1057,11 @@ public class ScopeUserData {
 
 		@Override
 		public String toString() {
-			return category + " $$ " + efDataset + " $$ " + modeTransport + " $$ " + activityType + " $$ " + vehicleType
-					+ " $$ " + amtActType + " $$ " + unit + " $$ " + co2 + " $$ " + ch4 + " $$ " + n2o + " $$ " + co2e
-					+ " $$ " + biofuelCo2 + " $$ " + efCo2e + " $$ " + description;
+			return description + " $$ " + category + " $$ " + efDataset + " $$ " + modeTransport + " $$ " + activityType
+					+ " $$ " + vehicleType + " $$ " + amtRyc + " $$ " + amtLfl + " $$ " + amtComb + " $$ " + amtComp
+					+ " $$ " + amtADd + " $$ " + amtADw + " $$ " + amtActType + " $$ " + unit + " $$ " + co2 + " $$ "
+					+ ch4 + " $$ " + n2o + " $$ " + co2e + " $$ " + biofuelCo2 + " $$ " + efCo2e;
 		}
+
 	}
 }

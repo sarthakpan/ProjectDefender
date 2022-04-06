@@ -3,7 +3,7 @@
         <div class="col-md-6 col-xxl-3 my-3">
             <div class="card h-md-100 shadow rounded">
                 <div class="card-title pb-0">
-                    <h6 class="mb-0 ml-3 mt-2 d-flex align-items-center">Company</h6>
+                    <h6 class="mb-0 ml-3 mt-2 d-flex align-items-center text-info">{{ parentCompanyName }}</h6>
                 </div>
                 <div class="card-body d-flex flex-column justify-content-end">
                     <!-- <div class="row"> -->
@@ -107,9 +107,21 @@
                                 <option value="Heat/Steam">Purchased Electricity - Heat/Steam</option>
                                 <option value="Scope2 Total Location Based + Heat/Steam">Scope2 Total Location Based + Heat/Steam</option>
                                 <option value="Scope2 Total Market Based + Heat/Steam">Scope2 Total Market Based + Heat/Steam</option>
+                                <option value="Purchased Goods and Services">Purchased Goods and Services</option>
+                                <option value="Capital Goods">Capital Goods</option>
+                                <option value="Fuel- and Energy-Related Activities Not Included in Scope 1 or Scope 2">Fuel- and Energy-Related Activities</option>
                                 <option value="Upstream T&D">Upstream T&D</option>
+                                <option value="Waste Generated in Operations">Waste Generated in Operations</option>
                                 <option value="Business Travel">Business Travel</option>
                                 <option value="Employee Commute">Employee Commute</option>
+                                <option value="Upstream Leased Assets">Upstream Leased Assets</option>
+                                <option value="Downstream Transportation and Distribution">Downstream Transportation and Distribution</option>
+                                <option value="Processing of Sold Products">Processing of Sold Products</option>
+                                <option value="Use of Sold Products">Use of Sold Products</option>
+                                <option value="End-of-Life Treatment of Sold Products">End-of-Life Treatment of Sold Products</option>
+                                <option value="Downstream Leased Assets">Downstream Leased Assets</option>
+                                <option value="Franchises">Franchises</option>
+                                <option value="Investments">Investments</option>
                                 <option value="Scope1 Biogenic">Scope1 Biogenic</option>
                                 <option value="Scope3 Biogenic">Scope3 Biogenic</option>
                             </select>
@@ -172,9 +184,25 @@
                         </td>
                     </tr>
                     <tr>
-                        <th rowspan="3">Scope 3</th>
+                        <th rowspan="15">Scope 3</th>
+                        <th>Purchased Goods and Services</th>
+                        <td *ngFor="let each of getValues('Purchased Goods and Services')">{{each| slice:0:7}}</td>
+                    </tr>
+                    <tr>
+                        <th>Capital Goods</th>
+                        <td *ngFor="let each of getValues('Capital Goods')">{{each| slice:0:7}}</td>
+                    </tr>
+                    <tr>
+                        <th>Fuel- and Energy-Related Activities</th>
+                        <td *ngFor="let each of getValues('Fuel- and Energy-Related Activities Not Included in Scope 1 or Scope 2')">{{each| slice:0:7}}</td>
+                    </tr>
+                    <tr>
                         <th>Upstream T&D</th>
                         <td *ngFor="let each of getValues('Upstream T&D')">{{each| slice:0:7}}</td>
+                    </tr>
+                    <tr>
+                        <th>Waste Generated in Operations</th>
+                        <td *ngFor="let each of getValues('Waste Generated in Operations')">{{each| slice:0:7}}</td>
                     </tr>
                     <tr>
                         <th>Business Travel</th>
@@ -183,6 +211,38 @@
                     <tr>
                         <th>Employee Commute</th>
                         <td *ngFor="let each of getValues('Employee Commute')">{{each| slice:0:7}}</td>
+                    </tr>
+                    <tr>
+                        <th>Upstream Leased Assets</th>
+                        <td *ngFor="let each of getValues('Upstream Leased Assets')">{{each| slice:0:7}}</td>
+                    </tr>
+                    <tr>
+                        <th>Downstream Transportation and Distribution</th>
+                        <td *ngFor="let each of getValues('Downstream Transportation and Distribution')">{{each| slice:0:7}}</td>
+                    </tr>
+                    <tr>
+                        <th>Processing of Sold Products</th>
+                        <td *ngFor="let each of getValues('Processing of Sold Products')">{{each| slice:0:7}}</td>
+                    </tr>
+                    <tr>
+                        <th>Use of Sold Products</th>
+                        <td *ngFor="let each of getValues('Use of Sold Products')">{{each| slice:0:7}}</td>
+                    </tr>
+                    <tr>
+                        <th>End-of-Life Treatment of Sold Products</th>
+                        <td *ngFor="let each of getValues('End-of-Life Treatment of Sold Products')">{{each| slice:0:7}}</td>
+                    </tr>
+                    <tr>
+                        <th>Downstream Leased Assets</th>
+                        <td *ngFor="let each of getValues('Downstream Leased Assets')">{{each| slice:0:7}}</td>
+                    </tr>
+                    <tr>
+                        <th>Franchises</th>
+                        <td *ngFor="let each of getValues('Franchises')">{{each| slice:0:7}}</td>
+                    </tr>
+                    <tr>
+                        <th>Investments</th>
+                        <td *ngFor="let each of getValues('Investments')">{{each| slice:0:7}}</td>
                     </tr>
                     <tr>
                         <th rowspan="2">Biogenic</th>

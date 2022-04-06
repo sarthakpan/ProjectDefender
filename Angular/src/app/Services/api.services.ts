@@ -3,7 +3,9 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Users } from './interface';
 
-const API_URL = 'http://127.0.0.1:2700/api/';
+// const API_URL = 'http://127.0.0.1:2700/api/';
+const API_URL = 'http://192.168.0.102:2700/api/';
+
 
 @Injectable({
     providedIn: 'root'
@@ -19,6 +21,28 @@ export class APIService {
     postUser(body: any): Observable<any> {
         const headers = new HttpHeaders().set("Content-Type", "application/json");
         return this.http.post(API_URL + 'user', JSON.stringify(body), { headers })
+    }
+
+    putUpdateUser(body: any): Observable<any> {
+        const headers = new HttpHeaders().set("Content-Type", "application/json");
+        return this.http.put(API_URL + 'userupdate', JSON.stringify(body), { headers })
+    }
+
+    getLogin(emailId: String, password: String): Observable<any> {
+        return this.http.get(API_URL + 'login?emailId=' + emailId + '&password=' + password);
+    }
+
+    putChangePassword(emailId: String, body: any): Observable<any> {
+        const headers = new HttpHeaders().set("Content-Type", "application/json");
+        return this.http.put(API_URL + 'changepassword?emailId=' + emailId, JSON.stringify(body), { headers })
+    }
+
+    getValidateEmail(emailId: String): Observable<any> {
+        return this.http.get(API_URL + 'validateemail?emailId=' + emailId)
+    }
+
+    putPasswordUpdate(emailId: String, password: String): Observable<any> {
+        return this.http.put(API_URL + 'resetpassword?emailId=' + emailId + '&password=' + password, {})
     }
 
     getBusiness(companyId: String): Observable<any> {
@@ -40,9 +64,10 @@ export class APIService {
         return this.http.put(API_URL + 'business/customef/' + companyId, JSON.stringify(body), { headers })
     }
 
-    getLogin(emailId: String, password: String): Observable<any> {
-        return this.http.get(API_URL + 'login?emailId=' + emailId + '&password=' + password);
+    deleteBusiness(urlpath: String, companyId: String, id: String): Observable<any> {
+        return this.http.delete(API_URL + 'business/' + urlpath + '?companyId=' + companyId + '&id=' + id);
     }
+
     getScopeUserData(companyId: String, userId?: String): Observable<any> {
         if (!userId)
             return this.http.get(API_URL + 'scopeuserdata?CompanyId=' + companyId);
@@ -66,12 +91,6 @@ export class APIService {
         return this.http.post(API_URL + 'scopeuserdata', JSON.stringify(body), { headers })
     }
 
-    getValidateEmail(emailId: String): Observable<any> {
-        return this.http.get(API_URL + 'validateemail?emailId=' + emailId)
-    }
-    putPasswordUpdate(emailId: String, password: String): Observable<any> {
-        return this.http.put(API_URL + 'resetpassword?emailId=' + emailId + '&password=' + password, {})
-    }
     getDropdowns(): Observable<any> {
         return this.http.get(API_URL + "dropdown")
     }
@@ -80,22 +99,26 @@ export class APIService {
         return this.http.get(API_URL + 'company')
     }
 
+    postCompany(body: any): Observable<any> {
+        const headers = new HttpHeaders().set("Content-Type", "application/json");
+        return this.http.post(API_URL + 'company', JSON.stringify(body), { headers })
+    }
+
     getSummary(companyId: String): Observable<any> {
         return this.http.get(API_URL + 'summary?companyId=' + companyId)
     }
 
-    putChangePassword(emailId: String, body: any): Observable<any> {
-        const headers = new HttpHeaders().set("Content-Type", "application/json");
-        return this.http.put(API_URL + 'changepassword?emailId=' + emailId, JSON.stringify(body), { headers })
+    getSuperSummary(companyName: String): Observable<any> {
+        return this.http.get(API_URL + 'supersummary?parentCompanyName=' + companyName)
     }
 
     postFileUpload(body: any, file: File): Observable<any> {
         // const headers = new HttpHeaders().set("Content-Type", "multipart/form-data");
         const formdata: FormData = new FormData();
 
-        formdata.append('file', file);  
+        formdata.append('file', file);
         formdata.append('body', JSON.stringify(body))
-        
-        return this.http.post(API_URL + 'upload' , formdata)
+
+        return this.http.post(API_URL + 'upload', formdata)
     }
 }

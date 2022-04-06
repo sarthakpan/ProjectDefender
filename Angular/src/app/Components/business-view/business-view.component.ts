@@ -15,7 +15,7 @@ export class BusinessViewComponent implements OnInit {
   ngOnInit(): void {
     this.api.getBusiness(this.gs.user.companyId).subscribe(res => { this.business = res[0] })
   }
-  onDelete() {
+  onDelete(id: string, url: string) {
     Swal.fire({
       title: 'Are you sure?',
       text: "You won't be able to revert this!",
@@ -26,11 +26,22 @@ export class BusinessViewComponent implements OnInit {
       confirmButtonText: 'Yes, delete it!'
     }).then((result) => {
       if (result.isConfirmed) {
-        Swal.fire(
-          'Deleted!',
-          'Your file has been deleted.',
-          'success'
-        )
+        this.api.deleteBusiness(url, this.gs.user.companyId, id).subscribe(res => {
+          Swal.fire(
+            'Deleted!',
+            'Your file has been deleted.',
+            'success'
+          );
+          location.reload();
+        }, error => {
+          console.log(error);
+          Swal.fire(
+            'Failed!',
+            'Delete failed.',
+            'error'
+          )
+        })
+
       }
     })
   }

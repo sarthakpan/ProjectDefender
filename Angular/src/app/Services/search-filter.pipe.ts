@@ -17,6 +17,7 @@ export class SearchFilterPipe implements PipeTransform {
 @Pipe({ name: 'filter' })
 export class FilterPipe implements PipeTransform {
     transform(items?: Array<any>, key?: string, value?: string, returnColumn?: string): Array<any> {
+        // console.log(items, key, value, returnColumn);
         if (!items) return [];
         if (!value || new RegExp('null').test(value)) return [];
         if (!value || new RegExp('__').test(value)) return [];

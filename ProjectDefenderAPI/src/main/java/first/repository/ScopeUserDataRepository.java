@@ -16,5 +16,7 @@ public interface ScopeUserDataRepository extends MongoRepository<ScopeUserData, 
 
 	public List<ScopeUserData> findBycompanyId(String companyId);
 
-//	public List<ScopeUserData> findByYearAndCompanyId(String year, String companyId);
+	public List<ScopeUserData> findByparentCompanyName(String parentCompanyName);
+
+	public List<ScopeUserData> findByFacilityNameAndCompanyId(String facilityName, String companyId);
 }

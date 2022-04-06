@@ -36,13 +36,13 @@
               </div>
               <div class="form-row">
                 <div class="form-group col-md-6">
-                  <label class="fieldlabels">Choose file to upload data from file: </label><br>
+                  <label class="fieldlabels">Choose file to upload data from file: </label><br />
                   <input type="file" (change)="selectFile($event)" />
                   <input type="button" class="action-button icon" value="Upload &#xf574;" (click)="upload()" />
                 </div>
                 <div class="form-group col-md-6">
                   <div class="alert alert-info m-3">
-                    <label class="fieldlabels">Download the template file for upload: </label><br>
+                    <label class="fieldlabels">Download the template file for upload: </label><br />
                     <a class="btn download-button icon" href="/assets/inputTemplate.xlsx"
                       download="inputTemplate.xlsx">Download &#xf019;</a>
                   </div>
@@ -57,7 +57,7 @@
                 </div>
               </div>
               <div class="form-row">
-                <div class="form-group col-md-6">
+                <div class="form-group col-md-4">
                   <label class="fieldlabels">Year: </label>
                   <span *ngIf="
                       ScopeForm.controls['year']?.invalid &&
@@ -71,7 +71,7 @@
                     </option>
                   </select>
                 </div>
-                <div class="form-group col-md-6">
+                <div class="form-group col-md-4">
                   <label class="fieldlabels">Dataset: </label>
                   <span *ngIf="
                       ScopeForm.controls['dataset']?.invalid &&
@@ -88,16 +88,27 @@
                     </option>
                   </select>
                 </div>
+                <div class="form-group col-md-4">
+                  <label class="fieldlabels">Facility Name: </label>
+                  <span *ngIf="
+                      ScopeForm.controls['facilityName']?.invalid &&
+                      ScopeForm.controls['facilityName']?.touched
+                    " class="text-danger">
+                    Facility Name is required.
+                  </span>
+                  <select formControlName="facilityName" required>
+                    <option *ngFor="let item of business?.facilityInformation" [value]="item.facilityID">
+                      {{ item.facilityID }}
+                    </option>
+                  </select>
+                </div>
               </div>
             </div>
-            <!-- <pre>{{
-              ScopeForm.get("year")?.status && ScopeForm.get("dataset")?.status
-            }}</pre> -->
-            <input type="button" name="next" class="next action-button icon" value="Next &#xf101;" [disabled]="
-                ScopeForm.get('year')?.status === 'INVALID' &&
-                ScopeForm.get('dataset')?.status === 'INVALID'
-              " />
-            <!-- [disabled]="ScopeForm.status==='INVALID'" -->
+            <input type="button" name="next" class="next action-button icon" value="Next &#xf101;" />
+            <!-- [disabled]="
+                ScopeForm.get('year')?.status === 'INVALID' ||
+                ScopeForm.get('dataset')?.status === 'INVALID' ||
+                ScopeForm.get('facilityId')?.status === 'INVALID' "-->
           </fieldset>
           <fieldset formGroupName="stationaryCombustion">
             <div class="form-card">
@@ -110,15 +121,15 @@
                 </div>
               </div>
               <div class="form-row">
-                <div class="form-group col-md-4">
+                <!-- <div class="form-group col-md-4">
                   <label class="fieldlabels">Facility ID: </label>
                   <select formControlName="facilityId">
                     <option *ngFor="let item of business?.facilityInformation" [value]="item.facilityID">
                       {{ item.facilityID }}
                     </option>
                   </select>
-                </div>
-                <div class="form-group col-md-4">
+                </div> -->
+                <div class="form-group col-md-3">
                   <label class="fieldlabels">Custom Emission Factors?:</label><br />
                   <label class="switch" style="left: 30%">
                     <input type="checkbox" formControlName="customEF" />
@@ -127,43 +138,32 @@
                 </div>
                 <div class="form-group col-md-4">
                   <label class="fieldlabels">Fuel: </label>
-                  <span *ngIf="
+                  <!-- <span *ngIf="
                       ScopeForm.get('stationaryCombustion.fuel')?.invalid &&
                       ScopeForm.get('stationaryCombustion.fuel')?.touched
                     " class="text-danger">
                     Fuel is required.
-                  </span>
+                  </span> -->
                   <ng-container *ngIf="
                       ScopeForm.value.stationaryCombustion.customEF;
                       else elseBlock
                     ">
-                    <select formControlName="fuel" [required]="
-                        ScopeForm.get('stationaryCombustion.facilityId')
-                          ?.value != null
-                          ? true
-                          : false
-                      ">
+                    <select formControlName="fuel">
                       <option *ngFor="let item of business?.customEmissionFactors" [value]="item.name">
                         {{ item.name }}
                       </option>
                     </select>
                   </ng-container>
                   <ng-template #elseBlock>
-                    <select formControlName="fuel" [required]="
-                        ScopeForm.get('stationaryCombustion.facilityId')
-                          ?.value != null
-                          ? true
-                          : false
-                      ">
+                    <select formControlName="fuel">
                       <option *ngFor="let item of dropdowns?.stationaryCombustionType" [value]="item">
                         {{ item }}
                       </option>
                     </select>
                   </ng-template>
                 </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group col-md-6">
+
+                <div class="form-group col-md-3">
                   <label class="fieldlabels">Amount of fuel: </label>
                   <span *ngIf="
                       ScopeForm.get('stationaryCombustion.amtFuel')?.invalid &&
@@ -172,17 +172,14 @@
                     Amount of fuel is required.
                   </span>
                   <input type="number" min="0" formControlName="amtFuel" [required]="
-                      ScopeForm.get('stationaryCombustion.facilityId')?.value ==
-                        null ||
-                      ScopeForm.get('stationaryCombustion.facilityId')
-                        ?.value === '0'
+                      ScopeForm.get('stationaryCombustion.fuel')?.value == null
                         ? false
                         : true
                     " />
                 </div>
-                <div class="form-group col-md-6">
-                  <label class="fieldlabels" style="padding-right: 20px">Units:
-                  </label>
+
+                <div class="form-group col-md-2">
+                  <label class="fieldlabels">Units: </label>
                   <span *ngIf="
                       ScopeForm.get('stationaryCombustion.units')?.invalid &&
                       ScopeForm.get('stationaryCombustion.units')?.touched
@@ -190,10 +187,7 @@
                     Units is required.
                   </span>
                   <select formControlName="units" [required]="
-                      ScopeForm.get('stationaryCombustion.facilityId')?.value ==
-                        null ||
-                      ScopeForm.get('stationaryCombustion.facilityId')
-                        ?.value === '0'
+                      ScopeForm.get('stationaryCombustion.fuel')?.value == null
                         ? false
                         : true
                     ">
@@ -240,43 +234,29 @@
                   <h2 class="steps">Step 2 - 6</h2>
                 </div>
               </div>
-              <div class="form-row">
-                <div class="form-group col-md-4">
-                  <label class="fieldlabels">Description: </label>
-                  <input type="text" formControlName="description" />
-                </div>
-                <div class="form-group col-md-4">
+              <!-- <div class="form-row"> -->
+
+              <!-- <div class="form-group col-md-4">
                   <label class="fieldlabels">Facility ID: </label>
                   <select formControlName="facilityId">
                     <option *ngFor="let item of business?.facilityInformation" [value]="item.facilityID">
                       {{ item.facilityID }}
                     </option>
                   </select>
-                </div>
+                </div> -->
+
+              <!-- </div> -->
+              <div class="form-row">
                 <div class="form-group col-md-4">
                   <label class="fieldlabels">Activity Type: </label>
-                  <span *ngIf="
-                      ScopeForm.get('mobileCombustion.actType')?.invalid &&
-                      ScopeForm.get('mobileCombustion.actType')?.touched
-                    " class="text-danger">
-                    Activity Type is required.
-                  </span>
-                  <select formControlName="actType" [required]="
-                      ScopeForm.get('mobileCombustion.facilityId')?.value ==
-                        null ||
-                      ScopeForm.get('mobileCombustion.facilityId')?.value ===
-                        '0'
-                        ? false
-                        : true
-                    ">
+                  <select formControlName="actType">
+                    <option value=""></option>
                     <option *ngFor="let item of dropdowns?.s1ActivityType" [value]="item.name">
                       {{ item.name }}
                     </option>
                   </select>
                 </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group col-md-6">
+                <div class="form-group col-md-4">
                   <label class="fieldlabels">Fuel Source: </label>
                   <span *ngIf="
                       ScopeForm.get('mobileCombustion.fuelSource')?.invalid &&
@@ -290,10 +270,9 @@
                       else elseBlock1
                     ">
                     <select formControlName="fuelSource" [required]="
-                        ScopeForm.get('mobileCombustion.facilityId')?.value ==
+                        ScopeForm.get('mobileCombustion.actType')?.value ==
                           null ||
-                        ScopeForm.get('mobileCombustion.facilityId')?.value ===
-                          '0'
+                        ScopeForm.get('mobileCombustion.actType')?.value === ''
                           ? false
                           : true
                       ">
@@ -304,10 +283,9 @@
                   </ng-container>
                   <ng-template #elseBlock1>
                     <select formControlName="fuelSource" [required]="
-                        ScopeForm.get('mobileCombustion.facilityId')?.value ==
+                        ScopeForm.get('mobileCombustion.actType')?.value ==
                           null ||
-                        ScopeForm.get('mobileCombustion.facilityId')?.value ===
-                          '0'
+                        ScopeForm.get('mobileCombustion.actType')?.value === ''
                           ? false
                           : true
                       ">
@@ -321,7 +299,7 @@
                     ScopeForm.value.mobileCombustion.actType !==
                     'Custom emission factor'
                   ">
-                  <div class="form-group col-md-6">
+                  <div class="form-group col-md-4">
                     <label class="fieldlabels">Vehicle Type: </label>
                     <span *ngIf="
                         ScopeForm.get('mobileCombustion.vehicleType')
@@ -331,12 +309,9 @@
                       Vehicle Type is required.
                     </span>
                     <select formControlName="vehicleType" [required]="
-                        ScopeForm.get('mobileCombustion.facilityId')?.value ==
+                        ScopeForm.get('mobileCombustion.actType')?.value ==
                           null ||
-                        ScopeForm.get('mobileCombustion.facilityId')?.value ===
-                          '0' ||
-                        ScopeForm.get('mobileCombustion.actType')?.value !==
-                          'Custom emission factor'
+                        ScopeForm.get('mobileCombustion.actType')?.value === ''
                           ? false
                           : true
                       ">
@@ -354,7 +329,7 @@
                 </ng-container>
               </div>
               <div class="form-row">
-                <div class="form-group col-md-6">
+                <div class="form-group col-md-4">
                   <label class="fieldlabels">Activity Amount: </label>
                   <span *ngIf="
                       ScopeForm.get('mobileCombustion.actAmt')?.invalid &&
@@ -363,15 +338,14 @@
                     Activity Amount is required.
                   </span>
                   <input type="number" min="0" formControlName="actAmt" [required]="
-                      ScopeForm.get('mobileCombustion.facilityId')?.value ==
+                      ScopeForm.get('mobileCombustion.actType')?.value ==
                         null ||
-                      ScopeForm.get('mobileCombustion.facilityId')?.value ===
-                        '0'
+                      ScopeForm.get('mobileCombustion.actType')?.value === ''
                         ? false
                         : true
                     " />
                 </div>
-                <div class="form-group col-md-6">
+                <div class="form-group col-md-4">
                   <label class="fieldlabels">Unit: </label>
                   <span *ngIf="
                       ScopeForm.get('mobileCombustion.unit')?.invalid &&
@@ -380,10 +354,9 @@
                     Unit of Fuel is required.
                   </span>
                   <select formControlName="unit" [required]="
-                      ScopeForm.get('mobileCombustion.facilityId')?.value ==
+                      ScopeForm.get('mobileCombustion.actType')?.value ==
                         null ||
-                      ScopeForm.get('mobileCombustion.facilityId')?.value ===
-                        '0'
+                      ScopeForm.get('mobileCombustion.actType')?.value === ''
                         ? false
                         : true
                     ">
@@ -397,6 +370,10 @@
                       {{ item }}
                     </option>
                   </select>
+                </div>
+                <div class="form-group col-md-4">
+                  <label class="fieldlabels">Description: </label>
+                  <input type="text" formControlName="description" />
                 </div>
                 <!-- <div class="form-group">
                   <section id="unitbtn" class="form-group">
@@ -441,11 +418,26 @@
                 </div>
               </div>
               <div class="form-row" style="align-items: baseline">
-                <div class="form-group col-md-6">
+                <!-- <div class="form-group col-md-6">
                   <label class="fieldlabels">Facility ID: </label>
                   <select formControlName="facilityId">
                     <option *ngFor="let item of business?.facilityInformation" [value]="item.facilityID">
                       {{ item.facilityID }}
+                    </option>
+                  </select>
+                </div> -->
+                <div class="form-group col-md-6">
+                  <label class="fieldlabels">Refrigerant Used: </label>
+                  <!-- <span *ngIf="
+                      ScopeForm.get('refrigerants.refUsed')?.invalid &&
+                      ScopeForm.get('refrigerants.refUsed')?.touched
+                    " class="text-danger">
+                    This field is required.
+                  </span> -->
+                  <select formControlName="refUsed">
+                    <option value=""></option>
+                    <option *ngFor="let item of dropdowns?.refCommonName" [value]="item">
+                      {{ item }}
                     </option>
                   </select>
                 </div>
@@ -454,26 +446,8 @@
                   </label>
                   <input type="text" formControlName="typeACandRefEquip" />
                 </div>
-                <div class="form-group col-md-6">
-                  <label class="fieldlabels">Refrigerant Used: </label>
-                  <span *ngIf="
-                      ScopeForm.get('refrigerants.refUsed')?.invalid &&
-                      ScopeForm.get('refrigerants.refUsed')?.touched
-                    " class="text-danger">
-                    This field is required.
-                  </span>
-                  <select formControlName="refUsed" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
-                        ? false
-                        : true
-                    ">
-                    <option value=""></option>
-                    <option *ngFor="let item of dropdowns?.refCommonName" [value]="item">
-                      {{ item }}
-                    </option>
-                  </select>
-                </div>
+              </div>
+              <div class="form-row" style="align-items: baseline">
                 <div class="form-group col-md-6">
                   <label class="fieldlabels">Refrigerant inventory (in storage, not equipment) at the
                     beginning of the year:
@@ -485,14 +459,12 @@
                     This field is required.
                   </span>
                   <input type="number" min="0" formControlName="refInvtryBgnYear" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
+                      ScopeForm.get('refrigerants.refUsed')?.value == null ||
+                      ScopeForm.get('refrigerants.refUsed')?.value === ''
                         ? false
                         : true
                     " />
                 </div>
-              </div>
-              <div class="form-row" style="align-items: baseline">
                 <div class="form-group col-md-6">
                   <label class="fieldlabels">Refrigerant inventory (in storage, not equipment) at the
                     end of the year:
@@ -504,8 +476,8 @@
                     This field is required.
                   </span>
                   <input type="number" min="0" formControlName="refInvtryEndYear" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
+                      ScopeForm.get('refrigerants.refUsed')?.value == null ||
+                      ScopeForm.get('refrigerants.refUsed')?.value === ''
                         ? false
                         : true
                     " />
@@ -520,8 +492,8 @@
                     This field is required.
                   </span>
                   <input type="number" min="0" formControlName="refPurchased" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
+                      ScopeForm.get('refrigerants.refUsed')?.value == null ||
+                      ScopeForm.get('refrigerants.refUsed')?.value === ''
                         ? false
                         : true
                     " />
@@ -537,8 +509,8 @@
                     This field is required.
                   </span>
                   <input type="number" min="0" formControlName="refReturnedByUsers" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
+                      ScopeForm.get('refrigerants.refUsed')?.value == null ||
+                      ScopeForm.get('refrigerants.refUsed')?.value === ''
                         ? false
                         : true
                     " />
@@ -556,14 +528,14 @@
                     This field is required.
                   </span>
                   <input type="number" min="0" formControlName="refReturnedRecycling" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
+                      ScopeForm.get('refrigerants.refUsed')?.value == null ||
+                      ScopeForm.get('refrigerants.refUsed')?.value === ''
                         ? false
                         : true
                     " />
                 </div>
-              </div>
-              <div class="form-row" style="align-items: baseline">
+                <!-- </div>
+              <div class="form-row" style="align-items: baseline"> -->
                 <div class="form-group col-md-6">
                   <label class="fieldlabels">Refrigerant charged into equipment* If not known, see steps
                     A1 to A4 for a default value:
@@ -576,8 +548,8 @@
                     This field is required.
                   </span>
                   <input type="number" min="0" formControlName="refChargedEquipment" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
+                      ScopeForm.get('refrigerants.refUsed')?.value == null ||
+                      ScopeForm.get('refrigerants.refUsed')?.value === ''
                         ? false
                         : true
                     " />
@@ -592,8 +564,8 @@
                     This field is required.
                   </span>
                   <input type="number" min="0" formControlName="refDelivered" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
+                      ScopeForm.get('refrigerants.refUsed')?.value == null ||
+                      ScopeForm.get('refrigerants.refUsed')?.value === ''
                         ? false
                         : true
                     " />
@@ -626,14 +598,14 @@
                     This field is required.
                   </span>
                   <input type="number" min="0" formControlName="refSentRecycling" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
+                      ScopeForm.get('refrigerants.refUsed')?.value == null ||
+                      ScopeForm.get('refrigerants.refUsed')?.value === ''
                         ? false
                         : true
                     " />
                 </div>
-              </div>
-              <div class="form-row" style="align-items: baseline">
+                <!-- </div>
+              <div class="form-row" style="align-items: baseline"> -->
                 <div class="form-group col-md-6">
                   <label class="fieldlabels">Refrigerant sent off-site for destruction:
                   </label>
@@ -645,8 +617,8 @@
                     This field is required.
                   </span>
                   <input type="number" min="0" formControlName="refSentDestruction" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
+                      ScopeForm.get('refrigerants.refUsed')?.value == null ||
+                      ScopeForm.get('refrigerants.refUsed')?.value === ''
                         ? false
                         : true
                     " />
@@ -661,8 +633,8 @@
                     This field is required.
                   </span>
                   <input type="number" min="0" formControlName="nameplateCap" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
+                      ScopeForm.get('refrigerants.refUsed')?.value == null ||
+                      ScopeForm.get('refrigerants.refUsed')?.value === ''
                         ? false
                         : true
                     " />
@@ -677,8 +649,8 @@
                     This field is required.
                   </span>
                   <input type="number" min="0" formControlName="particalCharge" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
+                      ScopeForm.get('refrigerants.refUsed')?.value == null ||
+                      ScopeForm.get('refrigerants.refUsed')?.value === ''
                         ? false
                         : true
                     " />
@@ -693,8 +665,8 @@
                     This field is required.
                   </span>
                   <input type="number" min="0" formControlName="fullCharge" [required]="
-                      ScopeForm.get('refrigerants.facilityId')?.value == null ||
-                      ScopeForm.get('refrigerants.facilityId')?.value === '0'
+                      ScopeForm.get('refrigerants.refUsed')?.value == null ||
+                      ScopeForm.get('refrigerants.refUsed')?.value === ''
                         ? false
                         : true
                     " />
@@ -717,30 +689,17 @@
                 </div>
               </div>
               <div class="form-row" style="align-items: baseline">
-                <div class="form-group col-md-4">
+                <!-- <div class="form-group col-md-4">
                   <label class="fieldlabels">Facility ID: </label>
                   <select formControlName="facilityId">
                     <option *ngFor="let item of business?.facilityInformation" [value]="item.facilityID">
                       {{ item.facilityID }}
                     </option>
                   </select>
-                </div>
+                </div> -->
                 <div class="form-group col-md-4">
                   <label class="fieldlabels">Calculation Approach: </label>
-                  <span *ngIf="
-                      ScopeForm.get('purchasedElectricity.calcAppr')?.invalid &&
-                      ScopeForm.get('purchasedElectricity.calcAppr')?.touched
-                    " class="text-danger">
-                    This field is required.
-                  </span>
-                  <select formControlName="calcAppr" [required]="
-                      ScopeForm.get('purchasedElectricity.facilityId')?.value ==
-                        null ||
-                      ScopeForm.get('purchasedElectricity.facilityId')
-                        ?.value === '0'
-                        ? false
-                        : true
-                    ">
+                  <select formControlName="calcAppr">
                     <option value=""></option>
                     <option *ngFor="let item of dropdowns?.purchasedEnergy" [value]="item.purchasedEnergyType">
                       {{ item.purchasedEnergyType }}
@@ -756,10 +715,10 @@
                     This field is required.
                   </span>
                   <select formControlName="typeEF" [required]="
-                      ScopeForm.get('purchasedElectricity.facilityId')?.value ==
+                      ScopeForm.get('purchasedElectricity.calcAppr')?.value ==
                         null ||
-                      ScopeForm.get('purchasedElectricity.facilityId')
-                        ?.value === '0'
+                      ScopeForm.get('purchasedElectricity.calcAppr')?.value ===
+                        ''
                         ? false
                         : true
                     ">
@@ -775,13 +734,13 @@
                     </option>
                   </select>
                 </div>
-              </div>
-              <div class="form-row" style="align-items: baseline">
+                <!-- </div> -->
+                <!-- <div class="form-row" style="align-items: baseline"> -->
                 <ng-container *ngIf="
                     ScopeForm?.value?.purchasedElectricity?.typeEF ===
                     'Custom emission factor'
                   ">
-                  <div class="form-group col-md-6">
+                  <div class="form-group col-md-4">
                     <label class="fieldlabels">Custom Emission Factor: </label>
                     <span *ngIf="
                         ScopeForm.get('purchasedElectricity.customEF')
@@ -791,10 +750,10 @@
                       This field is required.
                     </span>
                     <select formControlName="customEF" [required]="
-                        ScopeForm.get('purchasedElectricity.facilityId')
-                          ?.value == null ||
-                        ScopeForm.get('purchasedElectricity.facilityId')
-                          ?.value === '0'
+                        ScopeForm.get('purchasedElectricity.calcAppr')?.value ==
+                          null ||
+                        ScopeForm.get('purchasedElectricity.calcAppr')
+                          ?.value === ''
                           ? false
                           : true
                       ">
@@ -810,38 +769,38 @@
                   <label class="fieldlabels">Amount of Electricity Consumption:
                   </label>
                   <span *ngIf="
-                                      ScopeForm.get('purchasedElectricity.amtElecConsumption')
-                                        ?.invalid &&
-                                      ScopeForm.get('purchasedElectricity.amtElecConsumption')
-                                        ?.touched
-                                    " class="text-danger">
+                      ScopeForm.get('purchasedElectricity.amtElecConsumption')
+                        ?.invalid &&
+                      ScopeForm.get('purchasedElectricity.amtElecConsumption')
+                        ?.touched
+                    " class="text-danger">
                     This field is required.
                   </span>
                   <input type="number" formControlName="amtElecConsumption" min="0" [required]="
-                                      ScopeForm.get('purchasedElectricity.facilityId')?.value ==
-                                        null ||
-                                      ScopeForm.get('purchasedElectricity.facilityId')
-                                        ?.value === '0'
-                                        ? false
-                                        : true
-                                    " />
+                      ScopeForm.get('purchasedElectricity.calcAppr')?.value ==
+                        null ||
+                      ScopeForm.get('purchasedElectricity.calcAppr')?.value ===
+                        ''
+                        ? false
+                        : true
+                    " />
                 </div>
                 <div class="form-group col-md-6">
                   <label class="fieldlabels">Units: </label>
                   <span *ngIf="
-                                  ScopeForm.get('purchasedElectricity.units')?.invalid &&
-                                  ScopeForm.get('purchasedElectricity.units')?.touched
-                                " class="text-danger">
+                      ScopeForm.get('purchasedElectricity.units')?.invalid &&
+                      ScopeForm.get('purchasedElectricity.units')?.touched
+                    " class="text-danger">
                     This field is required.
                   </span>
                   <select formControlName="units" [required]="
-                                  ScopeForm.get('purchasedElectricity.facilityId')?.value ==
-                                        null ||
-                                      ScopeForm.get('purchasedElectricity.facilityId')
-                                        ?.value === '0'
-                                        ? false
-                                        : true
-                                ">
+                      ScopeForm.get('purchasedElectricity.calcAppr')?.value ==
+                        null ||
+                      ScopeForm.get('purchasedElectricity.calcAppr')?.value ===
+                        ''
+                        ? false
+                        : true
+                    ">
                     <option *ngFor="let item of dropdowns?.energyUnits" [value]="item">
                       {{ item }}
                     </option>
@@ -885,170 +844,338 @@
                   <h2 class="steps">Step 5 - 6</h2>
                 </div>
               </div>
-              <div class="form-row" style="align-items: baseline">
-                <div class="form-group col-md-4">
-                  <label class="fieldlabels">Category: </label>
-                  <select formControlName="category">
-                    <option *ngFor="let item of dropdowns?.s3Category" [value]="item">
-                      {{ item }}
-                    </option>
-                  </select>
-                </div>
-                <div class="form-group col-md-4">
-                  <label class="fieldlabels">Emission Factor Dataset: </label>
-                  <span *ngIf="
-                      ScopeForm.get('transportation.efDataset')?.invalid &&
-                      ScopeForm.get('transportation.efDataset')?.touched
-                    " class="text-danger">
-                    This field is required.
-                  </span>
-                  <select formControlName="efDataset" [required]="
-                      ScopeForm.get('transportation.category')?.value == null ||
-                      ScopeForm.get('transportation.category')?.value === ''
-                        ? false
-                        : true
-                    ">
-                    <option *ngFor="let item of dropdowns?.s3Dataset" [value]="item">
-                      {{ item }}
-                    </option>
-                  </select>
-                </div>
-                <div class="form-group col-md-4">
-                  <label class="fieldlabels">Mode of Transport: </label>
-                  <span *ngIf="
-                      ScopeForm.get('transportation.modeTransport')?.invalid &&
-                      ScopeForm.get('transportation.modeTransport')?.touched
-                    " class="text-danger">
-                    This field is required.
-                  </span>
-                  <select formControlName="modeTransport" [required]="
-                      ScopeForm.get('transportation.category')?.value == null ||
-                      ScopeForm.get('transportation.category')?.value === ''
-                        ? false
-                        : true
-                    ">
-                    <option *ngFor="let item of dropdowns?.transportType" [value]="item">
-                      {{ item }}
-                    </option>
-                  </select>
-                </div>
-              </div>
-              <div class="form-row" style="align-items: baseline">
-                <div class="form-group col-md-6">
-                  <label class="fieldlabels">Activity Type: </label>
-                  <span *ngIf="
-                      ScopeForm.get('transportation.activityType')?.invalid &&
-                      ScopeForm.get('transportation.activityType')?.touched
-                    " class="text-danger">
-                    This field is required.
-                  </span>
-                  <ng-container *ngIf="
-                      ScopeForm.value.transportation.efDataset !==
-                        'Custom emission factor';
-                      else elseBlock2
-                    ">
-                    <select formControlName="activityType" [required]="
-                        ScopeForm.get('transportation.category')?.value ==
-                          null ||
-                        ScopeForm.get('transportation.category')?.value === ''
-                          ? false
-                          : true
+              <button type="button" class="btn btn-success p-2" (click)="addItems()">
+                Add More
+              </button>
+              <div *ngFor="let field of items.controls; let i = index" formArrayName="items">
+                <ng-container formGroupName="{{ i }}">
+                  <div class="form-row mt-2" style="align-items: baseline">
+                    <button class="btn btn-danger px-2 py-1 align-self-center" type="button" (click)="deleteItems(i)">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div class="form-group col">
+                      <label class="fieldlabels">Category: </label>
+                      <select formControlName="category">
+                        <option *ngFor="let item of dropdowns?.s3Category" [value]="item">
+                          {{ item }}
+                        </option>
+                      </select>
+                    </div>
+                    <div class="form-group col" *ngIf="
+                        field.get('category')?.value === 'Business Travel' ||
+                        field.get('category')?.value === 'Employee Commute' ||
+                        field.get('category')?.value === 'Upstream T&D'
                       ">
-                      <option *ngFor="let item of dropdowns?.s3ActivityType" [value]="item">
-                        {{ item }}
-                      </option>
-                    </select>
-                  </ng-container>
-                  <ng-template #elseBlock2>
-                    <select formControlName="activityType" [required]="
-                        ScopeForm.get('transportation.category')?.value ==
-                          null ||
-                        ScopeForm.get('transportation.category')?.value === ''
-                          ? false
-                          : true
+                      <label class="fieldlabels">Emission Factor Dataset:
+                      </label>
+                      <span *ngIf="
+                          field.get('efDataset')?.invalid &&
+                          field.get('efDataset')?.touched
+                        " class="text-danger">
+                        This field is required.
+                      </span>
+                      <select formControlName="efDataset" [required]="
+                          field.get('category')?.value == null ||
+                          field.get('category')?.value === ''
+                            ? false
+                            : true
+                        ">
+                        <option *ngFor="let item of dropdowns?.s3Dataset" [value]="item">
+                          {{ item }}
+                        </option>
+                      </select>
+                    </div>
+                    <div class="form-group col" *ngIf="
+                        field.get('category')?.value === 'Business Travel' ||
+                        field.get('category')?.value === 'Employee Commute' ||
+                        field.get('category')?.value === 'Upstream T&D'
                       ">
-                      <option *ngFor="let item of business.customEmissionFactors" [value]="item.name">
-                        {{ item.name }}
-                      </option>
-                    </select>
-                  </ng-template>
-                </div>
-                <ng-container *ngIf="
-                    ScopeForm.value.transportation.efDataset !==
-                    'Custom emission factor'
-                  ">
-                  <div class="form-group col-md-6">
-                    <label class="fieldlabels">Vehicle Type: </label>
-                    <span *ngIf="
-                        ScopeForm.get('transportation.vehicleType')?.invalid &&
-                        ScopeForm.get('transportation.vehicleType')?.touched
-                      " class="text-danger">
-                      This field is required.
-                    </span>
-                    <select formControlName="vehicleType" [required]="
-                        ScopeForm.get('transportation.category')?.value ==
-                          null ||
-                        ScopeForm.get('transportation.category')?.value ===
-                          '' ||
-                        ScopeForm.get('transportation.efDataset')?.value ===
-                          'Custom emission factor'
-                          ? false
-                          : true
-                      ">
-                      <option *ngFor="
-                          let item of dropdowns?.s3VehicleType
-                            | filter
-                              : 'name'
-                              : ScopeForm?.value?.transportation?.category +
-                                  '_' +
-                                  ScopeForm?.value?.transportation?.efDataset +
-                                  '_' +
-                                  ScopeForm?.value?.transportation
-                                    ?.modeTransport
-                              : 'type'
-                        " [value]="item">
-                        {{ item }}
-                      </option>
-                    </select>
+                      <label class="fieldlabels">Mode of Transport: </label>
+                      <span *ngIf="
+                          field.get('modeTransport')?.invalid &&
+                          field.get('modeTransport')?.touched
+                        " class="text-danger">
+                        This field is required.
+                      </span>
+                      <select formControlName="modeTransport" [required]="
+                          field.get('category')?.value == null ||
+                          field.get('category')?.value === ''
+                            ? false
+                            : true
+                        ">
+                        <option *ngFor="let item of dropdowns?.transportType" [value]="item">
+                          {{ item }}
+                        </option>
+                      </select>
+                    </div>
                   </div>
-                </ng-container>
-              </div>
-              <div class="form-row" style="align-items: baseline">
-                <div class="form-group col-md-6">
-                  <label class="fieldlabels">Amount of Activity Type: </label>
-                  <span *ngIf="
-                      ScopeForm.get('transportation.amtActType')?.invalid &&
-                      ScopeForm.get('transportation.amtActType')?.touched
-                    " class="text-danger">
-                    This field is required.
-                  </span>
-                  <input type="number" min="0" formControlName="amtActType" [required]="
-                      ScopeForm.get('transportation.category')?.value == null ||
-                      ScopeForm.get('transportation.category')?.value === ''
-                        ? false
-                        : true
-                    " />
-                </div>
-                <div class="form-group col-md-6">
-                  <label class="fieldlabels">Units: </label>
-                  <span *ngIf="
-                                      ScopeForm.get('transportation.unit')?.invalid &&
-                                      ScopeForm.get('transportation.unit')?.touched
-                                    " class="text-danger">
-                    This field is required.
-                  </span>
-                  <select formControlName="unit" [required]="
-                                      ScopeForm.get('transportation.category')?.value == null ||
-                      ScopeForm.get('transportation.category')?.value === ''
-                        ? false
-                        : true
-                                    ">
-                    <option *ngFor="let item of dropdowns?.s3Units" [value]="item">
-                      {{ item }}
-                    </option>
-                  </select>
+                  <div class="form-row" style="align-items: baseline">
+                    <div class="form-group col-md-6" *ngIf="
+                        field.get('category')?.value === 'Business Travel' ||
+                        field.get('category')?.value === 'Employee Commute' ||
+                        field.get('category')?.value === 'Upstream T&D'
+                      ">
+                      <label class="fieldlabels">Activity Type: </label>
+                      <span *ngIf="
+                          field.get('activityType')?.invalid &&
+                          field.get('activityType')?.touched
+                        " class="text-danger">
+                        This field is required.
+                      </span>
+                      <ng-container *ngIf="
+                          field.get('efDataset')?.value !==
+                            'Custom emission factor';
+                          else elseBlock2
+                        ">
+                        <select formControlName="activityType" [required]="
+                            field.get('category')?.value == null ||
+                            field.get('category')?.value === ''
+                              ? false
+                              : true
+                          ">
+                          <option *ngFor="let item of dropdowns?.s3ActivityType" [value]="item">
+                            {{ item }}
+                          </option>
+                        </select>
+                      </ng-container>
+                      <ng-template #elseBlock2>
+                        <select formControlName="activityType" [required]="
+                            field.get('category')?.value == null ||
+                            field.get('category')?.value === ''
+                              ? false
+                              : true
+                          ">
+                          <option *ngFor="let item of business.customEmissionFactors" [value]="item.name">
+                            {{ item.name }}
+                          </option>
+                        </select>
+                      </ng-template>
+                    </div>
+                    <ng-container *ngIf="
+                        field.get('efDataset')?.value !==
+                        'Custom emission factor'
+                      ">
+                      <div class="form-group col">
+                        <label class="fieldlabels">Vehicle Type: </label>
+                        <span *ngIf="
+                            field.get('vehicleType')?.invalid &&
+                            field.get('vehicleType')?.touched
+                          " class="text-danger">
+                          This field is required.
+                        </span>
+                        <select formControlName="vehicleType" [required]="
+                            field.get('category')?.value == null ||
+                            field.get('category')?.value === '' ||
+                            field.get('efDataset')?.value ===
+                              'Custom emission factor'
+                              ? false
+                              : true
+                          ">
+                          <ng-container *ngIf="
+                              field.get('category')?.value ===
+                                'Business Travel' ||
+                                field.get('category')?.value ===
+                                  'Employee Commute' ||
+                                field.get('category')?.value === 'Upstream T&D';
+                              else ElseForType
+                            ">
+                            <option *ngFor="
+                                let item of dropdowns?.s3VehicleType
+                                  | filter
+                                    : 'name'
+                                    : field.get('category')?.value +
+                                        '_' +
+                                        field.get('efDataset')?.value +
+                                        '_' +
+                                        field.get('modeTransport')?.value
+                                    : 'type'
+                              " [value]="item">
+                              {{ item }}
+                            </option>
+                          </ng-container>
+                          <ng-template #ElseForType>
+                            <option *ngFor="
+                                let item of dropdowns?.s3VehicleType
+                                  | filter
+                                    : 'name'
+                                    : field.get('category')?.value + '_#_#'
+                                    : 'type'
+                              " [value]="item">
+                              {{ item }}
+                            </option>
+                          </ng-template>
+                        </select>
+                      </div>
+                    </ng-container>
+                  </div>
+                  <div class="form-row" style="align-items: baseline">
+                    <div class="form-group col-md-6" *ngIf="
+                        field.get('category')?.value !==
+                          'End-of-Life Treatment of Sold Products' &&
+                        field.get('category')?.value !==
+                          'Waste Generated in Operations'
+                      ">
+                      <label class="fieldlabels">Amount of Activity Type:
+                      </label>
+                      <span *ngIf="
+                          field.get('amtActType')?.invalid &&
+                          field.get('amtActType')?.touched
+                        " class="text-danger">
+                        This field is required.
+                      </span>
+                      <input type="number" min="0" formControlName="amtActType" [required]="
+                          field.get('category')?.value == null ||
+                          field.get('category')?.value === ''
+                            ? false
+                            : true
+                        " />
+                    </div>
+                    <div class="form-group col-md-6" *ngIf="
+                        field.get('category')?.value ===
+                          'End-of-Life Treatment of Sold Products' ||
+                        field.get('category')?.value ===
+                          'Waste Generated in Operations'
+                      ">
+                      <label class="fieldlabels">Amount of Recycled Material:
+                      </label>
+                      <span *ngIf="
+                          field.get('amtRyc')?.invalid &&
+                          field.get('amtRyc')?.touched
+                        " class="text-danger">
+                        This field is required.
+                      </span>
+                      <input type="number" min="0" formControlName="amtRyc" [required]="
+                          field.get('category')?.value == null ||
+                          field.get('category')?.value === ''
+                            ? false
+                            : true
+                        " />
+                    </div>
+                    <div class="form-group col-md-6" *ngIf="
+                        field.get('category')?.value ===
+                          'End-of-Life Treatment of Sold Products' ||
+                        field.get('category')?.value ===
+                          'Waste Generated in Operations'
+                      ">
+                      <label class="fieldlabels">Amount of Landfilled Material:
+                      </label>
+                      <span *ngIf="
+                          field.get('amtLfl')?.invalid &&
+                          field.get('amtLfl')?.touched
+                        " class="text-danger">
+                        This field is required.
+                      </span>
+                      <input type="number" min="0" formControlName="amtLfl" [required]="
+                          field.get('category')?.value == null ||
+                          field.get('category')?.value === ''
+                            ? false
+                            : true
+                        " />
+                    </div>
+                    <div class="form-group col-md-6" *ngIf="
+                        field.get('category')?.value ===
+                          'End-of-Life Treatment of Sold Products' ||
+                        field.get('category')?.value ===
+                          'Waste Generated in Operations'
+                      ">
+                      <label class="fieldlabels">Amount of Combusted Material:
+                      </label>
+                      <span *ngIf="
+                          field.get('amtComb')?.invalid &&
+                          field.get('amtComb')?.touched
+                        " class="text-danger">
+                        This field is required.
+                      </span>
+                      <input type="number" min="0" formControlName="amtComb" [required]="
+                          field.get('category')?.value == null ||
+                          field.get('category')?.value === ''
+                            ? false
+                            : true
+                        " />
+                    </div>
+                    <div class="form-group col-md-6" *ngIf="
+                        field.get('category')?.value ===
+                          'End-of-Life Treatment of Sold Products' ||
+                        field.get('category')?.value ===
+                          'Waste Generated in Operations'
+                      ">
+                      <label class="fieldlabels">Amount of Composted Material:
+                      </label>
+                      <span *ngIf="
+                          field.get('amtComp')?.invalid &&
+                          field.get('amtComp')?.touched
+                        " class="text-danger">
+                        This field is required.
+                      </span>
+                      <input type="number" min="0" formControlName="amtComp" [required]="
+                          field.get('category')?.value == null ||
+                          field.get('category')?.value === ''
+                            ? false
+                            : true
+                        " />
+                    </div>
+                    <div class="form-group col-md-6" *ngIf="
+                        field.get('category')?.value ===
+                          'End-of-Life Treatment of Sold Products' ||
+                        field.get('category')?.value ===
+                          'Waste Generated in Operations'
+                      ">
+                      <label class="fieldlabels">Amount of Anaerobically Digested (Dry) Material:
+                      </label>
+                      <span *ngIf="
+                          field.get('amtADd')?.invalid &&
+                          field.get('amtADd')?.touched
+                        " class="text-danger">
+                        This field is required.
+                      </span>
+                      <input type="number" min="0" formControlName="amtADd" [required]="
+                          field.get('category')?.value == null ||
+                          field.get('category')?.value === ''
+                            ? false
+                            : true
+                        " />
+                    </div>
+                    <div class="form-group col-md-6" *ngIf="
+                        field.get('category')?.value ===
+                          'End-of-Life Treatment of Sold Products' ||
+                        field.get('category')?.value ===
+                          'Waste Generated in Operations'
+                      ">
+                      <label class="fieldlabels">Amount of Anaerobically Digested (Wet) Material:
+                      </label>
+                      <span *ngIf="
+                          field.get('amtADw')?.invalid &&
+                          field.get('amtADw')?.touched
+                        " class="text-danger">
+                        This field is required.
+                      </span>
+                      <input type="number" min="0" formControlName="amtADw" [required]="
+                          field.get('category')?.value == null ||
+                          field.get('category')?.value === ''
+                            ? false
+                            : true
+                        " />
+                    </div>
+                    <div class="form-group col-md-6">
+                      <label class="fieldlabels">Units: </label>
+                      <span *ngIf="
+                          field.get('unit')?.invalid &&
+                          field.get('unit')?.touched
+                        " class="text-danger">
+                        This field is required.
+                      </span>
+                      <select formControlName="unit" [required]="
+                          ScopeForm.get('category')?.value == null ||
+                          ScopeForm.get('category')?.value === ''
+                            ? false
+                            : true
+                        ">
+                        <option *ngFor="let item of dropdowns?.s3Units" [value]="item">
+                          {{ item }}
+                        </option>
+                      </select>
 
-                  <!-- <div class="form-group">
+                      <!-- <div class="form-group">
                       <section id="unitbtn" class="form-group">
                         <ng-container *ngFor="let item of dropdowns?.s3Units; let idx = index">
                           <input type="radio" [id]="'t' + idx" [value]="item" formControlName="unit" [required]="
@@ -1064,16 +1191,17 @@
                         </ng-container>
                       </section>
                     </div> -->
-                </div>
-              </div>
+                    </div>
+                  </div>
 
-
-              <div class="form-row" style="align-items: baseline">
-                <div class="form-group col-md-12">
-                  <label class="fieldlabels">Description: </label>
-                  <input type="text" formControlName="description" />
-                </div>
-
+                  <div class="form-row" style="align-items: baseline">
+                    <div class="form-group col-md-12">
+                      <label class="fieldlabels">Description: </label>
+                      <input type="text" formControlName="description" />
+                    </div>
+                  </div>
+                </ng-container>
+                <hr />
               </div>
             </div>
             <!-- <pre>{{ ScopeForm.get("transportation")?.status }}</pre> -->

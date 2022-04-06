@@ -16,6 +16,8 @@ public class Users {
 	private String name;
 	@Field("companyName")
 	private String companyName;
+	@Field("parentCompanyName")
+	private String parentCompanyName;
 	@Field("companyId")
 	private String companyId;
 	@Field("emailId")
@@ -53,6 +55,14 @@ public class Users {
 
 	public void setCompanyName(String companyName) {
 		this.companyName = companyName;
+	}
+
+	public String getParentCompanyName() {
+		return parentCompanyName;
+	}
+
+	public void setParentCompanyName(String parentCompanyName) {
+		this.parentCompanyName = parentCompanyName;
 	}
 
 	public String getCompanyId() {

@@ -11,15 +11,18 @@
               <label class="fieldlabels">Name:</label>
               <input type="text" name="text" placeholder="Full Name" value="{{userData.name}}" #name />
               <label class="fieldlabels">Company Name:</label>
-              <input type="text" name="cname" placeholder="Company Name" value="{{userData.companyName}}" #cname
-                disabled />
+              <input type="text" name="companyname" placeholder="Company Name" value="{{userData.companyName}}"
+                #companyName disabled />
+              <label class="fieldlabels">Conglomerate Name:</label>
+              <input type="text" name="companyname" placeholder="Conglomerate Name"
+                value="{{userData.parentCompanyName}}" #parentCompanyName disabled />
               <label class="fieldlabels">Role:</label>
-              <input type="text" name="crole" placeholder="Role" value="{{userData.role}}" #crole disabled />
+              <input type="text" name="role" placeholder="Role" value="{{userData.role}}" #role disabled />
               <label class="fieldlabels">Phone Number:</label>
-              <input type="tel" name="cnum" placeholder="Phone Number" value="{{userData.phoneNumber}}" #cnum />
+              <input type="tel" name="phonenumber" placeholder="Phone Number" value="{{userData.phoneNumber}}" #phno />
             </div>
             <input type="button" name="register" class="action-button icon" value="Update"
-              (click)="submit(email.value)" />
+              (click)="submit(name.value,phno.value)" />
 
           </fieldset>
         </form>

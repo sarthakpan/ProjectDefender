@@ -30,6 +30,8 @@ import { AuthGuardService, LoggedInAuthGuard } from './Services/auth-guard.servi
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { BusinessViewComponent } from './Components/business-view/business-view.component';
 import { NgxEchartsModule } from 'ngx-echarts';
+import { AdminLoginComponent } from './Components/admin-login/admin-login.component';
+import { AdminDashboardComponent } from './Components/admin-dashboard/admin-dashboard.component';
 
 @NgModule({
   declarations: [
@@ -56,7 +58,9 @@ import { NgxEchartsModule } from 'ngx-echarts';
     ResetUsernameComponent,
     SearchFilterPipe,
     FilterPipe,
-    BusinessViewComponent
+    BusinessViewComponent,
+    AdminLoginComponent,
+    AdminDashboardComponent
   ],
   imports: [
     BrowserModule,

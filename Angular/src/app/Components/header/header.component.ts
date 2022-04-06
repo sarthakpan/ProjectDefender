@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { GlobalsService } from 'src/app/Services/globals.service';
-import { Users } from 'src/app/Services/interface';
 
 @Component({
   selector: 'app-header',
@@ -18,6 +17,14 @@ export class HeaderComponent implements OnInit {
   }
   isApprover(): boolean {
     if (this.gs.user.role === 'Approver') {
+      return true;
+    }
+    else
+      return false;
+  }
+
+  isAdmin(): boolean {
+    if (this.gs.user.role === 'Admin') {
       return true;
     }
     else

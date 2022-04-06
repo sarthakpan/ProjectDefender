@@ -1,8 +1,11 @@
+import { StringMapWithRename } from "@angular/compiler/src/compiler_facade_interface";
+
 export interface Users {
     id: string;
     name: string;
     userName: string;
     companyName: string;
+    parentCompanyName: string;
     companyId: string;
     emailId: string;
     phoneNumber: string;
@@ -14,10 +17,11 @@ export interface ScopeUserData {
     id: string
     userId: string
     companyId: string
+    parentCompanyName: string,
     year: string
     dataset: string
+    facilityName: string
     stationaryCombustion: {
-        facilityId: string
         customEF: string
         fuel: string
         amtFuel: string
@@ -31,7 +35,6 @@ export interface ScopeUserData {
     }
     mobileCombustion: {
         description: string
-        facilityId: string
         actType: string
         fuelSource: string
         vehicleType: string
@@ -45,7 +48,6 @@ export interface ScopeUserData {
         efCo2e: string
     }
     refrigerants: {
-        facilityId: string
         typeACandRefEquip: string
         refUsed: string
         refInvtryBgnYear: string
@@ -65,7 +67,6 @@ export interface ScopeUserData {
         refChargedEquipmentZ: string
     }
     purchasedElectricity: {
-        facilityId: string
         amtElecConsumption: string
         units: string
         calcAppr: string

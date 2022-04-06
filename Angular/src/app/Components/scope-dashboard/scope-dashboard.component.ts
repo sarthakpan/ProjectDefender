@@ -3,7 +3,6 @@ import { Component, OnInit } from '@angular/core';
 import { APIService } from 'src/app/Services/api.services';
 import { GlobalsService } from 'src/app/Services/globals.service';
 import { EChartsOption } from 'echarts';
-import { each } from 'jquery';
 
 @Component({
   selector: 'app-scope-dashboard',
@@ -22,6 +21,7 @@ export class ScopeDashboardComponent implements OnInit {
   xData:any;
   chardData:any=[];
   chartOption!: EChartsOption;
+  parentCompanyName!: string;
   
   constructor(private api: APIService, private gs: GlobalsService) {
     this.api.getSummary(this.gs.user.companyId).subscribe(res => {
@@ -30,8 +30,10 @@ export class ScopeDashboardComponent implements OnInit {
       this.xData = Object.keys(this.summaryData);
       this.setChartData(this.dataValue);
     })
-    this.companyName = this.gs.user.companyName;
+    // console.log(this.summaryData);
     
+    this.companyName = this.gs.user.companyName;
+    this.parentCompanyName = this.gs.user.parentCompanyName;
   }
   setChartData(name:string){
     this.chardData=[]

@@ -16,7 +16,7 @@
               <span *ngIf="RegisterForm.get('name')?.invalid && RegisterForm.get('name')?.touched" class="text-danger">
                 This field is required.
               </span>
-              <input type="text" placeholder="fullname" formControlName="name" name="fullname" required />
+              <input type="text" placeholder="Full Name" formControlName="name" name="fullname" required />
               <label class="fieldlabels">Password:</label>
               <span *ngIf="RegisterForm.get('password')?.invalid && RegisterForm.get('password')?.touched"
                 class="text-danger">
@@ -39,11 +39,20 @@
                 class="text-danger">
                 This field is required.
               </span>
-              <select formControlName="companyName" placeholder="Company Name" required>
+              <!-- <input type="text" list="company" formControlName="companyName" placeholder="Company Name" required/>
+              <datalist id="company">
+                <option *ngFor="let item of company" [value]="item.name">
+                  {{ item.name }}
+                </option>
+              </datalist> -->
+              <select class="companyList-options" data-width="100%" formControlName="companyName" placeholder="Company Name">
                 <option *ngFor="let item of company" [value]="item.name">
                   {{ item.name }}
                 </option>
               </select>
+              <!-- <pre>Name: {{RegisterForm.get('companyName')?.value}}</pre> -->
+              <label class="fieldlabels" style="margin-top: 16px;" >Conglomerate Name:</label>
+              <input type="text" placeholder="Conglomerate Name" formControlName="parentCompanyName"/>
               <label class="fieldlabels">Role:</label>
               <section id="rolebtn">
                 <input type="radio" id="control_01" value="Editor" checked formControlName="role">
@@ -54,6 +63,10 @@
                 <label for="control_02">
                   <b>Approver</b>
                 </label>
+                <input type="radio" id="control_03" value="Admin" formControlName="role">
+                <label for="control_03">
+                  <b>Admin</b>
+                </label>
               </section>
               <label class="fieldlabels">Phone Number:</label><span
                 *ngIf="RegisterForm.get('phoneNumber')?.invalid && RegisterForm.get('phoneNumber')?.touched"
@@ -63,8 +76,10 @@
               <input type="tel" placeholder="Phone Number" formControlName="phoneNumber" required />
             </div>
             <input type="button" class="action-button icon" value="Register" (click)="submit()"
-              [disabled]="RegisterForm?.status==='INVALID'" />
+               [disabled]="RegisterForm?.status==='INVALID'"/>
+               <!--  -->
           </fieldset>
+          <!-- <pre>{{RegisterForm?.status}}</pre> -->
         </form>
       </div>
     </div>

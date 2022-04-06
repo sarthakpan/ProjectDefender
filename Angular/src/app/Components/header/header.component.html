@@ -1,5 +1,5 @@
 <!--Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: var(--accent-color);">
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: var(--accent-color)">
   <a class="navbar-brand" href="#">GHG Emissions</a>
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent-555"
     aria-controls="navbarSupportedContent-555" aria-expanded="false" aria-label="Toggle navigation">
@@ -14,6 +14,11 @@
       <li class="nav-item" [routerLink]="['/about']" [routerLinkActive]="['active']">
         <a class="nav-link" [routerLink]="['about']">About Us</a>
       </li>
+      <ng-container *ngIf="isLoggedin() && isAdmin()">
+        <li class="nav-item" [routerLink]="['/admindashboard']" [routerLinkActive]="['active']">
+          <a class="nav-link" [routerLink]="['approvals']"> Dashboard </a>
+        </li>
+      </ng-container>
       <ng-container *ngIf="isLoggedin()">
         <li class="nav-item" [routerLink]="['/approvals']" [routerLinkActive]="['active']">
           <a class="nav-link" [routerLink]="['approvals']">
@@ -27,9 +32,9 @@
             Company
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-            <a class="dropdown-item" [routerLink]="['customeemission']" *ngIf="isApprover()">Add Custom Emissions</a>
-            <a class="dropdown-item" [routerLink]="['inventorydata']" *ngIf="isApprover()">Add Inventory</a>
-            <a class="dropdown-item" [routerLink]="['facilityinfo']" *ngIf="isApprover()">Add Facility</a>
+            <a class="dropdown-item" [routerLink]="['customeemission']" *ngIf="isApprover() || isAdmin()">Add Custom Emissions</a>
+            <a class="dropdown-item" [routerLink]="['inventorydata']" *ngIf="isApprover() || isAdmin()">Add Inventory</a>
+            <a class="dropdown-item" [routerLink]="['facilityinfo']" *ngIf="isApprover() || isAdmin()">Add Facility</a>
             <a class="dropdown-item" [routerLink]="['businessview']">View All Parameters</a>
           </div>
         </li>

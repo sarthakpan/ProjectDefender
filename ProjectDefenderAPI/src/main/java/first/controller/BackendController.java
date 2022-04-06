@@ -51,13 +51,13 @@ public class BackendController extends BaseController {
 		BusinessRepository.findAll().forEach(businessData::add);
 
 		// Auto create documents for business collection of new company
-		for (Company comp : CompanyRepository.findAll()) {
-			if (!BusinessRepository.existsByCompanyId(comp.getId())) {
-				Business bobj = new Business();
-				bobj.setCompanyId(comp.getId());
-				BusinessRepository.save(bobj);
-			}
-		}
+//		for (Company comp : CompanyRepository.findAll()) {
+//			if (!BusinessRepository.existsByCompanyId(comp.getId())) {
+//				Business bobj = new Business();
+//				bobj.setCompanyId(comp.getId());
+//				BusinessRepository.save(bobj);
+//			}
+//		}
 
 		return null;
 	}

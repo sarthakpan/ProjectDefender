@@ -14,6 +14,8 @@ public class Company {
 	private String id;
 	@Field("name")
 	private String name;
+	@Field("parentCompanyName")
+	private String parentCompanyName;
 
 	public String getId() {
 		return id;
@@ -21,6 +23,10 @@ public class Company {
 
 	public String getName() {
 		return name;
+	}
+
+	public String getParentCompanyName() {
+		return parentCompanyName;
 	}
 
 	public Company() {

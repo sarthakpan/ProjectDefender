@@ -14,11 +14,11 @@
     <div class="card">
       <div class="card-header">
         <div class="row" style="padding: 8px;border-bottom:1px solid rgba(0, 0, 0, 0.5);">
-          <div class="col-sm font-weight-bold">#</div>
-          <div class="col-sm font-weight-bold">Year</div>
-          <div class="col-sm font-weight-bold">Initiated By</div>
-          <div class="col-sm font-weight-bold">Date of Initiation</div>
-          <div class="col-sm font-weight-bold">Status</div>
+          <div class="col font-weight-bold">#</div>
+          <div class="col font-weight-bold">Year</div>
+          <div class="col font-weight-bold">Initiated By</div>
+          <div class="col font-weight-bold">Date of Initiation</div>
+          <div class="col font-weight-bold">Status</div>
         </div>
         <ng-container *ngFor="
             let item of scopeData | searchFilter: searchText;
@@ -26,20 +26,20 @@
           ">
           <div class="row" style="padding: 8px;border-bottom:1px solid rgba(0, 0, 0, 0.05);" id="headingOne"
             data-toggle="collapse" [attr.data-target]="'#collapse' + idx">
-            <div class="col-sm">{{ idx + 1 }}</div>
-            <div class="col-sm">{{ item.year }}</div>
-            <div class="col-sm">{{ item.nameOfCreator }}</div>
-            <div class="col-sm">{{ item.timestamp }}</div>
-            <div class="col-sm text-success" *ngIf="item.status=='Approved'">
+            <div class="col">{{ idx + 1 }}</div>
+            <div class="col">{{ item.year }}</div>
+            <div class="col">{{ item.nameOfCreator }}</div>
+            <div class="col">{{ item.timestamp }}</div>
+            <div class="col text-success" *ngIf="item.status=='Approved'">
               <i class="fas fa-check-circle"></i> Approved
             </div>
-            <div class="col-sm text-warning" *ngIf="item.status=='Pending'">
+            <div class="col text-warning" *ngIf="item.status=='Pending'">
               <i class="fas fa-spinner"></i> Pending
             </div>
-            <div class="col-sm text-danger" *ngIf="item.status=='Declined'">
+            <div class="col text-danger" *ngIf="item.status=='Declined'">
               <i class="fas fa-times-circle"></i> Declined
             </div>
-            <div class="col-sm text-primary" *ngIf="item.status=='Open'">
+            <div class="col text-primary" *ngIf="item.status=='Open'">
               <i class="fas fa-exclamation-circle"></i> Open
             </div>
           </div>

@@ -20,18 +20,20 @@ export class ScopeViewComponent implements OnInit {
   S2Pe: any;
   S1R: any;
   S3T: any;
+  general: any;
   constructor(private api: APIService, private gs: GlobalsService, private router: Router) {
   }
   userRole = this.gs.user.role
   userId = this.gs.user.id
   msg!: string;
   ngOnInit(): void {
+    this.general =  this.ScopeData
     this.S1Mc = this.ScopeData.mobileCombustion
     this.S2Pe = this.ScopeData.purchasedElectricity
     this.S1R = this.ScopeData.refrigerants
     this.S1Sc = this.ScopeData.stationaryCombustion
     this.S3T = this.ScopeData.transportation
-
+    // console.log(this.S3T)
   }
   unsorted(a: any, b: any): number { return 0; }
 

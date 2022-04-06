@@ -106,4 +106,24 @@ public class TransportationFormule {
 		return ef;
 	}
 
+	public double Co2eFactorMat(int amtRyc, int amtLfl, int amtComb, int amtComp, int amtADd, int amtADw) {
+		double co2e = 0.0;
+		double conversionValue = 0.907185;
+		List<String> searchResult = null;
+
+		List<List<String>> tableData = ob.getTableData("Materials", companyId);
+		for (int i = 0; i < tableData.size(); i++) {
+			if ((tableData.get(i).get(0).strip()).equals(vehicleType)) {
+				searchResult = tableData.get(i);
+			}
+		}
+//		System.out.println(searchResult);
+		co2e = (amtRyc * Double.parseDouble(searchResult.get(1)) + amtLfl * Double.parseDouble(searchResult.get(2))
+				+ amtComb * Double.parseDouble(searchResult.get(3)) + amtComp * Double.parseDouble(searchResult.get(4))
+				+ amtADd * Double.parseDouble(searchResult.get(5)) + amtADw * Double.parseDouble(searchResult.get(6)))
+				* conversionValue;
+
+		return co2e;
+	}
+
 }
