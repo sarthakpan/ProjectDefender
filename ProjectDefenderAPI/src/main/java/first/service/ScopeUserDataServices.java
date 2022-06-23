@@ -72,21 +72,39 @@ public class ScopeUserDataServices {
 			if (map.containsKey(year)) {
 				result = (LinkedHashMap<String, String>) map.get(year);
 
-				stationaryCombustion = toFloat(result.get("Stationary combustion"))
-						+ toFloat(each.getStationaryCombustion().getCo2e());
-				mobileCombustion = toFloat(result.get("Mobile combustion"))
-						+ toFloat(each.getMobileCombustion().getCo2e());
-				refrigerant = toFloat(result.get("Refrigerants")) + toFloat(each.getRefrigerants().getCo2Equivalent());
+				scope1Biogenic = toFloat(result.get("Scope1 Biogenic"));
+
+				stationaryCombustion = toFloat(result.get("Stationary combustion"));
+				for (int i = 0; i < each.getStationaryCombustion().size(); i++) {
+
+					stationaryCombustion += toFloat(each.getStationaryCombustion().get(i).getCo2e());
+					scope1Biogenic += toFloat(each.getStationaryCombustion().get(i).getBiofuelCo2());
+				}
+
+				mobileCombustion = toFloat(result.get("Mobile combustion"));
+				for (int i = 0; i < each.getMobileCombustion().size(); i++) {
+					mobileCombustion += toFloat(each.getMobileCombustion().get(i).getCo2e());
+					scope1Biogenic += toFloat(each.getMobileCombustion().get(i).getBiofuelCo2());
+				}
+
+				refrigerant = toFloat(result.get("Refrigerants"));
+				for (int i = 0; i < each.getRefrigerants().size(); i++) {
+					refrigerant += toFloat(each.getRefrigerants().get(i).getCo2Equivalent());
+				}
 
 				purchasedElectricityLocationBased = toFloat(result.get("Purchased Electricity - Location Based"));
 				purchasedElectricityMarketBased = toFloat(result.get("Purchased Electricity - Market Based"));
 				purchasedElectricityHeatSteam = toFloat(result.get("Heat/Steam"));
-				if (each.getPurchasedElectricity().getCalcAppr().equals("Purchased Electricity - Location Based"))
-					purchasedElectricityLocationBased += toFloat(each.getPurchasedElectricity().getCo2e());
-				else if (each.getPurchasedElectricity().getCalcAppr().equals("Purchased Electricity - Market Based"))
-					purchasedElectricityMarketBased += toFloat(each.getPurchasedElectricity().getCo2e());
-				else if (each.getPurchasedElectricity().getCalcAppr().equals("Heat/Steam"))
-					purchasedElectricityHeatSteam += toFloat(each.getPurchasedElectricity().getCo2e());
+				for (int i = 0; i < each.getPurchasedElectricity().size(); i++) {
+					if (each.getPurchasedElectricity().get(i).getCalcAppr()
+							.equals("Purchased Electricity - Location Based"))
+						purchasedElectricityLocationBased += toFloat(each.getPurchasedElectricity().get(i).getCo2e());
+					else if (each.getPurchasedElectricity().get(i).getCalcAppr()
+							.equals("Purchased Electricity - Market Based"))
+						purchasedElectricityMarketBased += toFloat(each.getPurchasedElectricity().get(i).getCo2e());
+					else if (each.getPurchasedElectricity().get(i).getCalcAppr().equals("Heat/Steam"))
+						purchasedElectricityHeatSteam += toFloat(each.getPurchasedElectricity().get(i).getCo2e());
+				}
 
 				transportationPurchasedGoodsAndServices = toFloat(result.get("Purchased Goods and Services"));
 				transportationCapitalGoods = toFloat(result.get("Capital Goods"));
@@ -144,22 +162,13 @@ public class ScopeUserDataServices {
 							+ toFloat(each.getTransportation().get(i).getBiofuelCo2());
 				}
 
-				scope1Biogenic = toFloat(result.get("Scope1 Biogenic"))
-						+ toFloat(each.getStationaryCombustion().getBiofuelCo2())
-						+ toFloat(each.getMobileCombustion().getBiofuelCo2());
-
 				result.put("Stationary combustion", toString(stationaryCombustion));
 				result.put("Mobile combustion", toString(mobileCombustion));
 				result.put("Refrigerants", toString(refrigerant));
-//				result.put("Scope1Total", toString(stationaryCombustion + mobileCombustion + refrigerant));
 
 				result.put("Purchased Electricity - Location Based", toString(purchasedElectricityLocationBased));
 				result.put("Purchased Electricity - Market Based", toString(purchasedElectricityMarketBased));
 				result.put("Heat/Steam", toString(purchasedElectricityHeatSteam));
-//				result.put("Scope2 Total Location Based + Heat/Steam",
-//						toString(purchasedElectricityLocationBased + purchasedElectricityHeatSteam));
-//				result.put("Scope2 Total Market Based + Heat/Steam",
-//						toString(purchasedElectricityMarketBased + purchasedElectricityHeatSteam));
 
 				result.put("Purchased Goods and Services", toString(transportationPurchasedGoodsAndServices));
 				result.put("Capital Goods", toString(transportationCapitalGoods));
@@ -183,33 +192,30 @@ public class ScopeUserDataServices {
 
 				map.put(year, result);
 			} else {
-				stationaryCombustion = toFloat(each.getStationaryCombustion().getCo2e());
-				mobileCombustion = toFloat(each.getMobileCombustion().getCo2e());
-				refrigerant = toFloat(each.getRefrigerants().getCo2Equivalent());
+				for (int i = 0; i < each.getStationaryCombustion().size(); i++) {
+					stationaryCombustion += toFloat(each.getStationaryCombustion().get(i).getCo2e());
+					scope1Biogenic += toFloat(each.getStationaryCombustion().get(i).getBiofuelCo2());
+				}
 
-				if (each.getPurchasedElectricity().getCalcAppr().equals("Purchased Electricity - Location Based"))
-					purchasedElectricityLocationBased = toFloat(each.getPurchasedElectricity().getCo2e());
-				else if (each.getPurchasedElectricity().getCalcAppr().equals("Purchased Electricity - Market Based"))
-					purchasedElectricityMarketBased = toFloat(each.getPurchasedElectricity().getCo2e());
-				else if (each.getPurchasedElectricity().getCalcAppr().equals("Heat/Steam"))
-					purchasedElectricityHeatSteam = toFloat(each.getPurchasedElectricity().getCo2e());
+				for (int i = 0; i < each.getMobileCombustion().size(); i++) {
+					mobileCombustion += toFloat(each.getMobileCombustion().get(i).getCo2e());
+					scope1Biogenic += toFloat(each.getMobileCombustion().get(i).getBiofuelCo2());
+				}
 
-//				transportationPurchasedGoodsAndServices = toFloat(result.get("Purchased Goods and Services"));
-//				transportationCapitalGoods = toFloat(result.get("Capital Goods"));
-//				transportationFuelAndEnergy = toFloat(
-//						result.get("Fuel- and Energy-Related Activities Not Included in Scope 1 or Scope 2"));
-//				transportationUpstream = toFloat(result.get("Upstream T&D"));
-//				transportationWaste = toFloat(result.get("Waste Generated in Operations"));
-//				transportationBusinessTravel = toFloat(result.get("Business Travel"));
-//				transportationEmployeeCommute = toFloat(result.get("Employee Commute"));
-//				transportationUpstreamLeasedAssets = toFloat(result.get("Upstream Leased Assets"));
-//				transportationDownstream = toFloat(result.get("Downstream Transportation and Distribution"));
-//				transportationProcessingOfSoldProducts = toFloat(result.get("Processing of Sold Products"));
-//				transportationUseOfSoldProducts = toFloat(result.get("Use of Sold Products"));
-//				transportationTreatmentOfSoldProducts = toFloat(result.get("End-of-Life Treatment of Sold Products"));
-//				transportationDownstreamLeasedAssets = toFloat(result.get("Downstream Leased Assets"));
-//				transportationFranchises = toFloat(result.get("Franchises"));
-//				transportationInvestments = toFloat(result.get("Investments"));
+				for (int i = 0; i < each.getRefrigerants().size(); i++) {
+					refrigerant += toFloat(each.getRefrigerants().get(i).getCo2Equivalent());
+				}
+
+				for (int i = 0; i < each.getPurchasedElectricity().size(); i++) {
+					if (each.getPurchasedElectricity().get(i).getCalcAppr()
+							.equals("Purchased Electricity - Location Based"))
+						purchasedElectricityLocationBased += toFloat(each.getPurchasedElectricity().get(i).getCo2e());
+					else if (each.getPurchasedElectricity().get(i).getCalcAppr()
+							.equals("Purchased Electricity - Market Based"))
+						purchasedElectricityMarketBased += toFloat(each.getPurchasedElectricity().get(i).getCo2e());
+					else if (each.getPurchasedElectricity().get(i).getCalcAppr().equals("Heat/Steam"))
+						purchasedElectricityHeatSteam += toFloat(each.getPurchasedElectricity().get(i).getCo2e());
+				}
 
 				for (int i = 0; i < each.getTransportation().size(); i++) {
 					if (each.getTransportation().get(i).getCategory().equals("Purchased Goods and Services"))
@@ -249,21 +255,13 @@ public class ScopeUserDataServices {
 					scope3Biogenic = toFloat(each.getTransportation().get(i).getBiofuelCo2());
 				}
 
-				scope1Biogenic = toFloat(each.getStationaryCombustion().getBiofuelCo2())
-						+ toFloat(each.getMobileCombustion().getBiofuelCo2());
-
 				result.put("Stationary combustion", toString(stationaryCombustion));
 				result.put("Mobile combustion", toString(mobileCombustion));
 				result.put("Refrigerants", toString(refrigerant));
-//				result.put("Scope1Total", toString(stationaryCombustion + mobileCombustion + refrigerant));
 
 				result.put("Purchased Electricity - Location Based", toString(purchasedElectricityLocationBased));
 				result.put("Purchased Electricity - Market Based", toString(purchasedElectricityMarketBased));
 				result.put("Heat/Steam", toString(purchasedElectricityHeatSteam));
-//				result.put("Scope2 Total Location Based + Heat/Steam",
-//						toString(purchasedElectricityLocationBased + purchasedElectricityHeatSteam));
-//				result.put("Scope2 Total Market Based + Heat/Steam",
-//						toString(purchasedElectricityMarketBased + purchasedElectricityHeatSteam));
 
 				result.put("Purchased Goods and Services", toString(transportationPurchasedGoodsAndServices));
 				result.put("Capital Goods", toString(transportationCapitalGoods));
@@ -313,21 +311,39 @@ public class ScopeUserDataServices {
 			if (map.containsKey(year)) {
 				result = (LinkedHashMap<String, String>) map.get(year);
 
-				stationaryCombustion = toFloat(result.get("Stationary combustion"))
-						+ toFloat(each.getStationaryCombustion().getCo2e());
-				mobileCombustion = toFloat(result.get("Mobile combustion"))
-						+ toFloat(each.getMobileCombustion().getCo2e());
-				refrigerant = toFloat(result.get("Refrigerants")) + toFloat(each.getRefrigerants().getCo2Equivalent());
+				scope1Biogenic = toFloat(result.get("Scope1 Biogenic"));
+
+				stationaryCombustion = toFloat(result.get("Stationary combustion"));
+				for (int i = 0; i < each.getStationaryCombustion().size(); i++) {
+
+					stationaryCombustion += toFloat(each.getStationaryCombustion().get(i).getCo2e());
+					scope1Biogenic += toFloat(each.getStationaryCombustion().get(i).getBiofuelCo2());
+				}
+
+				mobileCombustion = toFloat(result.get("Mobile combustion"));
+				for (int i = 0; i < each.getMobileCombustion().size(); i++) {
+					mobileCombustion += toFloat(each.getMobileCombustion().get(i).getCo2e());
+					scope1Biogenic += toFloat(each.getMobileCombustion().get(i).getBiofuelCo2());
+				}
+
+				refrigerant = toFloat(result.get("Refrigerants"));
+				for (int i = 0; i < each.getRefrigerants().size(); i++) {
+					refrigerant += toFloat(each.getRefrigerants().get(i).getCo2Equivalent());
+				}
 
 				purchasedElectricityLocationBased = toFloat(result.get("Purchased Electricity - Location Based"));
 				purchasedElectricityMarketBased = toFloat(result.get("Purchased Electricity - Market Based"));
 				purchasedElectricityHeatSteam = toFloat(result.get("Heat/Steam"));
-				if (each.getPurchasedElectricity().getCalcAppr().equals("Purchased Electricity - Location Based"))
-					purchasedElectricityLocationBased += toFloat(each.getPurchasedElectricity().getCo2e());
-				else if (each.getPurchasedElectricity().getCalcAppr().equals("Purchased Electricity - Market Based"))
-					purchasedElectricityMarketBased += toFloat(each.getPurchasedElectricity().getCo2e());
-				else if (each.getPurchasedElectricity().getCalcAppr().equals("Heat/Steam"))
-					purchasedElectricityHeatSteam += toFloat(each.getPurchasedElectricity().getCo2e());
+				for (int i = 0; i < each.getPurchasedElectricity().size(); i++) {
+					if (each.getPurchasedElectricity().get(i).getCalcAppr()
+							.equals("Purchased Electricity - Location Based"))
+						purchasedElectricityLocationBased += toFloat(each.getPurchasedElectricity().get(i).getCo2e());
+					else if (each.getPurchasedElectricity().get(i).getCalcAppr()
+							.equals("Purchased Electricity - Market Based"))
+						purchasedElectricityMarketBased += toFloat(each.getPurchasedElectricity().get(i).getCo2e());
+					else if (each.getPurchasedElectricity().get(i).getCalcAppr().equals("Heat/Steam"))
+						purchasedElectricityHeatSteam += toFloat(each.getPurchasedElectricity().get(i).getCo2e());
+				}
 
 				transportationPurchasedGoodsAndServices = toFloat(result.get("Purchased Goods and Services"));
 				transportationCapitalGoods = toFloat(result.get("Capital Goods"));
@@ -384,9 +400,7 @@ public class ScopeUserDataServices {
 					scope3Biogenic = toFloat(result.get("Scope3 Biogenic"))
 							+ toFloat(each.getTransportation().get(i).getBiofuelCo2());
 				}
-				scope1Biogenic = toFloat(result.get("Scope1 Biogenic"))
-						+ toFloat(each.getStationaryCombustion().getBiofuelCo2())
-						+ toFloat(each.getMobileCombustion().getBiofuelCo2());
+
 				result.put("Stationary combustion", toString(stationaryCombustion));
 				result.put("Mobile combustion", toString(mobileCombustion));
 				result.put("Refrigerants", toString(refrigerant));
@@ -422,16 +436,30 @@ public class ScopeUserDataServices {
 
 				map.put(year, result);
 			} else {
-				stationaryCombustion = toFloat(each.getStationaryCombustion().getCo2e());
-				mobileCombustion = toFloat(each.getMobileCombustion().getCo2e());
-				refrigerant = toFloat(each.getRefrigerants().getCo2Equivalent());
+				for (int i = 0; i < each.getStationaryCombustion().size(); i++) {
+					stationaryCombustion += toFloat(each.getStationaryCombustion().get(i).getCo2e());
+					scope1Biogenic += toFloat(each.getStationaryCombustion().get(i).getBiofuelCo2());
+				}
 
-				if (each.getPurchasedElectricity().getCalcAppr().equals("Purchased Electricity - Location Based"))
-					purchasedElectricityLocationBased = toFloat(each.getPurchasedElectricity().getCo2e());
-				else if (each.getPurchasedElectricity().getCalcAppr().equals("Purchased Electricity - Market Based"))
-					purchasedElectricityMarketBased = toFloat(each.getPurchasedElectricity().getCo2e());
-				else if (each.getPurchasedElectricity().getCalcAppr().equals("Heat/Steam"))
-					purchasedElectricityHeatSteam = toFloat(each.getPurchasedElectricity().getCo2e());
+				for (int i = 0; i < each.getMobileCombustion().size(); i++) {
+					mobileCombustion += toFloat(each.getMobileCombustion().get(i).getCo2e());
+					scope1Biogenic += toFloat(each.getMobileCombustion().get(i).getBiofuelCo2());
+				}
+
+				for (int i = 0; i < each.getRefrigerants().size(); i++) {
+					refrigerant += toFloat(each.getRefrigerants().get(i).getCo2Equivalent());
+				}
+
+				for (int i = 0; i < each.getPurchasedElectricity().size(); i++) {
+					if (each.getPurchasedElectricity().get(i).getCalcAppr()
+							.equals("Purchased Electricity - Location Based"))
+						purchasedElectricityLocationBased += toFloat(each.getPurchasedElectricity().get(i).getCo2e());
+					else if (each.getPurchasedElectricity().get(i).getCalcAppr()
+							.equals("Purchased Electricity - Market Based"))
+						purchasedElectricityMarketBased += toFloat(each.getPurchasedElectricity().get(i).getCo2e());
+					else if (each.getPurchasedElectricity().get(i).getCalcAppr().equals("Heat/Steam"))
+						purchasedElectricityHeatSteam += toFloat(each.getPurchasedElectricity().get(i).getCo2e());
+				}
 
 				for (int i = 0; i < each.getTransportation().size(); i++) {
 					if (each.getTransportation().get(i).getCategory().equals("Purchased Goods and Services"))
@@ -468,10 +496,8 @@ public class ScopeUserDataServices {
 					else if (each.getTransportation().get(i).getCategory().equals("Investments"))
 						transportationInvestments += toFloat(each.getTransportation().get(i).getCo2e());
 
-					scope3Biogenic = toFloat(each.getTransportation().get(i).getBiofuelCo2());
+					scope3Biogenic += toFloat(each.getTransportation().get(i).getBiofuelCo2());
 				}
-				scope1Biogenic = toFloat(each.getStationaryCombustion().getBiofuelCo2())
-						+ toFloat(each.getMobileCombustion().getBiofuelCo2());
 
 				result.put("Stationary combustion", toString(stationaryCombustion));
 				result.put("Mobile combustion", toString(mobileCombustion));

@@ -24,6 +24,8 @@ export class FilterPipe implements PipeTransform {
         if (!returnColumn) return [];
         if (!key) return [];
         const matchedObj = items.find(each => each[key] === value)
+        if (!matchedObj) return [];
+        
         // console.log(matchedObj, items,key,value,returnColumn);
 
         return matchedObj[returnColumn];

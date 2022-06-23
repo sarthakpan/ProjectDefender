@@ -3,8 +3,8 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Users } from './interface';
 
-// const API_URL = 'http://127.0.0.1:2700/api/';
-const API_URL = 'http://192.168.0.102:2700/api/';
+const API_URL = 'http://127.0.0.1:2700/api/';
+// const API_URL = 'http://192.168.0.102:2700/api/';
 
 
 @Injectable({

@@ -41,6 +41,7 @@ public class TransportationFormule {
 		float conversionValue = 0;
 		double calculatedValue = 0.0;
 		String conversionUnit = "";
+		String searchTable = "Transport";
 		// String searchMobileFuel = fuelSource + " - " + vehicleType;
 		if (emissionFactorDataset.equals("Custom emission factor")) {
 			factorvalue = Float.parseFloat(search("Custom_EF", activityType, factorColumn + 3));
@@ -53,8 +54,12 @@ public class TransportationFormule {
 			if (factorColumn == 1 && search("Transport", vehicleType, 4).equals("Yes")) {
 				calculatedValue = 0;
 			} else {
-				factorvalue = Float.parseFloat(search("Transport", vehicleType, factorColumn));
-				conversionUnit = search("Transport", vehicleType, 7) + "_to_" + units;
+				if (emissionFactorDataset.equals("Industry"))
+					searchTable = "Industry";
+				else if (emissionFactorDataset.equals("Commodity"))
+					searchTable = "Commodity";
+				factorvalue = Float.parseFloat(search(searchTable, vehicleType, factorColumn));
+				conversionUnit = search(searchTable, vehicleType, 7) + "_to_" + units;
 				conversionValue = Float.parseFloat(search("Conversions", conversionUnit, 3));
 				calculatedValue = factorvalue / conversionValue * amountOfActivityType / 1000;
 				if (factorColumn == 2 || factorColumn == 3) {

@@ -298,6 +298,11 @@ input:checked + .slider:before {
   font-family: Arial, FontAwesome;
 }
 
+#unitbtn {
+  align-self: center;
+  text-align: center;
+}
+
 #unitbtn input[type="radio"] {
   display: none;
 }
@@ -312,7 +317,7 @@ input:checked + .slider:before {
 }
 
 #unitbtn label {
-  height: 20%;
+  /* height: 20%; */
   width: 100px;
   background: white;
   border: 2px solid var(--accent-color);
@@ -330,7 +335,17 @@ input:checked + .slider:before {
   box-shadow: 0px 0px 10px var(--accent-color);
 }
 
-.form-row>.col, .form-row>[class*=col-] {
-    padding-right: 30px;
-    padding-left: 30px;
+.form-row > .col,
+.form-row > [class*="col-"] {
+  padding-right: 30px;
+  padding-left: 30px;
+}
+
+.closebtn {
+  display: flex;
+  align-items: center;
+}
+
+.pad-right {
+  padding-right: 10px;
 }

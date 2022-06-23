@@ -32,13 +32,13 @@ public class ScopeUserData {
 	@Field("facilityName")
 	private String facilityName;
 	@Field("stationaryCombustion")
-	private StationaryCombustionUD stationaryCombustion;
+	private List<StationaryCombustionUD> stationaryCombustion;
 	@Field("mobileCombustion")
-	private MobileCombustionUD mobileCombustion;
+	private List<MobileCombustionUD> mobileCombustion;
 	@Field("refrigerants")
-	private RefrigerantsUD refrigerants;
+	private List<RefrigerantsUD> refrigerants;
 	@Field("purchasedElectricity")
-	private PurchasedElectricityUD purchasedElectricity;
+	private List<PurchasedElectricityUD> purchasedElectricity;
 	@Field("transportation")
 	private List<TransportUD> transportation;
 	@Field("status")
@@ -52,9 +52,9 @@ public class ScopeUserData {
 
 	public ScopeUserData(String userId, String companyId, String parentCompanyName, String timestamp,
 			String nameOfCreator, String year, String dataset, String facilityName,
-			StationaryCombustionUD stationaryCombustion, MobileCombustionUD mobileCombustion,
-			RefrigerantsUD refrigerants, PurchasedElectricityUD purchasedElectricity, List<TransportUD> transportation,
-			String status, String message) {
+			List<StationaryCombustionUD> stationaryCombustion, List<MobileCombustionUD> mobileCombustion,
+			List<RefrigerantsUD> refrigerants, List<PurchasedElectricityUD> purchasedElectricity,
+			List<TransportUD> transportation, String status, String message) {
 		super();
 		this.userId = userId;
 		this.companyId = companyId;
@@ -145,35 +145,35 @@ public class ScopeUserData {
 		this.facilityName = facilityName;
 	}
 
-	public StationaryCombustionUD getStationaryCombustion() {
+	public List<StationaryCombustionUD> getStationaryCombustion() {
 		return stationaryCombustion;
 	}
 
-	public void setStationaryCombustion(StationaryCombustionUD stationaryCombustion) {
+	public void setStationaryCombustion(List<StationaryCombustionUD> stationaryCombustion) {
 		this.stationaryCombustion = stationaryCombustion;
 	}
 
-	public MobileCombustionUD getMobileCombustion() {
+	public List<MobileCombustionUD> getMobileCombustion() {
 		return mobileCombustion;
 	}
 
-	public void setMobileCombustion(MobileCombustionUD mobileCombustion) {
+	public void setMobileCombustion(List<MobileCombustionUD> mobileCombustion) {
 		this.mobileCombustion = mobileCombustion;
 	}
 
-	public RefrigerantsUD getRefrigerants() {
+	public List<RefrigerantsUD> getRefrigerants() {
 		return refrigerants;
 	}
 
-	public void setRefrigerants(RefrigerantsUD refrigerants) {
+	public void setRefrigerants(List<RefrigerantsUD> refrigerants) {
 		this.refrigerants = refrigerants;
 	}
 
-	public PurchasedElectricityUD getPurchasedElectricity() {
+	public List<PurchasedElectricityUD> getPurchasedElectricity() {
 		return purchasedElectricity;
 	}
 
-	public void setPurchasedElectricity(PurchasedElectricityUD purchasedElectricity) {
+	public void setPurchasedElectricity(List<PurchasedElectricityUD> purchasedElectricity) {
 		this.purchasedElectricity = purchasedElectricity;
 	}
 
@@ -204,7 +204,7 @@ public class ScopeUserData {
 	public static class StationaryCombustionUD {
 
 		@Field("customEF")
-		private String customEF = "";
+		private Boolean customEF = false;
 		@Field("fuel")
 		private String fuel = "";
 		@Field("amtFuel")
@@ -228,7 +228,7 @@ public class ScopeUserData {
 
 		}
 
-		public StationaryCombustionUD(String customEF, String fuel, String amtFuel, String units, String co2,
+		public StationaryCombustionUD(Boolean customEF, String fuel, String amtFuel, String units, String co2,
 				String ch4, String n2o, String co2e, String biofuelCo2, String efCo2e) {
 			this.customEF = customEF;
 			this.fuel = fuel;
@@ -242,11 +242,11 @@ public class ScopeUserData {
 			this.efCo2e = efCo2e;
 		}
 
-		public String getCustomEF() {
+		public Boolean getCustomEF() {
 			return customEF;
 		}
 
-		public void setCustomEF(String customEF) {
+		public void setCustomEF(Boolean customEF) {
 			this.customEF = customEF;
 		}
 
@@ -852,6 +852,110 @@ public class ScopeUserData {
 		private String amtActType = "0";
 		@Field("unit")
 		private String unit = "";
+		@Field("options1")
+		private String options1 = "";
+		@Field("options2")
+		private String options2 = "";
+		@Field("options3")
+		private String options3 = "";
+		@Field("options1F")
+		private String options1F = "";
+		@Field("options2F")
+		private String options2F = "";
+		@Field("leasedSpace")
+		private String leasedSpace = "";
+		@Field("leasedSpaceCo2")
+		private String leasedSpaceCo2 = "";
+		@Field("leasedSpaceNh4")
+		private String leasedSpaceNh4 = "";
+		@Field("leasedSpaceN2o")
+		private String leasedSpaceN2o = "";
+		@Field("lessorS1Co2")
+		private String lessorS1Co2 = "";
+		@Field("lessorS2Co2")
+		private String lessorS2Co2 = "";
+		@Field("franchisorSpace")
+		private String franchisorSpace = "";
+		@Field("franchiseeSpace")
+		private String franchiseeSpace = "";
+		@Field("franchiseeCo2")
+		private String franchiseeCo2 = "";
+		@Field("franchiseeNh4")
+		private String franchiseeNh4 = "";
+		@Field("franchiseeN2o")
+		private String franchiseeN2o = "";
+		@Field("franchiseeS1Co2")
+		private String franchiseeS1Co2 = "";
+		@Field("franchiseeS1Co2Percentage")
+		private String franchiseeS1Co2Percentage = "";
+		@Field("franchiseeS2Co2")
+		private String franchiseeS2Co2 = "";
+		@Field("franchiseeS2Co2Percentage")
+		private String franchiseeS2Co2Percentage = "";
+		@Field("franchiseeS3Co2")
+		private String franchiseeS3Co2 = "";
+		@Field("franchiseeS3Co2Percentage")
+		private String franchiseeS3Co2Percentage = "";
+		@Field("customEFSc")
+		private Boolean customEFSc;
+		@Field("fuelSc")
+		private String fuelSc = "";
+		@Field("amtFuelSc")
+		private String amtFuelSc = "";
+		@Field("unitsSc")
+		private String unitsSc = "";
+		@Field("calcApprSc")
+		private String calcApprSc = "";
+		@Field("actTypeMc")
+		private String actTypeMc = "";
+		@Field("fuelSourceMc")
+		private String fuelSourceMc = "";
+		@Field("vehicleTypeMc")
+		private String vehicleTypeMc = "";
+		@Field("actAmtMc")
+		private String actAmtMc = "";
+		@Field("unitMc")
+		private String unitMc = "";
+		@Field("refUsedR")
+		private String refUsedR = "";
+		@Field("typeACandRefEquipR")
+		private String typeACandRefEquipR = "";
+		@Field("refInvtryBgnYearR")
+		private String refInvtryBgnYearR = "";
+		@Field("refInvtryEndYearR")
+		private String refInvtryEndYearR = "";
+		@Field("refPurchasedR")
+		private String refPurchasedR = "";
+		@Field("refReturnedByUsersR")
+		private String refReturnedByUsersR = "";
+		@Field("refReturnedRecyclingR")
+		private String refReturnedRecyclingR = "";
+		@Field("refChargedEquipmentR")
+		private String refChargedEquipmentR = "";
+		@Field("refDeliveredR")
+		private String refDeliveredR = "";
+		@Field("refReturnedProducersR")
+		private String refReturnedProducersR = "";
+		@Field("refSentRecyclingR")
+		private String refSentRecyclingR = "";
+		@Field("refSentDestructionR")
+		private String refSentDestructionR = "";
+		@Field("nameplateCapR")
+		private String nameplateCapR = "";
+		@Field("particalChargeR")
+		private String particalChargeR = "";
+		@Field("fullChargeR")
+		private String fullChargeR = "";
+		@Field("calcApprPe")
+		private String calcApprPe = "";
+		@Field("typeEFPe")
+		private String typeEFPe = "";
+		@Field("customEFPe")
+		private String customEFPe = "";
+		@Field("amtElecConsumptionPe")
+		private String amtElecConsumptionPe = "";
+		@Field("unitsPe")
+		private String unitsPe = "";
 		@Field("co2")
 		private String co2 = "0";
 		@Field("ch4")
@@ -871,8 +975,20 @@ public class ScopeUserData {
 
 		public TransportUD(String description, String category, String efDataset, String modeTransport,
 				String activityType, String vehicleType, String amtRyc, String amtLfl, String amtComb, String amtComp,
-				String amtADd, String amtADw, String amtActType, String unit, String co2, String ch4, String n2o,
-				String co2e, String biofuelCo2, String efCo2e) {
+				String amtADd, String amtADw, String amtActType, String unit, String options1, String options2,
+				String options3, String options1F, String options2F, String leasedSpace, String leasedSpaceCo2,
+				String leasedSpaceNh4, String leasedSpaceN2o, String lessorS1Co2, String lessorS2Co2,
+				String franchisorSpace, String franchiseeSpace, String franchiseeCo2, String franchiseeNh4,
+				String franchiseeN2o, String franchiseeS1Co2, String franchiseeS1Co2Percentage, String franchiseeS2Co2,
+				String franchiseeS2Co2Percentage, String franchiseeS3Co2, String franchiseeS3Co2Percentage,
+				Boolean customEFSc, String fuelSc, String amtFuelSc, String unitsSc, String calcApprSc,
+				String actTypeMc, String fuelSourceMc, String vehicleTypeMc, String actAmtMc, String unitMc,
+				String refUsedR, String typeACandRefEquipR, String refInvtryBgnYearR, String refInvtryEndYearR,
+				String refPurchasedR, String refReturnedByUsersR, String refReturnedRecyclingR,
+				String refChargedEquipmentR, String refDeliveredR, String refReturnedProducersR,
+				String refSentRecyclingR, String refSentDestructionR, String nameplateCapR, String particalChargeR,
+				String fullChargeR, String calcApprPe, String typeEFPe, String customEFPe, String amtElecConsumptionPe,
+				String unitsPe, String co2, String ch4, String n2o, String co2e, String biofuelCo2, String efCo2e) {
 			this.description = description;
 			this.category = category;
 			this.efDataset = efDataset;
@@ -887,6 +1003,58 @@ public class ScopeUserData {
 			this.amtADw = amtADw;
 			this.amtActType = amtActType;
 			this.unit = unit;
+			this.options1 = options1;
+			this.options2 = options2;
+			this.options3 = options3;
+			this.options1F = options1F;
+			this.options2F = options2F;
+			this.leasedSpace = leasedSpace;
+			this.leasedSpaceCo2 = leasedSpaceCo2;
+			this.leasedSpaceNh4 = leasedSpaceNh4;
+			this.leasedSpaceN2o = leasedSpaceN2o;
+			this.lessorS1Co2 = lessorS1Co2;
+			this.lessorS2Co2 = lessorS2Co2;
+			this.franchisorSpace = franchisorSpace;
+			this.franchiseeSpace = franchiseeSpace;
+			this.franchiseeCo2 = franchiseeCo2;
+			this.franchiseeNh4 = franchiseeNh4;
+			this.franchiseeN2o = franchiseeN2o;
+			this.franchiseeS1Co2 = franchiseeS1Co2;
+			this.franchiseeS1Co2Percentage = franchiseeS1Co2Percentage;
+			this.franchiseeS2Co2 = franchiseeS2Co2;
+			this.franchiseeS2Co2Percentage = franchiseeS2Co2Percentage;
+			this.franchiseeS3Co2 = franchiseeS3Co2;
+			this.franchiseeS3Co2Percentage = franchiseeS3Co2Percentage;
+			this.customEFSc = customEFSc;
+			this.fuelSc = fuelSc;
+			this.amtFuelSc = amtFuelSc;
+			this.unitsSc = unitsSc;
+			this.calcApprSc = calcApprSc;
+			this.actTypeMc = actTypeMc;
+			this.fuelSourceMc = fuelSourceMc;
+			this.vehicleTypeMc = vehicleTypeMc;
+			this.actAmtMc = actAmtMc;
+			this.unitMc = unitMc;
+			this.refUsedR = refUsedR;
+			this.typeACandRefEquipR = typeACandRefEquipR;
+			this.refInvtryBgnYearR = refInvtryBgnYearR;
+			this.refInvtryEndYearR = refInvtryEndYearR;
+			this.refPurchasedR = refPurchasedR;
+			this.refReturnedByUsersR = refReturnedByUsersR;
+			this.refReturnedRecyclingR = refReturnedRecyclingR;
+			this.refChargedEquipmentR = refChargedEquipmentR;
+			this.refDeliveredR = refDeliveredR;
+			this.refReturnedProducersR = refReturnedProducersR;
+			this.refSentRecyclingR = refSentRecyclingR;
+			this.refSentDestructionR = refSentDestructionR;
+			this.nameplateCapR = nameplateCapR;
+			this.particalChargeR = particalChargeR;
+			this.fullChargeR = fullChargeR;
+			this.calcApprPe = calcApprPe;
+			this.typeEFPe = typeEFPe;
+			this.customEFPe = customEFPe;
+			this.amtElecConsumptionPe = amtElecConsumptionPe;
+			this.unitsPe = unitsPe;
 			this.co2 = co2;
 			this.ch4 = ch4;
 			this.n2o = n2o;
@@ -1007,6 +1175,422 @@ public class ScopeUserData {
 			this.unit = unit;
 		}
 
+		public String getOptions1() {
+			return options1;
+		}
+
+		public void setOptions1(String options1) {
+			this.options1 = options1;
+		}
+
+		public String getOptions2() {
+			return options2;
+		}
+
+		public void setOptions2(String options2) {
+			this.options2 = options2;
+		}
+
+		public String getOptions3() {
+			return options3;
+		}
+
+		public void setOptions3(String options3) {
+			this.options3 = options3;
+		}
+
+		public String getLeasedSpace() {
+			return leasedSpace;
+		}
+
+		public void setLeasedSpace(String leasedSpace) {
+			this.leasedSpace = leasedSpace;
+		}
+
+		public String getLeasedSpaceCo2() {
+			return leasedSpaceCo2;
+		}
+
+		public void setLeasedSpaceCo2(String leasedSpaceCo2) {
+			this.leasedSpaceCo2 = leasedSpaceCo2;
+		}
+
+		public String getLeasedSpaceNh4() {
+			return leasedSpaceNh4;
+		}
+
+		public void setLeasedSpaceNh4(String leasedSpaceNh4) {
+			this.leasedSpaceNh4 = leasedSpaceNh4;
+		}
+
+		public String getLeasedSpaceN2o() {
+			return leasedSpaceN2o;
+		}
+
+		public void setLeasedSpaceN2o(String leasedSpaceN2o) {
+			this.leasedSpaceN2o = leasedSpaceN2o;
+		}
+
+		public String getLessorS1Co2() {
+			return lessorS1Co2;
+		}
+
+		public void setLessorS1Co2(String lessorS1Co2) {
+			this.lessorS1Co2 = lessorS1Co2;
+		}
+
+		public String getLessorS2Co2() {
+			return lessorS2Co2;
+		}
+
+		public void setLessorS2Co2(String lessorS2Co2) {
+			this.lessorS2Co2 = lessorS2Co2;
+		}
+
+		public String getOptions1F() {
+			return options1F;
+		}
+
+		public void setOptions1F(String options1F) {
+			this.options1F = options1F;
+		}
+
+		public String getOptions2F() {
+			return options2F;
+		}
+
+		public void setOptions2F(String options2F) {
+			this.options2F = options2F;
+		}
+
+		public String getFranchisorSpace() {
+			return franchisorSpace;
+		}
+
+		public void setFranchisorSpace(String franchisorSpace) {
+			this.franchisorSpace = franchisorSpace;
+		}
+
+		public String getFranchiseeSpace() {
+			return franchiseeSpace;
+		}
+
+		public void setFranchiseeSpace(String franchiseeSpace) {
+			this.franchiseeSpace = franchiseeSpace;
+		}
+
+		public String getFranchiseeCo2() {
+			return franchiseeCo2;
+		}
+
+		public void setFranchiseeCo2(String franchiseeCo2) {
+			this.franchiseeCo2 = franchiseeCo2;
+		}
+
+		public String getFranchiseeNh4() {
+			return franchiseeNh4;
+		}
+
+		public void setFranchiseeNh4(String franchiseeNh4) {
+			this.franchiseeNh4 = franchiseeNh4;
+		}
+
+		public String getFranchiseeN2o() {
+			return franchiseeN2o;
+		}
+
+		public void setFranchiseeN2o(String franchiseeN2o) {
+			this.franchiseeN2o = franchiseeN2o;
+		}
+
+		public String getFranchiseeS1Co2() {
+			return franchiseeS1Co2;
+		}
+
+		public void setFranchiseeS1Co2(String franchiseeS1Co2) {
+			this.franchiseeS1Co2 = franchiseeS1Co2;
+		}
+
+		public String getFranchiseeS1Co2Percentage() {
+			return franchiseeS1Co2Percentage;
+		}
+
+		public void setFranchiseeS1Co2Percentage(String franchiseeS1Co2Percentage) {
+			this.franchiseeS1Co2Percentage = franchiseeS1Co2Percentage;
+		}
+
+		public String getFranchiseeS2Co2() {
+			return franchiseeS2Co2;
+		}
+
+		public void setFranchiseeS2Co2(String franchiseeS2Co2) {
+			this.franchiseeS2Co2 = franchiseeS2Co2;
+		}
+
+		public String getFranchiseeS2Co2Percentage() {
+			return franchiseeS2Co2Percentage;
+		}
+
+		public void setFranchiseeS2Co2Percentage(String franchiseeS2Co2Percentage) {
+			this.franchiseeS2Co2Percentage = franchiseeS2Co2Percentage;
+		}
+
+		public String getFranchiseeS3Co2() {
+			return franchiseeS3Co2;
+		}
+
+		public void setFranchiseeS3Co2(String franchiseeS3Co2) {
+			this.franchiseeS3Co2 = franchiseeS3Co2;
+		}
+
+		public String getFranchiseeS3Co2Percentage() {
+			return franchiseeS3Co2Percentage;
+		}
+
+		public void setFranchiseeS3Co2Percentage(String franchiseeS3Co2Percentage) {
+			this.franchiseeS3Co2Percentage = franchiseeS3Co2Percentage;
+		}
+
+		public Boolean getCustomEFSc() {
+			return customEFSc;
+		}
+
+		public void setCustomEFSc(Boolean customEFSc) {
+			this.customEFSc = customEFSc;
+		}
+
+		public String getFuelSc() {
+			return fuelSc;
+		}
+
+		public void setFuelSc(String fuelSc) {
+			this.fuelSc = fuelSc;
+		}
+
+		public String getAmtFuelSc() {
+			return amtFuelSc;
+		}
+
+		public void setAmtFuelSc(String amtFuelSc) {
+			this.amtFuelSc = amtFuelSc;
+		}
+
+		public String getUnitsSc() {
+			return unitsSc;
+		}
+
+		public void setUnitsSc(String unitsSc) {
+			this.unitsSc = unitsSc;
+		}
+
+		public String getCalcApprSc() {
+			return calcApprSc;
+		}
+
+		public void setCalcApprSc(String calcApprSc) {
+			this.calcApprSc = calcApprSc;
+		}
+
+		public String getActTypeMc() {
+			return actTypeMc;
+		}
+
+		public void setActTypeMc(String actTypeMc) {
+			this.actTypeMc = actTypeMc;
+		}
+
+		public String getFuelSourceMc() {
+			return fuelSourceMc;
+		}
+
+		public void setFuelSourceMc(String fuelSourceMc) {
+			this.fuelSourceMc = fuelSourceMc;
+		}
+
+		public String getVehicleTypeMc() {
+			return vehicleTypeMc;
+		}
+
+		public void setVehicleTypeMc(String vehicleTypeMc) {
+			this.vehicleTypeMc = vehicleTypeMc;
+		}
+
+		public String getActAmtMc() {
+			return actAmtMc;
+		}
+
+		public void setActAmtMc(String actAmtMc) {
+			this.actAmtMc = actAmtMc;
+		}
+
+		public String getUnitMc() {
+			return unitMc;
+		}
+
+		public void setUnitMc(String unitMc) {
+			this.unitMc = unitMc;
+		}
+
+		public String getRefUsedR() {
+			return refUsedR;
+		}
+
+		public void setRefUsedR(String refUsedR) {
+			this.refUsedR = refUsedR;
+		}
+
+		public String getTypeACandRefEquipR() {
+			return typeACandRefEquipR;
+		}
+
+		public void setTypeACandRefEquipR(String typeACandRefEquipR) {
+			this.typeACandRefEquipR = typeACandRefEquipR;
+		}
+
+		public String getRefInvtryBgnYearR() {
+			return refInvtryBgnYearR;
+		}
+
+		public void setRefInvtryBgnYearR(String refInvtryBgnYearR) {
+			this.refInvtryBgnYearR = refInvtryBgnYearR;
+		}
+
+		public String getRefInvtryEndYearR() {
+			return refInvtryEndYearR;
+		}
+
+		public void setRefInvtryEndYearR(String refInvtryEndYearR) {
+			this.refInvtryEndYearR = refInvtryEndYearR;
+		}
+
+		public String getRefPurchasedR() {
+			return refPurchasedR;
+		}
+
+		public void setRefPurchasedR(String refPurchasedR) {
+			this.refPurchasedR = refPurchasedR;
+		}
+
+		public String getRefReturnedByUsersR() {
+			return refReturnedByUsersR;
+		}
+
+		public void setRefReturnedByUsersR(String refReturnedByUsersR) {
+			this.refReturnedByUsersR = refReturnedByUsersR;
+		}
+
+		public String getRefReturnedRecyclingR() {
+			return refReturnedRecyclingR;
+		}
+
+		public void setRefReturnedRecyclingR(String refReturnedRecyclingR) {
+			this.refReturnedRecyclingR = refReturnedRecyclingR;
+		}
+
+		public String getRefChargedEquipmentR() {
+			return refChargedEquipmentR;
+		}
+
+		public void setRefChargedEquipmentR(String refChargedEquipmentR) {
+			this.refChargedEquipmentR = refChargedEquipmentR;
+		}
+
+		public String getRefDeliveredR() {
+			return refDeliveredR;
+		}
+
+		public void setRefDeliveredR(String refDeliveredR) {
+			this.refDeliveredR = refDeliveredR;
+		}
+
+		public String getRefReturnedProducersR() {
+			return refReturnedProducersR;
+		}
+
+		public void setRefReturnedProducersR(String refReturnedProducersR) {
+			this.refReturnedProducersR = refReturnedProducersR;
+		}
+
+		public String getRefSentRecyclingR() {
+			return refSentRecyclingR;
+		}
+
+		public void setRefSentRecyclingR(String refSentRecyclingR) {
+			this.refSentRecyclingR = refSentRecyclingR;
+		}
+
+		public String getRefSentDestructionR() {
+			return refSentDestructionR;
+		}
+
+		public void setRefSentDestructionR(String refSentDestructionR) {
+			this.refSentDestructionR = refSentDestructionR;
+		}
+
+		public String getNameplateCapR() {
+			return nameplateCapR;
+		}
+
+		public void setNameplateCapR(String nameplateCapR) {
+			this.nameplateCapR = nameplateCapR;
+		}
+
+		public String getParticalChargeR() {
+			return particalChargeR;
+		}
+
+		public void setParticalChargeR(String particalChargeR) {
+			this.particalChargeR = particalChargeR;
+		}
+
+		public String getFullChargeR() {
+			return fullChargeR;
+		}
+
+		public void setFullChargeR(String fullChargeR) {
+			this.fullChargeR = fullChargeR;
+		}
+
+		public String getCalcApprPe() {
+			return calcApprPe;
+		}
+
+		public void setCalcApprPe(String calcApprPe) {
+			this.calcApprPe = calcApprPe;
+		}
+
+		public String getTypeEFPe() {
+			return typeEFPe;
+		}
+
+		public void setTypeEFPe(String typeEFPe) {
+			this.typeEFPe = typeEFPe;
+		}
+
+		public String getCustomEFPe() {
+			return customEFPe;
+		}
+
+		public void setCustomEFPe(String customEFPe) {
+			this.customEFPe = customEFPe;
+		}
+
+		public String getAmtElecConsumptionPe() {
+			return amtElecConsumptionPe;
+		}
+
+		public void setAmtElecConsumptionPe(String amtElecConsumptionPe) {
+			this.amtElecConsumptionPe = amtElecConsumptionPe;
+		}
+
+		public String getUnitsPe() {
+			return unitsPe;
+		}
+
+		public void setUnitsPe(String unitsPe) {
+			this.unitsPe = unitsPe;
+		}
+
 		public String getCo2() {
 			return co2;
 		}
@@ -1059,8 +1643,22 @@ public class ScopeUserData {
 		public String toString() {
 			return description + " $$ " + category + " $$ " + efDataset + " $$ " + modeTransport + " $$ " + activityType
 					+ " $$ " + vehicleType + " $$ " + amtRyc + " $$ " + amtLfl + " $$ " + amtComb + " $$ " + amtComp
-					+ " $$ " + amtADd + " $$ " + amtADw + " $$ " + amtActType + " $$ " + unit + " $$ " + co2 + " $$ "
-					+ ch4 + " $$ " + n2o + " $$ " + co2e + " $$ " + biofuelCo2 + " $$ " + efCo2e;
+					+ " $$ " + amtADd + " $$ " + amtADw + " $$ " + amtActType + " $$ " + unit + " $$ " + options1
+					+ " $$ " + options2 + " $$ " + options3 + " $$ " + options1F + " $$ " + options2F + " $$ "
+					+ leasedSpace + " $$ " + leasedSpaceCo2 + " $$ " + leasedSpaceNh4 + " $$ " + leasedSpaceN2o + " $$ "
+					+ lessorS1Co2 + " $$ " + lessorS2Co2 + " $$ " + franchisorSpace + " $$ " + franchiseeSpace + " $$ "
+					+ franchiseeCo2 + " $$ " + franchiseeNh4 + " $$ " + franchiseeN2o + " $$ " + franchiseeS1Co2
+					+ " $$ " + franchiseeS1Co2Percentage + " $$ " + franchiseeS2Co2 + " $$ " + franchiseeS2Co2Percentage
+					+ " $$ " + franchiseeS3Co2 + " $$ " + franchiseeS3Co2Percentage + " $$ " + customEFSc + " $$ "
+					+ fuelSc + " $$ " + amtFuelSc + " $$ " + unitsSc + " $$ " + calcApprSc + " $$ " + actTypeMc + " $$ "
+					+ fuelSourceMc + " $$ " + vehicleTypeMc + " $$ " + actAmtMc + " $$ " + unitMc + " $$ " + refUsedR
+					+ " $$ " + typeACandRefEquipR + " $$ " + refInvtryBgnYearR + " $$ " + refInvtryEndYearR + " $$ "
+					+ refPurchasedR + " $$ " + refReturnedByUsersR + " $$ " + refReturnedRecyclingR + " $$ "
+					+ refChargedEquipmentR + " $$ " + refDeliveredR + " $$ " + refReturnedProducersR + " $$ "
+					+ refSentRecyclingR + " $$ " + refSentDestructionR + " $$ " + nameplateCapR + " $$ "
+					+ particalChargeR + " $$ " + fullChargeR + " $$ " + calcApprPe + " $$ " + typeEFPe + " $$ "
+					+ customEFPe + " $$ " + amtElecConsumptionPe + " $$ " + unitsPe + " $$ " + co2 + " $$ " + ch4
+					+ " $$ " + n2o + " $$ " + co2e + " $$ " + biofuelCo2 + " $$ " + efCo2e;
 		}
 
 	}

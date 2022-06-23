@@ -70,6 +70,24 @@ public class BaseController {
 				List<String> list = Arrays.asList(each.toString().split("\\s*\\$\\$\\s*"));
 				records.add(list);
 			}
+		} else if (tableName.equals("Industry")) {
+			List<TransportEF> tData = efData.get(0).getIndustry();
+			for (TransportEF each : tData) {
+				List<String> list = Arrays.asList(each.toString().split("\\s*\\$\\$\\s*"));
+				records.add(list);
+			}
+		} else if (tableName.equals("Commodity")) {
+			List<TransportEF> tData = efData.get(0).getCommodity();
+			for (TransportEF each : tData) {
+				List<String> list = Arrays.asList(each.toString().split("\\s*\\$\\$\\s*"));
+				records.add(list);
+			}
+		} else if (tableName.equals("Samples")) {
+			List<TransportEF> tData = efData.get(0).getSamples();
+			for (TransportEF each : tData) {
+				List<String> list = Arrays.asList(each.toString().split("\\s*\\$\\$\\s*"));
+				records.add(list);
+			}
 		} else if (tableName.equals("Purchased Electricity")) {
 			List<PurchasedElectricityEF> pData = efData.get(0).getPurchasedElectricity();
 			for (PurchasedElectricityEF each : pData) {

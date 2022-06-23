@@ -41,6 +41,15 @@ public class EmissionFactor {
 	@Field("materials")
 	private List<Materials> materials;
 
+	@Field("industry")
+	private List<TransportEF> industry;
+
+	@Field("commodity")
+	private List<TransportEF> commodity;
+
+	@Field("samples")
+	private List<TransportEF> samples;
+
 	public EmissionFactor() {
 
 	}
@@ -79,6 +88,18 @@ public class EmissionFactor {
 
 	public List<Materials> getMaterials() {
 		return materials;
+	}
+
+	public List<TransportEF> getIndustry() {
+		return industry;
+	}
+
+	public List<TransportEF> getCommodity() {
+		return commodity;
+	}
+
+	public List<TransportEF> getSamples() {
+		return samples;
 	}
 
 	public class TransportEF {

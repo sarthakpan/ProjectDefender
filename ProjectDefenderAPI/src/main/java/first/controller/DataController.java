@@ -61,7 +61,8 @@ import first.repository.UsersRepository;
 import first.service.ScopeUserDataServices;
 import first.service.UsersServices;
 
-@CrossOrigin(origins = "http://192.168.0.102:4200/")
+//@CrossOrigin(origins = "http://192.168.0.102:4200/")
+@CrossOrigin(origins = "http://127.0.0.1:4200/")
 @RestController
 @RequestMapping("/api")
 public class DataController extends BaseController {
@@ -424,50 +425,65 @@ public class DataController extends BaseController {
 
 	@PostMapping("/scopeuserdata")
 	public ResponseEntity<ScopeUserData> addScopedata(@RequestBody ScopeUserData data) throws Exception {
-		double co2Factor, ch4Factor, n2oFactor;
+		double co2Factor, ch4Factor, n2oFactor, Co2eSc = 0, Co2eMc = 0, Co2eR = 0, Co2ePe = 0;
+		int flag;
 		String companyId = data.getCompanyId();
 		String facilityName = data.getFacilityName();
-		MobileCombustionUD mobileData = data.getMobileCombustion();
-		if (mobileData.getActType() != null && !mobileData.getActType().equals("")) {
-			MobileCombustionFormule mobj = new MobileCombustionFormule(mobileData.getActType(),
-					mobileData.getFuelSource(), mobileData.getVehicleType(), toInt(mobileData.getActAmt()),
-					mobileData.getUnit(), companyId);
-			co2Factor = mobj.co2Factor();
-			ch4Factor = mobj.ch4Factor();
-			n2oFactor = mobj.n2oFactor();
-			mobileData.setCo2(toString(co2Factor));
-			mobileData.setCh4(toString(ch4Factor));
-			mobileData.setN2o(toString(n2oFactor));
-			mobileData.setBiofuelCo2(toString(mobj.bioCo2Factor()));
-			mobileData.setCo2e(toString(mobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
-			mobileData.setEfCo2e(toString(mobj.efFactor(data.getDataset())));
-//			System.out.println(mobileData.toString());
-		} else {
-			mobileData = new MobileCombustionUD();
-		}
 
-		StationaryCombustionUD stationaryData = data.getStationaryCombustion();
-		if (stationaryData.getFuel() != null && !stationaryData.getFuel().equals("")) {
-			StationaryCombustionFormule sobj = new StationaryCombustionFormule(stationaryData.getCustomEF(),
-					stationaryData.getFuel(), toInt(stationaryData.getAmtFuel()), stationaryData.getUnits(), companyId);
-			co2Factor = sobj.co2Factor();
-			ch4Factor = sobj.ch4Factor();
-			n2oFactor = sobj.n2oFactor();
-			stationaryData.setCo2(toString(co2Factor));
-			stationaryData.setCh4(toString(ch4Factor));
-			stationaryData.setN2o(toString(n2oFactor));
-			stationaryData.setCo2e(toString(sobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
-			stationaryData.setBiofuelCo2(toString(sobj.bioCo2Factor()));
-			stationaryData.setEfCo2e(toString(sobj.efFactor(data.getDataset())));
-//			System.out.println(stationaryData.toString());
-		} else {
-			stationaryData = new StationaryCombustionUD();
+		List<MobileCombustionUD> mobileData = data.getMobileCombustion();
+//		System.out.println(mobileData.toString());
+		flag = 1;
+		for (int i = 0; i < mobileData.size(); i++) {
+			if (mobileData.get(i).getActType() != null && !mobileData.get(i).getActType().equals("")) {
+				flag = 0;
+				MobileCombustionFormule mobj = new MobileCombustionFormule(mobileData.get(i).getActType(),
+						mobileData.get(i).getFuelSource(), mobileData.get(i).getVehicleType(),
+						toInt(mobileData.get(i).getActAmt()), mobileData.get(i).getUnit(), companyId);
+				co2Factor = mobj.co2Factor();
+				ch4Factor = mobj.ch4Factor();
+				n2oFactor = mobj.n2oFactor();
+				mobileData.get(i).setCo2(toString(co2Factor));
+				mobileData.get(i).setCh4(toString(ch4Factor));
+				mobileData.get(i).setN2o(toString(n2oFactor));
+				mobileData.get(i).setBiofuelCo2(toString(mobj.bioCo2Factor()));
+				mobileData.get(i)
+						.setCo2e(toString(mobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+				mobileData.get(i).setEfCo2e(toString(mobj.efFactor(data.getDataset())));
+			}
 		}
+		if (flag == 1)
+			mobileData.set(0, new MobileCombustionUD());
+
+		List<StationaryCombustionUD> stationaryData = data.getStationaryCombustion();
+//		System.out.println(stationaryData.toString());
+		flag = 1;
+		for (int i = 0; i < stationaryData.size(); i++) {
+			if (stationaryData.get(i).getFuel() != null && !stationaryData.get(i).getFuel().equals("")) {
+				flag = 0;
+				StationaryCombustionFormule sobj = new StationaryCombustionFormule(stationaryData.get(i).getCustomEF(),
+						stationaryData.get(i).getFuel(), toInt(stationaryData.get(i).getAmtFuel()),
+						stationaryData.get(i).getUnits(), companyId);
+				co2Factor = sobj.co2Factor();
+				ch4Factor = sobj.ch4Factor();
+				n2oFactor = sobj.n2oFactor();
+				stationaryData.get(i).setCo2(toString(co2Factor));
+				stationaryData.get(i).setCh4(toString(ch4Factor));
+				stationaryData.get(i).setN2o(toString(n2oFactor));
+				stationaryData.get(i)
+						.setCo2e(toString(sobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+				stationaryData.get(i).setBiofuelCo2(toString(sobj.bioCo2Factor()));
+				stationaryData.get(i).setEfCo2e(toString(sobj.efFactor(data.getDataset())));
+			}
+		}
+		if (flag == 1)
+			stationaryData.set(0, new StationaryCombustionUD());
 
 		List<TransportUD> transportData = data.getTransportation();
-//		System.out.println(transportData);
-		if (transportData.get(0).getCategory() != null && !transportData.get(0).getCategory().equals("")) {
-			for (int i = 0; i < transportData.size(); i++) {
+//		System.out.println(transportData.toString());
+		flag = 1;
+		for (int i = 0; i < transportData.size(); i++) {
+			if (transportData.get(i).getCategory() != null && !transportData.get(i).getCategory().equals("")) {
+				flag = 0;
 				if (transportData.get(i).getCategory().equals("End-of-Life Treatment of Sold Products")
 						|| transportData.get(i).getCategory().equals("Waste Generated in Operations")) {
 					TransportationFormule tobj = new TransportationFormule(0, transportData.get(i).getEfDataset(),
@@ -478,7 +494,12 @@ public class DataController extends BaseController {
 									toInt(transportData.get(i).getAmtLfl()), toInt(transportData.get(i).getAmtComb()),
 									toInt(transportData.get(i).getAmtComp()), toInt(transportData.get(i).getAmtADd()),
 									toInt(transportData.get(i).getAmtADw()))));
-				} else {
+				} else if (transportData.get(i).getCategory().equals("Business Travel")
+						|| transportData.get(i).getCategory().equals("Employee Commute")
+						|| transportData.get(i).getCategory().equals("Upstream T&D")
+						|| transportData.get(i).getCategory().equals("Downstream Transportation and Distribution")
+						|| transportData.get(i).getCategory().equals("Purchased Goods and Services")
+						|| transportData.get(i).getCategory().equals("Capital Goods")) {
 
 					TransportationFormule tobj = new TransportationFormule(toInt(transportData.get(i).getAmtActType()),
 							transportData.get(i).getEfDataset(), transportData.get(i).getActivityType(),
@@ -486,7 +507,7 @@ public class DataController extends BaseController {
 					co2Factor = tobj.co2Factor();
 					ch4Factor = tobj.ch4Factor();
 					n2oFactor = tobj.n2oFactor();
-//				System.out.println(co2Factor);
+
 					transportData.get(i).setCo2(toString(co2Factor));
 					transportData.get(i).setCh4(toString(ch4Factor));
 					transportData.get(i).setN2o(toString(n2oFactor));
@@ -494,48 +515,215 @@ public class DataController extends BaseController {
 							.setCo2e(toString(tobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
 					transportData.get(i).setBiofuelCo2(toString(tobj.bioCo2Factor()));
 					transportData.get(i).setEfCo2e(toString(tobj.efFactor(data.getDataset())));
-//			System.out.println(transportData.toString());
+				} else if (transportData.get(i).getCategory().equals("Upstream Leased Assets")
+						|| transportData.get(i).getCategory().equals("Downstream Leased Assets")) {
+					if (transportData.get(i).getOptions2() != null
+							&& transportData.get(i).getOptions2().equals("true")) {
+						if (transportData.get(i).getFuelSc() != null && !transportData.get(i).getFuelSc().equals("")) {
+							StationaryCombustionFormule sobj = new StationaryCombustionFormule(
+									transportData.get(i).getCustomEFSc(), transportData.get(i).getFuelSc(),
+									toInt(transportData.get(i).getAmtFuelSc()), transportData.get(i).getUnitsSc(),
+									companyId);
+							co2Factor = sobj.co2Factor();
+							ch4Factor = sobj.ch4Factor();
+							n2oFactor = sobj.n2oFactor();
+							Co2eSc = sobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor);
+						}
+
+						if (transportData.get(i).getActTypeMc() != null
+								&& !transportData.get(i).getActTypeMc().equals("")) {
+							MobileCombustionFormule mobj = new MobileCombustionFormule(
+									transportData.get(i).getActTypeMc(), transportData.get(i).getFuelSourceMc(),
+									transportData.get(i).getVehicleTypeMc(), toInt(transportData.get(i).getActAmtMc()),
+									transportData.get(i).getUnitMc(), companyId);
+							co2Factor = mobj.co2Factor();
+							ch4Factor = mobj.ch4Factor();
+							n2oFactor = mobj.n2oFactor();
+							Co2eMc = mobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor);
+						}
+
+						if (transportData.get(i).getRefUsedR() != null
+								&& !transportData.get(i).getRefUsedR().equals("")) {
+							RefrigerantsFormule robj = new RefrigerantsFormule(
+									toFloat(transportData.get(i).getRefInvtryBgnYearR()),
+									toFloat(transportData.get(i).getRefInvtryEndYearR()),
+									toFloat(transportData.get(i).getRefPurchasedR()),
+									toFloat(transportData.get(i).getRefReturnedByUsersR()),
+									toFloat(transportData.get(i).getRefReturnedRecyclingR()),
+									toFloat(transportData.get(i).getRefChargedEquipmentR()),
+									toFloat(transportData.get(i).getRefDeliveredR()),
+									toFloat(transportData.get(i).getRefReturnedProducersR()),
+									toFloat(transportData.get(i).getRefSentRecyclingR()),
+									toFloat(transportData.get(i).getRefSentDestructionR()),
+									transportData.get(i).getRefUsedR(),
+									toFloat(transportData.get(i).getNameplateCapR()),
+									toFloat(transportData.get(i).getParticalChargeR()),
+									toFloat(transportData.get(i).getFullChargeR()), companyId);
+							Co2eR = robj.factorCalculate();
+						}
+
+						if (transportData.get(i).getCalcApprPe() != null
+								&& !transportData.get(i).getCalcApprPe().equals("")) {
+							PurchasedFormule pobj = new PurchasedFormule(toInt(facilityName),
+									toInt(transportData.get(i).getAmtElecConsumptionPe()),
+									transportData.get(i).getUnitsPe(), transportData.get(i).getCalcApprPe(),
+									transportData.get(i).getTypeEFPe(), transportData.get(i).getCustomEFPe(),
+									companyId);
+							co2Factor = pobj.co2Factor();
+							ch4Factor = pobj.ch4Factor();
+							n2oFactor = pobj.n2oFactor();
+							Co2ePe = pobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor);
+						}
+
+						transportData.get(i).setCo2e(toString(Co2eSc + Co2eMc + Co2eR + Co2ePe));
+					} else if (transportData.get(i).getOptions3() != null
+							&& transportData.get(i).getOptions3().equals("true")) {
+						transportData.get(i).setCo2e(toString(toFloat(transportData.get(i).getLessorS1Co2())
+								+ toFloat(transportData.get(i).getLessorS2Co2())));
+					} else if ((transportData.get(i).getOptions1().equals("false")
+							&& transportData.get(i).getOptions1() != null)
+							|| (transportData.get(i).getOptions3().equals("false")
+									&& transportData.get(i).getOptions3() != null)) {
+						transportData.get(i)
+								.setCo2e(toString(toFloat(transportData.get(i).getLeasedSpace()) / 1000
+										* (toFloat(transportData.get(i).getLeasedSpaceCo2())
+												+ toFloat(transportData.get(i).getLeasedSpaceNh4())
+												+ toFloat(transportData.get(i).getLeasedSpaceN2o()))));
+					}
+				} else if (transportData.get(i).getCategory().equals("Franchises")) {
+					if (transportData.get(i).getOptions1F() != null
+							&& transportData.get(i).getOptions1F().equals("true")) {
+						if (transportData.get(i).getFuelSc() != null && !transportData.get(i).getFuelSc().equals("")) {
+							StationaryCombustionFormule sobj = new StationaryCombustionFormule(
+									transportData.get(i).getCustomEFSc(), transportData.get(i).getFuelSc(),
+									toInt(transportData.get(i).getAmtFuelSc()), transportData.get(i).getUnitsSc(),
+									companyId);
+							co2Factor = sobj.co2Factor();
+							ch4Factor = sobj.ch4Factor();
+							n2oFactor = sobj.n2oFactor();
+							Co2eSc = sobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor);
+						}
+
+						if (transportData.get(i).getActTypeMc() != null
+								&& !transportData.get(i).getActTypeMc().equals("")) {
+							MobileCombustionFormule mobj = new MobileCombustionFormule(
+									transportData.get(i).getActTypeMc(), transportData.get(i).getFuelSourceMc(),
+									transportData.get(i).getVehicleTypeMc(), toInt(transportData.get(i).getActAmtMc()),
+									transportData.get(i).getUnitMc(), companyId);
+							co2Factor = mobj.co2Factor();
+							ch4Factor = mobj.ch4Factor();
+							n2oFactor = mobj.n2oFactor();
+							Co2eMc = mobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor);
+						}
+
+						if (transportData.get(i).getRefUsedR() != null
+								&& !transportData.get(i).getRefUsedR().equals("")) {
+							RefrigerantsFormule robj = new RefrigerantsFormule(
+									toFloat(transportData.get(i).getRefInvtryBgnYearR()),
+									toFloat(transportData.get(i).getRefInvtryEndYearR()),
+									toFloat(transportData.get(i).getRefPurchasedR()),
+									toFloat(transportData.get(i).getRefReturnedByUsersR()),
+									toFloat(transportData.get(i).getRefReturnedRecyclingR()),
+									toFloat(transportData.get(i).getRefChargedEquipmentR()),
+									toFloat(transportData.get(i).getRefDeliveredR()),
+									toFloat(transportData.get(i).getRefReturnedProducersR()),
+									toFloat(transportData.get(i).getRefSentRecyclingR()),
+									toFloat(transportData.get(i).getRefSentDestructionR()),
+									transportData.get(i).getRefUsedR(),
+									toFloat(transportData.get(i).getNameplateCapR()),
+									toFloat(transportData.get(i).getParticalChargeR()),
+									toFloat(transportData.get(i).getFullChargeR()), companyId);
+							Co2eR = robj.factorCalculate();
+						}
+
+						if (transportData.get(i).getCalcApprPe() != null
+								&& !transportData.get(i).getCalcApprPe().equals("")) {
+							PurchasedFormule pobj = new PurchasedFormule(toInt(facilityName),
+									toInt(transportData.get(i).getAmtElecConsumptionPe()),
+									transportData.get(i).getUnitsPe(), transportData.get(i).getCalcApprPe(),
+									transportData.get(i).getTypeEFPe(), transportData.get(i).getCustomEFPe(),
+									companyId);
+							co2Factor = pobj.co2Factor();
+							ch4Factor = pobj.ch4Factor();
+							n2oFactor = pobj.n2oFactor();
+							Co2ePe = pobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor);
+						}
+
+						transportData.get(i).setCo2e(toString(Co2eSc + Co2eMc + Co2eR + Co2ePe));
+					} else if (transportData.get(i).getOptions2F() != null
+							&& transportData.get(i).getOptions2F().equals("true")) {
+						transportData.get(i)
+								.setCo2e(toString((toFloat(transportData.get(i).getFranchiseeS1Co2())
+										* toFloat(transportData.get(i).getFranchiseeS1Co2Percentage()) / 100)
+										+ (toFloat(transportData.get(i).getFranchiseeS2Co2())
+												* toFloat(transportData.get(i).getFranchiseeS2Co2Percentage()) / 100)
+										+ (toFloat(transportData.get(i).getFranchiseeS3Co2())
+												* toFloat(transportData.get(i).getFranchiseeS3Co2Percentage()) / 100)));
+					} else if ((transportData.get(i).getOptions2F().equals("false")
+							&& transportData.get(i).getOptions2F() != null)) {
+						transportData.get(i)
+								.setCo2e(toString(toFloat(transportData.get(i).getFranchisorSpace())
+										/ toFloat(transportData.get(i).getFranchiseeSpace()) / 1000
+										* (toFloat(transportData.get(i).getFranchiseeCo2())
+												+ toFloat(transportData.get(i).getFranchiseeNh4())
+												+ toFloat(transportData.get(i).getFranchiseeN2o()))));
+					}
 				}
 			}
-		} else {
-			transportData.add(new TransportUD());
 		}
+		if (flag == 1)
+			transportData.set(0, new TransportUD());
 
-		PurchasedElectricityUD purchasedData = data.getPurchasedElectricity();
-		if (purchasedData.getCalcAppr() != null && !purchasedData.getCalcAppr().equals("")) {
-			PurchasedFormule pobj = new PurchasedFormule(toInt(facilityName),
-					toInt(purchasedData.getAmtElecConsumption()), purchasedData.getUnits(), purchasedData.getCalcAppr(),
-					purchasedData.getTypeEF(), purchasedData.getCustomEF(), companyId);
-			co2Factor = pobj.co2Factor();
-			ch4Factor = pobj.ch4Factor();
-			n2oFactor = pobj.n2oFactor();
-			purchasedData.setCo2(toString(co2Factor));
-			purchasedData.setCh4(toString(ch4Factor));
-			purchasedData.setN2o(toString(n2oFactor));
-			purchasedData.setCo2e(toString(pobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
-			purchasedData.setEfCo2e(toString(pobj.purchased_EF(data.getDataset())));
-//			System.out.println(purchasedData.toString());
-		} else {
-			purchasedData = new PurchasedElectricityUD();
+		List<PurchasedElectricityUD> purchasedData = data.getPurchasedElectricity();
+//		System.out.println(purchasedData.toString());
+		flag = 1;
+		for (int i = 0; i < purchasedData.size(); i++) {
+			if (purchasedData.get(i).getCalcAppr() != null && !purchasedData.get(i).getCalcAppr().equals("")) {
+				flag = 0;
+				PurchasedFormule pobj = new PurchasedFormule(toInt(facilityName),
+						toInt(purchasedData.get(i).getAmtElecConsumption()), purchasedData.get(i).getUnits(),
+						purchasedData.get(i).getCalcAppr(), purchasedData.get(i).getTypeEF(),
+						purchasedData.get(i).getCustomEF(), companyId);
+				co2Factor = pobj.co2Factor();
+				ch4Factor = pobj.ch4Factor();
+				n2oFactor = pobj.n2oFactor();
+				purchasedData.get(i).setCo2(toString(co2Factor));
+				purchasedData.get(i).setCh4(toString(ch4Factor));
+				purchasedData.get(i).setN2o(toString(n2oFactor));
+				purchasedData.get(i)
+						.setCo2e(toString(pobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+				purchasedData.get(i).setEfCo2e(toString(pobj.purchased_EF(data.getDataset())));
+			}
 		}
+		if (flag == 1)
+			purchasedData.set(0, new PurchasedElectricityUD());
 
-		RefrigerantsUD refrigerantData = data.getRefrigerants();
-		if (refrigerantData.getRefUsed() != null && !refrigerantData.getRefUsed().equals("")) {
-			RefrigerantsFormule robj = new RefrigerantsFormule(toFloat(refrigerantData.getRefInvtryBgnYear()),
-					toFloat(refrigerantData.getRefInvtryEndYear()), toFloat(refrigerantData.getRefPurchased()),
-					toFloat(refrigerantData.getRefReturnedByUsers()),
-					toFloat(refrigerantData.getRefReturnedRecycling()),
-					toFloat(refrigerantData.getRefChargedEquipment()), toFloat(refrigerantData.getRefDelivered()),
-					toFloat(refrigerantData.getRefReturnedProducers()), toFloat(refrigerantData.getRefSentRecycling()),
-					toFloat(refrigerantData.getRefSentDestruction()), refrigerantData.getRefUsed(),
-					toFloat(refrigerantData.getNameplateCap()), toFloat(refrigerantData.getParticalCharge()),
-					toFloat(refrigerantData.getFullCharge()), companyId);
-			refrigerantData.setCo2Equivalent(String.valueOf(robj.factorCalculate()));
-			refrigerantData.setRefChargedEquipmentZ(String.valueOf(robj.refCharged()));
-//			System.out.println(refrigerantData.toString());
-		} else {
-			refrigerantData = new RefrigerantsUD();
+		List<RefrigerantsUD> refrigerantData = data.getRefrigerants();
+//		System.out.println(refrigerantData.toString());
+		flag = 1;
+		for (int i = 0; i < refrigerantData.size(); i++) {
+			if (refrigerantData.get(i).getRefUsed() != null && !refrigerantData.get(i).getRefUsed().equals("")) {
+				flag = 0;
+				RefrigerantsFormule robj = new RefrigerantsFormule(
+						toFloat(refrigerantData.get(i).getRefInvtryBgnYear()),
+						toFloat(refrigerantData.get(i).getRefInvtryEndYear()),
+						toFloat(refrigerantData.get(i).getRefPurchased()),
+						toFloat(refrigerantData.get(i).getRefReturnedByUsers()),
+						toFloat(refrigerantData.get(i).getRefReturnedRecycling()),
+						toFloat(refrigerantData.get(i).getRefChargedEquipment()),
+						toFloat(refrigerantData.get(i).getRefDelivered()),
+						toFloat(refrigerantData.get(i).getRefReturnedProducers()),
+						toFloat(refrigerantData.get(i).getRefSentRecycling()),
+						toFloat(refrigerantData.get(i).getRefSentDestruction()), refrigerantData.get(i).getRefUsed(),
+						toFloat(refrigerantData.get(i).getNameplateCap()),
+						toFloat(refrigerantData.get(i).getParticalCharge()),
+						toFloat(refrigerantData.get(i).getFullCharge()), companyId);
+				refrigerantData.get(i).setCo2Equivalent(String.valueOf(robj.factorCalculate()));
+				refrigerantData.get(i).setRefChargedEquipmentZ(String.valueOf(robj.refCharged()));
+			}
 		}
+		if (flag == 1)
+			refrigerantData.set(0, new RefrigerantsUD());
 
 		ScopeUserData sudobj = new ScopeUserData(data.getUserId(), data.getCompanyId(), data.getParentCompanyName(),
 				data.getTimestamp(), data.getNameOfCreator(), data.getYear(), data.getDataset(), facilityName,
@@ -550,103 +738,305 @@ public class DataController extends BaseController {
 	@PutMapping("/scopeuserdataupdate")
 	public ResponseEntity<ScopeUserData> updateScopedata(@RequestParam(required = true) String Id,
 			@RequestBody ScopeUserData data) throws Exception {
-		double co2Factor, ch4Factor, n2oFactor;
+		double co2Factor, ch4Factor, n2oFactor, Co2eSc = 0, Co2eMc = 0, Co2eR = 0, Co2ePe = 0;
+		int flag;
 		String companyId = data.getCompanyId();
 		String facilityName = data.getFacilityName();
-		MobileCombustionUD mobileData = data.getMobileCombustion();
-		if (!mobileData.getActType().equals("")) {
-			MobileCombustionFormule mobj = new MobileCombustionFormule(mobileData.getActType(),
-					mobileData.getFuelSource(), mobileData.getVehicleType(), toInt(mobileData.getActAmt()),
-					mobileData.getUnit(), companyId);
-			co2Factor = mobj.co2Factor();
-			ch4Factor = mobj.ch4Factor();
-			n2oFactor = mobj.n2oFactor();
-			mobileData.setCo2(toString(co2Factor));
-			mobileData.setCh4(toString(ch4Factor));
-			mobileData.setN2o(toString(n2oFactor));
-			mobileData.setBiofuelCo2(toString(mobj.bioCo2Factor()));
-			mobileData.setCo2e(toString(mobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
-			mobileData.setEfCo2e(toString(mobj.efFactor(data.getDataset())));
-//			System.out.println(mobileData.toString());
-		} else {
-			mobileData = new MobileCombustionUD();
-		}
 
-		StationaryCombustionUD stationaryData = data.getStationaryCombustion();
-		if (!stationaryData.getFuel().equals("")) {
-			StationaryCombustionFormule sobj = new StationaryCombustionFormule(stationaryData.getCustomEF(),
-					stationaryData.getFuel(), toInt(stationaryData.getAmtFuel()), stationaryData.getUnits(), companyId);
-			co2Factor = sobj.co2Factor();
-			ch4Factor = sobj.ch4Factor();
-			n2oFactor = sobj.n2oFactor();
-			stationaryData.setCo2(toString(co2Factor));
-			stationaryData.setCh4(toString(ch4Factor));
-			stationaryData.setN2o(toString(n2oFactor));
-			stationaryData.setCo2e(toString(sobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
-			stationaryData.setBiofuelCo2(toString(sobj.bioCo2Factor()));
-			stationaryData.setEfCo2e(toString(sobj.efFactor(data.getDataset())));
-//			System.out.println(stationaryData.toString());
-		} else {
-			stationaryData = new StationaryCombustionUD();
+		List<MobileCombustionUD> mobileData = data.getMobileCombustion();
+//		System.out.println(mobileData.toString());
+		flag = 1;
+		for (int i = 0; i < mobileData.size(); i++) {
+			if (mobileData.get(i).getActType() != null && !mobileData.get(i).getActType().equals("")) {
+				flag = 0;
+				MobileCombustionFormule mobj = new MobileCombustionFormule(mobileData.get(i).getActType(),
+						mobileData.get(i).getFuelSource(), mobileData.get(i).getVehicleType(),
+						toInt(mobileData.get(i).getActAmt()), mobileData.get(i).getUnit(), companyId);
+				co2Factor = mobj.co2Factor();
+				ch4Factor = mobj.ch4Factor();
+				n2oFactor = mobj.n2oFactor();
+				mobileData.get(i).setCo2(toString(co2Factor));
+				mobileData.get(i).setCh4(toString(ch4Factor));
+				mobileData.get(i).setN2o(toString(n2oFactor));
+				mobileData.get(i).setBiofuelCo2(toString(mobj.bioCo2Factor()));
+				mobileData.get(i)
+						.setCo2e(toString(mobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+				mobileData.get(i).setEfCo2e(toString(mobj.efFactor(data.getDataset())));
+			}
 		}
+		if (flag == 1)
+			mobileData.set(0, new MobileCombustionUD());
+
+		List<StationaryCombustionUD> stationaryData = data.getStationaryCombustion();
+//		System.out.println(stationaryData.toString());
+		flag = 1;
+		for (int i = 0; i < stationaryData.size(); i++) {
+			if (stationaryData.get(i).getFuel() != null && !stationaryData.get(i).getFuel().equals("")) {
+				flag = 0;
+				StationaryCombustionFormule sobj = new StationaryCombustionFormule(stationaryData.get(i).getCustomEF(),
+						stationaryData.get(i).getFuel(), toInt(stationaryData.get(i).getAmtFuel()),
+						stationaryData.get(i).getUnits(), companyId);
+				co2Factor = sobj.co2Factor();
+				ch4Factor = sobj.ch4Factor();
+				n2oFactor = sobj.n2oFactor();
+				stationaryData.get(i).setCo2(toString(co2Factor));
+				stationaryData.get(i).setCh4(toString(ch4Factor));
+				stationaryData.get(i).setN2o(toString(n2oFactor));
+				stationaryData.get(i)
+						.setCo2e(toString(sobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+				stationaryData.get(i).setBiofuelCo2(toString(sobj.bioCo2Factor()));
+				stationaryData.get(i).setEfCo2e(toString(sobj.efFactor(data.getDataset())));
+			}
+		}
+		if (flag == 1)
+			stationaryData.set(0, new StationaryCombustionUD());
 
 		List<TransportUD> transportData = data.getTransportation();
-		if (!transportData.get(0).getCategory().equals("")) {
-			for (int i = 0; i < transportData.size(); i++) {
-				TransportationFormule tobj = new TransportationFormule(toInt(transportData.get(i).getAmtActType()),
-						transportData.get(i).getEfDataset(), transportData.get(i).getActivityType(),
-						transportData.get(i).getVehicleType(), transportData.get(i).getUnit(), companyId);
-				co2Factor = tobj.co2Factor();
-				ch4Factor = tobj.ch4Factor();
-				n2oFactor = tobj.n2oFactor();
-				transportData.get(i).setCo2(toString(co2Factor));
-				transportData.get(i).setCh4(toString(ch4Factor));
-				transportData.get(i).setN2o(toString(n2oFactor));
-				transportData.get(i)
-						.setCo2e(toString(tobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
-				transportData.get(i).setBiofuelCo2(toString(tobj.bioCo2Factor()));
-				transportData.get(i).setEfCo2e(toString(tobj.efFactor(data.getDataset())));
-//			System.out.println(transportData.toString());
+//		System.out.println(transportData.toString());
+		flag = 1;
+		for (int i = 0; i < transportData.size(); i++) {
+			if (transportData.get(i).getCategory() != null && !transportData.get(i).getCategory().equals("")) {
+				flag = 0;
+				if (transportData.get(i).getCategory().equals("End-of-Life Treatment of Sold Products")
+						|| transportData.get(i).getCategory().equals("Waste Generated in Operations")) {
+					TransportationFormule tobj = new TransportationFormule(0, transportData.get(i).getEfDataset(),
+							transportData.get(i).getActivityType(), transportData.get(i).getVehicleType(),
+							transportData.get(i).getUnit(), companyId);
+					transportData.get(i)
+							.setCo2e(toString(tobj.Co2eFactorMat(toInt(transportData.get(i).getAmtRyc()),
+									toInt(transportData.get(i).getAmtLfl()), toInt(transportData.get(i).getAmtComb()),
+									toInt(transportData.get(i).getAmtComp()), toInt(transportData.get(i).getAmtADd()),
+									toInt(transportData.get(i).getAmtADw()))));
+				} else if (transportData.get(i).getCategory().equals("Business Travel")
+						|| transportData.get(i).getCategory().equals("Employee Commute")
+						|| transportData.get(i).getCategory().equals("Upstream T&D")
+						|| transportData.get(i).getCategory().equals("Downstream Transportation and Distribution")
+						|| transportData.get(i).getCategory().equals("Purchased Goods and Services")
+						|| transportData.get(i).getCategory().equals("Capital Goods")) {
+
+					TransportationFormule tobj = new TransportationFormule(toInt(transportData.get(i).getAmtActType()),
+							transportData.get(i).getEfDataset(), transportData.get(i).getActivityType(),
+							transportData.get(i).getVehicleType(), transportData.get(i).getUnit(), companyId);
+					co2Factor = tobj.co2Factor();
+					ch4Factor = tobj.ch4Factor();
+					n2oFactor = tobj.n2oFactor();
+
+					transportData.get(i).setCo2(toString(co2Factor));
+					transportData.get(i).setCh4(toString(ch4Factor));
+					transportData.get(i).setN2o(toString(n2oFactor));
+					transportData.get(i)
+							.setCo2e(toString(tobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+					transportData.get(i).setBiofuelCo2(toString(tobj.bioCo2Factor()));
+					transportData.get(i).setEfCo2e(toString(tobj.efFactor(data.getDataset())));
+				} else if (transportData.get(i).getCategory().equals("Upstream Leased Assets")
+						|| transportData.get(i).getCategory().equals("Downstream Leased Assets")) {
+					if (transportData.get(i).getOptions2() != null
+							&& transportData.get(i).getOptions2().equals("true")) {
+						if (transportData.get(i).getFuelSc() != null && !transportData.get(i).getFuelSc().equals("")) {
+							StationaryCombustionFormule sobj = new StationaryCombustionFormule(
+									transportData.get(i).getCustomEFSc(), transportData.get(i).getFuelSc(),
+									toInt(transportData.get(i).getAmtFuelSc()), transportData.get(i).getUnitsSc(),
+									companyId);
+							co2Factor = sobj.co2Factor();
+							ch4Factor = sobj.ch4Factor();
+							n2oFactor = sobj.n2oFactor();
+							Co2eSc = sobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor);
+						}
+
+						if (transportData.get(i).getActTypeMc() != null
+								&& !transportData.get(i).getActTypeMc().equals("")) {
+							MobileCombustionFormule mobj = new MobileCombustionFormule(
+									transportData.get(i).getActTypeMc(), transportData.get(i).getFuelSourceMc(),
+									transportData.get(i).getVehicleTypeMc(), toInt(transportData.get(i).getActAmtMc()),
+									transportData.get(i).getUnitMc(), companyId);
+							co2Factor = mobj.co2Factor();
+							ch4Factor = mobj.ch4Factor();
+							n2oFactor = mobj.n2oFactor();
+							Co2eMc = mobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor);
+						}
+
+						if (transportData.get(i).getRefUsedR() != null
+								&& !transportData.get(i).getRefUsedR().equals("")) {
+							RefrigerantsFormule robj = new RefrigerantsFormule(
+									toFloat(transportData.get(i).getRefInvtryBgnYearR()),
+									toFloat(transportData.get(i).getRefInvtryEndYearR()),
+									toFloat(transportData.get(i).getRefPurchasedR()),
+									toFloat(transportData.get(i).getRefReturnedByUsersR()),
+									toFloat(transportData.get(i).getRefReturnedRecyclingR()),
+									toFloat(transportData.get(i).getRefChargedEquipmentR()),
+									toFloat(transportData.get(i).getRefDeliveredR()),
+									toFloat(transportData.get(i).getRefReturnedProducersR()),
+									toFloat(transportData.get(i).getRefSentRecyclingR()),
+									toFloat(transportData.get(i).getRefSentDestructionR()),
+									transportData.get(i).getRefUsedR(),
+									toFloat(transportData.get(i).getNameplateCapR()),
+									toFloat(transportData.get(i).getParticalChargeR()),
+									toFloat(transportData.get(i).getFullChargeR()), companyId);
+							Co2eR = robj.factorCalculate();
+						}
+
+						if (transportData.get(i).getCalcApprPe() != null
+								&& !transportData.get(i).getCalcApprPe().equals("")) {
+							PurchasedFormule pobj = new PurchasedFormule(toInt(facilityName),
+									toInt(transportData.get(i).getAmtElecConsumptionPe()),
+									transportData.get(i).getUnitsPe(), transportData.get(i).getCalcApprPe(),
+									transportData.get(i).getTypeEFPe(), transportData.get(i).getCustomEFPe(),
+									companyId);
+							co2Factor = pobj.co2Factor();
+							ch4Factor = pobj.ch4Factor();
+							n2oFactor = pobj.n2oFactor();
+							Co2ePe = pobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor);
+						}
+
+						transportData.get(i).setCo2e(toString(Co2eSc + Co2eMc + Co2eR + Co2ePe));
+					} else if (transportData.get(i).getOptions3() != null
+							&& transportData.get(i).getOptions3().equals("true")) {
+						transportData.get(i).setCo2e(toString(toFloat(transportData.get(i).getLessorS1Co2())
+								+ toFloat(transportData.get(i).getLessorS2Co2())));
+					} else if ((transportData.get(i).getOptions1().equals("false")
+							&& transportData.get(i).getOptions1() != null)
+							|| (transportData.get(i).getOptions3().equals("false")
+									&& transportData.get(i).getOptions3() != null)) {
+						transportData.get(i)
+								.setCo2e(toString(toFloat(transportData.get(i).getLeasedSpace()) / 1000
+										* (toFloat(transportData.get(i).getLeasedSpaceCo2())
+												+ toFloat(transportData.get(i).getLeasedSpaceNh4())
+												+ toFloat(transportData.get(i).getLeasedSpaceN2o()))));
+					}
+				} else if (transportData.get(i).getCategory().equals("Franchises")) {
+					if (transportData.get(i).getOptions1F() != null
+							&& transportData.get(i).getOptions1F().equals("true")) {
+						if (transportData.get(i).getFuelSc() != null && !transportData.get(i).getFuelSc().equals("")) {
+							StationaryCombustionFormule sobj = new StationaryCombustionFormule(
+									transportData.get(i).getCustomEFSc(), transportData.get(i).getFuelSc(),
+									toInt(transportData.get(i).getAmtFuelSc()), transportData.get(i).getUnitsSc(),
+									companyId);
+							co2Factor = sobj.co2Factor();
+							ch4Factor = sobj.ch4Factor();
+							n2oFactor = sobj.n2oFactor();
+							Co2eSc = sobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor);
+						}
+
+						if (transportData.get(i).getActTypeMc() != null
+								&& !transportData.get(i).getActTypeMc().equals("")) {
+							MobileCombustionFormule mobj = new MobileCombustionFormule(
+									transportData.get(i).getActTypeMc(), transportData.get(i).getFuelSourceMc(),
+									transportData.get(i).getVehicleTypeMc(), toInt(transportData.get(i).getActAmtMc()),
+									transportData.get(i).getUnitMc(), companyId);
+							co2Factor = mobj.co2Factor();
+							ch4Factor = mobj.ch4Factor();
+							n2oFactor = mobj.n2oFactor();
+							Co2eMc = mobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor);
+						}
+
+						if (transportData.get(i).getRefUsedR() != null
+								&& !transportData.get(i).getRefUsedR().equals("")) {
+							RefrigerantsFormule robj = new RefrigerantsFormule(
+									toFloat(transportData.get(i).getRefInvtryBgnYearR()),
+									toFloat(transportData.get(i).getRefInvtryEndYearR()),
+									toFloat(transportData.get(i).getRefPurchasedR()),
+									toFloat(transportData.get(i).getRefReturnedByUsersR()),
+									toFloat(transportData.get(i).getRefReturnedRecyclingR()),
+									toFloat(transportData.get(i).getRefChargedEquipmentR()),
+									toFloat(transportData.get(i).getRefDeliveredR()),
+									toFloat(transportData.get(i).getRefReturnedProducersR()),
+									toFloat(transportData.get(i).getRefSentRecyclingR()),
+									toFloat(transportData.get(i).getRefSentDestructionR()),
+									transportData.get(i).getRefUsedR(),
+									toFloat(transportData.get(i).getNameplateCapR()),
+									toFloat(transportData.get(i).getParticalChargeR()),
+									toFloat(transportData.get(i).getFullChargeR()), companyId);
+							Co2eR = robj.factorCalculate();
+						}
+
+						if (transportData.get(i).getCalcApprPe() != null
+								&& !transportData.get(i).getCalcApprPe().equals("")) {
+							PurchasedFormule pobj = new PurchasedFormule(toInt(facilityName),
+									toInt(transportData.get(i).getAmtElecConsumptionPe()),
+									transportData.get(i).getUnitsPe(), transportData.get(i).getCalcApprPe(),
+									transportData.get(i).getTypeEFPe(), transportData.get(i).getCustomEFPe(),
+									companyId);
+							co2Factor = pobj.co2Factor();
+							ch4Factor = pobj.ch4Factor();
+							n2oFactor = pobj.n2oFactor();
+							Co2ePe = pobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor);
+						}
+
+						transportData.get(i).setCo2e(toString(Co2eSc + Co2eMc + Co2eR + Co2ePe));
+					} else if (transportData.get(i).getOptions2F() != null
+							&& transportData.get(i).getOptions2F().equals("true")) {
+						transportData.get(i)
+								.setCo2e(toString((toFloat(transportData.get(i).getFranchiseeS1Co2())
+										* toFloat(transportData.get(i).getFranchiseeS1Co2Percentage()) / 100)
+										+ (toFloat(transportData.get(i).getFranchiseeS2Co2())
+												* toFloat(transportData.get(i).getFranchiseeS2Co2Percentage()) / 100)
+										+ (toFloat(transportData.get(i).getFranchiseeS3Co2())
+												* toFloat(transportData.get(i).getFranchiseeS3Co2Percentage()) / 100)));
+					} else if ((transportData.get(i).getOptions2F().equals("false")
+							&& transportData.get(i).getOptions2F() != null)) {
+						transportData.get(i)
+								.setCo2e(toString(toFloat(transportData.get(i).getFranchisorSpace())
+										/ toFloat(transportData.get(i).getFranchiseeSpace()) / 1000
+										* (toFloat(transportData.get(i).getFranchiseeCo2())
+												+ toFloat(transportData.get(i).getFranchiseeNh4())
+												+ toFloat(transportData.get(i).getFranchiseeN2o()))));
+					}
+				}
 			}
-		} else {
-			transportData.add(new TransportUD());
 		}
+		if (flag == 1)
+			transportData.set(0, new TransportUD());
 
-		PurchasedElectricityUD purchasedData = data.getPurchasedElectricity();
-		if (!purchasedData.getCalcAppr().equals("")) {
-			PurchasedFormule pobj = new PurchasedFormule(toInt(facilityName),
-					toInt(purchasedData.getAmtElecConsumption()), purchasedData.getUnits(), purchasedData.getCalcAppr(),
-					purchasedData.getTypeEF(), purchasedData.getCustomEF(), companyId);
-			co2Factor = pobj.co2Factor();
-			ch4Factor = pobj.ch4Factor();
-			n2oFactor = pobj.n2oFactor();
-			purchasedData.setCo2(toString(co2Factor));
-			purchasedData.setCh4(toString(ch4Factor));
-			purchasedData.setN2o(toString(n2oFactor));
-			purchasedData.setCo2e(toString(pobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
-			purchasedData.setEfCo2e(toString(pobj.purchased_EF(data.getDataset())));
-//			System.out.println(purchasedData.toString());
-		} else {
-			purchasedData = new PurchasedElectricityUD();
+		List<PurchasedElectricityUD> purchasedData = data.getPurchasedElectricity();
+//		System.out.println(purchasedData.toString());
+		flag = 1;
+		for (int i = 0; i < purchasedData.size(); i++) {
+			if (purchasedData.get(i).getCalcAppr() != null && !purchasedData.get(i).getCalcAppr().equals("")) {
+				flag = 0;
+				PurchasedFormule pobj = new PurchasedFormule(toInt(facilityName),
+						toInt(purchasedData.get(i).getAmtElecConsumption()), purchasedData.get(i).getUnits(),
+						purchasedData.get(i).getCalcAppr(), purchasedData.get(i).getTypeEF(),
+						purchasedData.get(i).getCustomEF(), companyId);
+				co2Factor = pobj.co2Factor();
+				ch4Factor = pobj.ch4Factor();
+				n2oFactor = pobj.n2oFactor();
+				purchasedData.get(i).setCo2(toString(co2Factor));
+				purchasedData.get(i).setCh4(toString(ch4Factor));
+				purchasedData.get(i).setN2o(toString(n2oFactor));
+				purchasedData.get(i)
+						.setCo2e(toString(pobj.Co2eFactor(data.getDataset(), co2Factor, ch4Factor, n2oFactor)));
+				purchasedData.get(i).setEfCo2e(toString(pobj.purchased_EF(data.getDataset())));
+			}
 		}
+		if (flag == 1)
+			purchasedData.set(0, new PurchasedElectricityUD());
 
-		RefrigerantsUD refrigerantData = data.getRefrigerants();
-		if (!refrigerantData.getRefUsed().equals("")) {
-			RefrigerantsFormule robj = new RefrigerantsFormule(toFloat(refrigerantData.getRefInvtryBgnYear()),
-					toFloat(refrigerantData.getRefInvtryEndYear()), toFloat(refrigerantData.getRefPurchased()),
-					toFloat(refrigerantData.getRefReturnedByUsers()),
-					toFloat(refrigerantData.getRefReturnedRecycling()),
-					toFloat(refrigerantData.getRefChargedEquipment()), toFloat(refrigerantData.getRefDelivered()),
-					toFloat(refrigerantData.getRefReturnedProducers()), toFloat(refrigerantData.getRefSentRecycling()),
-					toFloat(refrigerantData.getRefSentDestruction()), refrigerantData.getRefUsed(),
-					toFloat(refrigerantData.getNameplateCap()), toFloat(refrigerantData.getParticalCharge()),
-					toFloat(refrigerantData.getFullCharge()), companyId);
-			refrigerantData.setCo2Equivalent(String.valueOf(robj.factorCalculate()));
-			refrigerantData.setRefChargedEquipmentZ(String.valueOf(robj.refCharged()));
+		List<RefrigerantsUD> refrigerantData = data.getRefrigerants();
 //		System.out.println(refrigerantData.toString());
-		} else {
-			refrigerantData = new RefrigerantsUD();
+		flag = 1;
+		for (int i = 0; i < refrigerantData.size(); i++) {
+			if (refrigerantData.get(i).getRefUsed() != null && !refrigerantData.get(i).getRefUsed().equals("")) {
+				flag = 0;
+				RefrigerantsFormule robj = new RefrigerantsFormule(
+						toFloat(refrigerantData.get(i).getRefInvtryBgnYear()),
+						toFloat(refrigerantData.get(i).getRefInvtryEndYear()),
+						toFloat(refrigerantData.get(i).getRefPurchased()),
+						toFloat(refrigerantData.get(i).getRefReturnedByUsers()),
+						toFloat(refrigerantData.get(i).getRefReturnedRecycling()),
+						toFloat(refrigerantData.get(i).getRefChargedEquipment()),
+						toFloat(refrigerantData.get(i).getRefDelivered()),
+						toFloat(refrigerantData.get(i).getRefReturnedProducers()),
+						toFloat(refrigerantData.get(i).getRefSentRecycling()),
+						toFloat(refrigerantData.get(i).getRefSentDestruction()), refrigerantData.get(i).getRefUsed(),
+						toFloat(refrigerantData.get(i).getNameplateCap()),
+						toFloat(refrigerantData.get(i).getParticalCharge()),
+						toFloat(refrigerantData.get(i).getFullCharge()), companyId);
+				refrigerantData.get(i).setCo2Equivalent(String.valueOf(robj.factorCalculate()));
+				refrigerantData.get(i).setRefChargedEquipmentZ(String.valueOf(robj.refCharged()));
+			}
 		}
+		if (flag == 1)
+			refrigerantData.set(0, new RefrigerantsUD());
 
 		ScopeUserData sudobj = new ScopeUserData(data.getUserId(), data.getCompanyId(), data.getParentCompanyName(),
 				data.getTimestamp(), data.getNameOfCreator(), data.getYear(), data.getDataset(), facilityName,
@@ -728,14 +1118,6 @@ public class DataController extends BaseController {
 		return new ResponseEntity<Map<String, Object>>(value, HttpStatus.OK);
 	}
 
-//	@GetMapping("/supersummary")
-//	public ResponseEntity<List<ScopeUserData>> getSuperSummary(
-//			@RequestParam(required = true) String parentCompanyName) {
-////		Map<String, Object> value = scopeServices.supersummary(parentCompanyName);
-//		return new ResponseEntity<List<ScopeUserData>>(
-//				ScopeUserDataRepository.findByparentCompanyName(parentCompanyName), HttpStatus.OK);
-//	}
-
 	@GetMapping("/supersummary")
 	public ResponseEntity<Map<String, Object>> getSuperSummary(
 			@RequestParam(required = true) String parentCompanyName) {
@@ -782,56 +1164,59 @@ public class DataController extends BaseController {
 			data.setDataset(df.formatCellValue(sheet.getRow(1).getCell(1)));
 			data.setFacilityName(df.formatCellValue(sheet.getRow(2).getCell(1)));
 
-			StationaryCombustionUD scData = new StationaryCombustionUD();
+			ArrayList<StationaryCombustionUD> scData = new ArrayList<StationaryCombustionUD>();
 //			scData.setFacilityId(df.formatCellValue(sheet.getRow(3).getCell(1)));
-			scData.setCustomEF(df.formatCellValue(sheet.getRow(4).getCell(1)));
-			scData.setFuel(df.formatCellValue(sheet.getRow(5).getCell(1)));
-			scData.setAmtFuel(df.formatCellValue(sheet.getRow(6).getCell(1)));
-			scData.setUnits(df.formatCellValue(sheet.getRow(7).getCell(1)));
+			if (df.formatCellValue(sheet.getRow(4).getCell(1)).equals("true"))
+				scData.get(0).setCustomEF(true);
+			else
+				scData.get(0).setCustomEF(false);
+			scData.get(0).setFuel(df.formatCellValue(sheet.getRow(5).getCell(1)));
+			scData.get(0).setAmtFuel(df.formatCellValue(sheet.getRow(6).getCell(1)));
+			scData.get(0).setUnits(df.formatCellValue(sheet.getRow(7).getCell(1)));
 			data.setStationaryCombustion(scData);
 
 //			System.out.println(scData);
 
-			MobileCombustionUD mcData = new MobileCombustionUD();
+			ArrayList<MobileCombustionUD> mcData = new ArrayList<MobileCombustionUD>();
 //			mcData.setFacilityId(df.formatCellValue(sheet.getRow(9).getCell(1)));
-			mcData.setActType(df.formatCellValue(sheet.getRow(9).getCell(1)));
-			mcData.setFuelSource(df.formatCellValue(sheet.getRow(10).getCell(1)));
-			mcData.setVehicleType(df.formatCellValue(sheet.getRow(11).getCell(1)));
-			mcData.setActAmt(df.formatCellValue(sheet.getRow(12).getCell(1)));
-			mcData.setUnit(df.formatCellValue(sheet.getRow(13).getCell(1)));
-			mcData.setDescription(df.formatCellValue(sheet.getRow(14).getCell(1)));
+			mcData.get(0).setActType(df.formatCellValue(sheet.getRow(9).getCell(1)));
+			mcData.get(0).setFuelSource(df.formatCellValue(sheet.getRow(10).getCell(1)));
+			mcData.get(0).setVehicleType(df.formatCellValue(sheet.getRow(11).getCell(1)));
+			mcData.get(0).setActAmt(df.formatCellValue(sheet.getRow(12).getCell(1)));
+			mcData.get(0).setUnit(df.formatCellValue(sheet.getRow(13).getCell(1)));
+			mcData.get(0).setDescription(df.formatCellValue(sheet.getRow(14).getCell(1)));
 			data.setMobileCombustion(mcData);
 
 //			System.out.println(mcData);
 
-			RefrigerantsUD rData = new RefrigerantsUD();
+			ArrayList<RefrigerantsUD> rData = new ArrayList<RefrigerantsUD>();
 //			rData.setFacilityId(df.formatCellValue(sheet.getRow(17).getCell(1)));
-			rData.setTypeACandRefEquip(df.formatCellValue(sheet.getRow(16).getCell(1)));
-			rData.setRefUsed(df.formatCellValue(sheet.getRow(17).getCell(1)));
-			rData.setRefInvtryBgnYear(df.formatCellValue(sheet.getRow(18).getCell(1)));
-			rData.setRefInvtryEndYear(df.formatCellValue(sheet.getRow(19).getCell(1)));
-			rData.setRefPurchased(df.formatCellValue(sheet.getRow(20).getCell(1)));
-			rData.setRefReturnedByUsers(df.formatCellValue(sheet.getRow(21).getCell(1)));
-			rData.setRefReturnedRecycling(df.formatCellValue(sheet.getRow(22).getCell(1)));
-			rData.setRefChargedEquipment(df.formatCellValue(sheet.getRow(23).getCell(1)));
-			rData.setRefDelivered(df.formatCellValue(sheet.getRow(24).getCell(1)));
-			rData.setRefReturnedProducers(df.formatCellValue(sheet.getRow(25).getCell(1)));
-			rData.setRefSentRecycling(df.formatCellValue(sheet.getRow(26).getCell(1)));
-			rData.setRefSentDestruction(df.formatCellValue(sheet.getRow(27).getCell(1)));
-			rData.setNameplateCap(df.formatCellValue(sheet.getRow(28).getCell(1)));
-			rData.setParticalCharge(df.formatCellValue(sheet.getRow(29).getCell(1)));
-			rData.setFullCharge(df.formatCellValue(sheet.getRow(30).getCell(1)));
+			rData.get(0).setTypeACandRefEquip(df.formatCellValue(sheet.getRow(16).getCell(1)));
+			rData.get(0).setRefUsed(df.formatCellValue(sheet.getRow(17).getCell(1)));
+			rData.get(0).setRefInvtryBgnYear(df.formatCellValue(sheet.getRow(18).getCell(1)));
+			rData.get(0).setRefInvtryEndYear(df.formatCellValue(sheet.getRow(19).getCell(1)));
+			rData.get(0).setRefPurchased(df.formatCellValue(sheet.getRow(20).getCell(1)));
+			rData.get(0).setRefReturnedByUsers(df.formatCellValue(sheet.getRow(21).getCell(1)));
+			rData.get(0).setRefReturnedRecycling(df.formatCellValue(sheet.getRow(22).getCell(1)));
+			rData.get(0).setRefChargedEquipment(df.formatCellValue(sheet.getRow(23).getCell(1)));
+			rData.get(0).setRefDelivered(df.formatCellValue(sheet.getRow(24).getCell(1)));
+			rData.get(0).setRefReturnedProducers(df.formatCellValue(sheet.getRow(25).getCell(1)));
+			rData.get(0).setRefSentRecycling(df.formatCellValue(sheet.getRow(26).getCell(1)));
+			rData.get(0).setRefSentDestruction(df.formatCellValue(sheet.getRow(27).getCell(1)));
+			rData.get(0).setNameplateCap(df.formatCellValue(sheet.getRow(28).getCell(1)));
+			rData.get(0).setParticalCharge(df.formatCellValue(sheet.getRow(29).getCell(1)));
+			rData.get(0).setFullCharge(df.formatCellValue(sheet.getRow(30).getCell(1)));
 			data.setRefrigerants(rData);
 
 //			System.out.println(rData);
 
-			PurchasedElectricityUD pData = new PurchasedElectricityUD();
+			ArrayList<PurchasedElectricityUD> pData = new ArrayList<PurchasedElectricityUD>();
 //			pData.setFacilityId(df.formatCellValue(sheet.getRow(34).getCell(1)));
-			pData.setCalcAppr(df.formatCellValue(sheet.getRow(32).getCell(1)));
-			pData.setTypeEF(df.formatCellValue(sheet.getRow(33).getCell(1)));
-			pData.setCustomEF(df.formatCellValue(sheet.getRow(34).getCell(1)));
-			pData.setAmtElecConsumption(df.formatCellValue(sheet.getRow(35).getCell(1)));
-			pData.setUnits(df.formatCellValue(sheet.getRow(36).getCell(1)));
+			pData.get(0).setCalcAppr(df.formatCellValue(sheet.getRow(32).getCell(1)));
+			pData.get(0).setTypeEF(df.formatCellValue(sheet.getRow(33).getCell(1)));
+			pData.get(0).setCustomEF(df.formatCellValue(sheet.getRow(34).getCell(1)));
+			pData.get(0).setAmtElecConsumption(df.formatCellValue(sheet.getRow(35).getCell(1)));
+			pData.get(0).setUnits(df.formatCellValue(sheet.getRow(36).getCell(1)));
 			data.setPurchasedElectricity(pData);
 
 //			System.out.println(pData);

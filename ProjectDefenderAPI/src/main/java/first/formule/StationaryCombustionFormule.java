@@ -6,10 +6,11 @@ import first.controller.BaseController;
 
 public class StationaryCombustionFormule {
 	int amountOfFuel;
-	String customEmissionFactors, fuel, units, companyId;
+	String fuel, units, companyId;
+	Boolean customEmissionFactors;
 	BaseController ob = new BaseController();
 
-	public StationaryCombustionFormule(String customEmissionFactors, String fuel, int amountOfFuel, String units,
+	public StationaryCombustionFormule(Boolean customEmissionFactors, String fuel, int amountOfFuel, String units,
 			String companyId) {
 		this.customEmissionFactors = customEmissionFactors;
 		this.fuel = fuel;
@@ -39,7 +40,7 @@ public class StationaryCombustionFormule {
 		float conversionValue = 0;
 		double calculatedValue = 0.0;
 		String conversionUnit = "";
-		if (customEmissionFactors.equals("false")) {
+		if (customEmissionFactors == false) {
 			factorvalue = Float.parseFloat(search("Stationary Combustion", fuel, factorColumn));
 			conversionUnit = search("Stationary Combustion", fuel, 8) + "_to_" + units;
 			conversionValue = Float.parseFloat(search("Conversions", conversionUnit, 3));
@@ -47,7 +48,7 @@ public class StationaryCombustionFormule {
 			if (factorColumn == 3 || factorColumn == 4) {
 				calculatedValue = calculatedValue / 1000;
 			}
-		} else if (customEmissionFactors.equals("true")) {
+		} else if (customEmissionFactors == true) {
 			factorvalue = Float.parseFloat(search("Custom_EF", fuel, factorColumn + 2));
 			conversionUnit = search("Custom_EF", fuel, 9) + "_to_kg";
 			conversionValue = Float.parseFloat(search("Conversions", conversionUnit, 3));
@@ -86,7 +87,7 @@ public class StationaryCombustionFormule {
 
 	public double efFactor(String dataset) {
 		double ef = 0;
-		if (customEmissionFactors.equals("false")) {
+		if (customEmissionFactors == false) {
 			if (dataset.equals("2014 IPCC Fifth Assessment")) {
 				ef = Double.parseDouble(search("Stationary Combustion", fuel, 7));
 			} else {
