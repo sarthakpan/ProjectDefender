@@ -61,7 +61,6 @@ import first.repository.UsersRepository;
 import first.service.ScopeUserDataServices;
 import first.service.UsersServices;
 
-//@CrossOrigin(origins = "http://192.168.0.102:4200/")
 @CrossOrigin(origins = "http://127.0.0.1:4200/")
 @RestController
 @RequestMapping("/api")
