@@ -1,0 +1,97 @@
+[{
+  "_id": {
+    "$oid": "61cc853170d27116bf85f4b5"
+  },
+  "name": "Sarthak Pan",
+  "companyName": "Tata Consultancy Service",
+  "companyId": "61cc5d23c803cf1f592be740",
+  "emailId": "pan.sarthak@tcs.com",
+  "phoneNumber": "7991158546",
+  "password": "password",
+  "role": "Editor",
+  "parentCompanyName": "Tata"
+},{
+  "_id": {
+    "$oid": "61cc859e70d27116bf85f4b6"
+  },
+  "name": "Seol Paul",
+  "companyName": "Tata Consultancy Service",
+  "companyId": "61cc5d23c803cf1f592be740",
+  "emailId": "admin@tcs.com",
+  "phoneNumber": "7991158546",
+  "password": "admin",
+  "role": "Approver",
+  "parentCompanyName": "Tata"
+},{
+  "_id": {
+    "$oid": "61cecf4b7d2cc5380536f0be"
+  },
+  "name": "Stephen Rights",
+  "companyName": "Tata Steel",
+  "companyId": "61cc5d60c803cf1f592be741",
+  "emailId": "admin@tatasteel.com",
+  "phoneNumber": "9876543210",
+  "password": "admin",
+  "role": "Approver",
+  "parentCompanyName": "Tata"
+},{
+  "_id": {
+    "$oid": "61d2805bec306529767291d1"
+  },
+  "name": "Rayan Reynold",
+  "companyName": "Tata Steel",
+  "companyId": "61cc5d60c803cf1f592be741",
+  "emailId": "user1@tatasteel.com",
+  "phoneNumber": "9876543210",
+  "password": "password",
+  "role": "Editor",
+  "parentCompanyName": "Tata"
+},{
+  "_id": {
+    "$oid": "61ea69daaff3b048b678eb83"
+  },
+  "name": "Dummy User1",
+  "companyName": "Tata Consultancy Service",
+  "parentCompanyName": "Tata",
+  "companyId": "61cc5d23c803cf1f592be740",
+  "emailId": "test@tcs.com",
+  "phoneNumber": "9876543210",
+  "password": "password",
+  "role": "Editor"
+},{
+  "_id": {
+    "$oid": "61ef894d326baf1dce528f57"
+  },
+  "name": "Ratan Tata",
+  "companyName": "Tata",
+  "parentCompanyName": "Tata",
+  "companyId": "61ef8544552dc6e7bd0aad4e",
+  "emailId": "admin@tata.com",
+  "phoneNumber": "9876543210",
+  "password": "password",
+  "role": "Admin"
+},{
+  "_id": {
+    "$oid": "61ef8bb1326baf1dce528f85"
+  },
+  "name": "User 1",
+  "companyName": "Tata",
+  "parentCompanyName": "Tata",
+  "companyId": "61ef8544552dc6e7bd0aad4e",
+  "emailId": "user1@tata.com",
+  "phoneNumber": "9876543210",
+  "password": "password",
+  "role": "Approver"
+},{
+  "_id": {
+    "$oid": "61fa1042b62f043d8c55a8c8"
+  },
+  "name": "Test User",
+  "companyName": "SDW",
+  "parentCompanyName": "SDW",
+  "companyId": "61fa1042b62f043d8c55a8c6",
+  "emailId": "test@sdw.com",
+  "phoneNumber": "07991158546",
+  "password": "password",
+  "role": "Approver"
+}]

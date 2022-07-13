@@ -3,8 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Users } from './interface';
 
-const API_URL = 'http://127.0.0.1:2700/api/';
-
+const API_URL = 'http://192.168.0.104:2700/api/';
 
 @Injectable({
     providedIn: 'root'
@@ -45,6 +44,8 @@ export class APIService {
     }
 
     getBusiness(companyId: String): Observable<any> {
+        console.log(API_URL + 'business?companyId=' + companyId);
+        
         return this.http.get(API_URL + 'business?companyId=' + companyId);
     }
 

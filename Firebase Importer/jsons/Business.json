@@ -1,0 +1,217 @@
+[{
+  "_id": {
+    "$oid": "61cd94fbcbcf090fea34fa1c"
+  },
+  "companyId": "61cc5d23c803cf1f592be740",
+  "inventoryData": [
+    {
+      "id": "61e7ba935b2880641c078a2c",
+      "inventoryYear": "2018",
+      "startDate": "",
+      "endDate": "",
+      "exclusions": ""
+    },
+    {
+      "id": "61e7ba935b2880641c078a2d",
+      "inventoryYear": "2019",
+      "startDate": "",
+      "endDate": "",
+      "exclusions": ""
+    },
+    {
+      "id": "61e7ba935b2880641c078a2e",
+      "inventoryYear": "2020",
+      "startDate": "",
+      "endDate": "",
+      "exclusions": ""
+    },
+    {
+      "id": "61e7ba935b2880641c078a2f",
+      "inventoryYear": "2021",
+      "startDate": "",
+      "endDate": "",
+      "exclusions": ""
+    },
+    {
+      "id": "61e7ba935b2880641c078a30",
+      "inventoryYear": "2022",
+      "startDate": "",
+      "endDate": "",
+      "exclusions": ""
+    },
+    {
+      "id": "61e7ba935b2880641c078a31",
+      "inventoryYear": "2000",
+      "startDate": "",
+      "endDate": "",
+      "exclusions": ""
+    }
+  ],
+  "facilityInformation": [
+    {
+      "id": "61e7bb5d5265cc179238262f",
+      "facilityID": "1",
+      "facilityInfo": "",
+      "locationCity": "",
+      "locationCountry": "Canada",
+      "gridRegion": "Ontario"
+    },
+    {
+      "id": "61e7bb5d5265cc1792382630",
+      "facilityID": "2",
+      "facilityInfo": "",
+      "locationCity": "",
+      "locationCountry": "USA",
+      "gridRegion": "AKGD"
+    }
+  ],
+  "customEmissionFactors": [
+    {
+      "id": "61e7bb5d5265cc1792382632",
+      "name": "Example S1",
+      "activityType": "Stationary Combustion",
+      "source": "Company operations",
+      "fossilCo2": "5",
+      "ch4": "0.1",
+      "n2o": "0.05",
+      "biofuelCo2": "0",
+      "co2e": "22.4",
+      "numeratorUnit": "kg",
+      "denominatorUnit": "mmBtu"
+    },
+    {
+      "id": "61e7bb5d5265cc1792382633",
+      "name": "Example S3",
+      "activityType": "Transportation",
+      "source": "National transport website",
+      "fossilCo2": "3",
+      "ch4": "0.01",
+      "n2o": "0.001",
+      "biofuelCo2": "0",
+      "co2e": "3.548",
+      "numeratorUnit": "kg",
+      "denominatorUnit": "mile",
+      "notes": ""
+    },
+    {
+      "id": "61e7bb5d5265cc1792382634",
+      "name": "Example S2",
+      "activityType": "Purchased Electricity - Market Based",
+      "source": "Utility provider",
+      "fossilCo2": "3",
+      "ch4": "0.05",
+      "n2o": "0.02",
+      "biofuelCo2": "0",
+      "co2e": "10.21",
+      "numeratorUnit": "kg",
+      "denominatorUnit": "kWh",
+      "notes": ""
+    },
+    {
+      "id": "61e7bb5d5265cc1792382635",
+      "name": "Example S1 - Mobile",
+      "activityType": "Mobile Combustion",
+      "source": "Vehicle information",
+      "fossilCo2": "2",
+      "ch4": "0.02",
+      "n2o": "0.002",
+      "biofuelCo2": "0",
+      "co2e": "3.096",
+      "numeratorUnit": "kg",
+      "denominatorUnit": "gal (US)",
+      "notes": ""
+    },
+    {
+      "id": "61e7bb5d5265cc1792382636",
+      "name": "Example S2 - heat",
+      "activityType": "Heat",
+      "source": "Heat provider",
+      "fossilCo2": "1",
+      "ch4": "0.01",
+      "n2o": "0.005",
+      "biofuelCo2": "0",
+      "co2e": "2.74",
+      "numeratorUnit": "kg",
+      "denominatorUnit": "kWh",
+      "notes": ""
+    }
+  ]
+},{
+  "_id": {
+    "$oid": "61cd94fbcbcf090fea34fa1d"
+  },
+  "companyId": "61cc5d60c803cf1f592be741",
+  "inventoryData": [
+    {
+      "inventoryYear": "2021",
+      "startDate": "",
+      "endDate": "",
+      "exclusions": ""
+    }
+  ],
+  "facilityInformation": [
+    {
+      "facilityID": "1",
+      "facilityInfo": "",
+      "locationCity": "",
+      "locationCountry": "USA",
+      "gridRegion": "AKGD"
+    }
+  ]
+},{
+  "_id": {
+    "$oid": "61ef8559326baf1dce528f52"
+  },
+  "companyId": "61ef8544552dc6e7bd0aad4e",
+  "inventoryData": [
+    {
+      "id": "61ef8a6d326baf1dce528f58",
+      "inventoryYear": "2022",
+      "startDate": "",
+      "endDate": "",
+      "exclusions": ""
+    }
+  ],
+  "facilityInformation": [
+    {
+      "id": "61ef8a78326baf1dce528f69",
+      "facilityID": "1",
+      "facilityInfo": "",
+      "locationCity": "",
+      "locationCountry": "",
+      "gridRegion": ""
+    },
+    {
+      "id": "625cd4482344731bb2da1b5f",
+      "facilityID": "2",
+      "facilityInfo": "Banglore Office",
+      "locationCity": "",
+      "locationCountry": "",
+      "gridRegion": ""
+    }
+  ]
+},{
+  "_id": {
+    "$oid": "61fa1042b62f043d8c55a8c7"
+  },
+  "companyId": "61fa1042b62f043d8c55a8c6",
+  "inventoryData": [
+    {
+      "id": "61fa1065b62f043d8c55a8c9",
+      "inventoryYear": "2022",
+      "startDate": "",
+      "endDate": "",
+      "exclusions": ""
+    }
+  ],
+  "facilityInformation": [
+    {
+      "id": "61fa106bb62f043d8c55a8dc",
+      "facilityID": "1",
+      "facilityInfo": "",
+      "locationCity": "",
+      "locationCountry": "",
+      "gridRegion": ""
+    }
+  ]
+}]

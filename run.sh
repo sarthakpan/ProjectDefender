@@ -9,10 +9,10 @@ sed -ri 's/(\b[0-9]{1,3}\.){3}[0-9]{1,3}\b'/$newip/ ProjectDefenderAPI/src/main/
 sed -ri 's/(\b[0-9]{1,3}\.){3}[0-9]{1,3}\b'/$newip/ Angular/src/app/Services/api.services.ts
 
 cd ProjectDefenderAPI/
-mvn spring-boot:start > log.txt
+#mvn spring-boot:start > log.txt
 
 cd ../Angular/
-ng serve --host=0.0.0.0 >log.txt &
+#ng serve --host=0.0.0.0 >log.txt &
 
 cd ..
 echo "Press Ctrl+C to exit"
@@ -25,9 +25,12 @@ control_c() {
     exit
 }
 
-trap control_c SIGINT
+#trap control_c SIGINT
 
-while true
-do
-    sleep 10
-done
+#while true
+#do
+#    sleep 10
+#done
+
+
+echo $newip":4200"

@@ -1,0 +1,1061 @@
+[{
+  "_id": {
+    "$oid": "61c0993249824c2599cb98f5"
+  },
+  "lookupName": "kg_to_kg",
+  "convertFrom": "kg",
+  "convertTo": "kg",
+  "multiplyBy": "1",
+  "units": "kg",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb98f7"
+  },
+  "lookupName": "tonne_to_kg",
+  "convertFrom": "tonne",
+  "convertTo": "kg",
+  "multiplyBy": "1000",
+  "units": "kg",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb98f8"
+  },
+  "lookupName": "lb_to_g",
+  "convertFrom": "lb",
+  "convertTo": "g",
+  "multiplyBy": "453.59237",
+  "units": "gram per pound",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9901"
+  },
+  "lookupName": "metric ton_to_short ton",
+  "convertFrom": "metric ton",
+  "convertTo": "short ton",
+  "multiplyBy": "1.10231131",
+  "units": "short ton / metric ton",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9905"
+  },
+  "lookupName": "scf_to_m3",
+  "convertFrom": "scf",
+  "convertTo": "m3",
+  "multiplyBy": "0.028316847",
+  "units": "cubic meter per standard cubic foot",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9910"
+  },
+  "lookupName": "m3_to_L",
+  "convertFrom": "m3",
+  "convertTo": "L",
+  "multiplyBy": "1000",
+  "units": "liter per cubic meter",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9912"
+  },
+  "lookupName": "m3_to_m3",
+  "convertFrom": "m3",
+  "convertTo": "m3",
+  "multiplyBy": "1",
+  "units": "",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9919"
+  },
+  "lookupName": "kWh_to_KJ",
+  "convertFrom": "kWh",
+  "convertTo": "KJ",
+  "multiplyBy": "3600",
+  "units": "KJ / kWh",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9928"
+  },
+  "lookupName": "kWh_to_MWh",
+  "convertFrom": "kWh",
+  "convertTo": "MWh",
+  "multiplyBy": "0.001",
+  "units": "MWh / kWh",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb992b"
+  },
+  "lookupName": "BTU_to_kWh",
+  "convertFrom": "BTU",
+  "convertTo": "kWh",
+  "multiplyBy": "0.000293071",
+  "units": "kWh / BTU",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb992c"
+  },
+  "lookupName": "MMBTU_to_MWh",
+  "convertFrom": "MMBTU",
+  "convertTo": "MWh",
+  "multiplyBy": "0.29307107",
+  "units": "MWh / MMBTU",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb992e"
+  },
+  "lookupName": "therm_to_MWh",
+  "convertFrom": "therm",
+  "convertTo": "MWh",
+  "multiplyBy": "0.029307107",
+  "units": "MWh / therm",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9935"
+  },
+  "lookupName": "therm_to_therm",
+  "convertFrom": "therm",
+  "convertTo": "therm",
+  "multiplyBy": "1",
+  "units": "therm / therm",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9938"
+  },
+  "lookupName": "GJ_to_GJ",
+  "convertFrom": "GJ",
+  "convertTo": "GJ",
+  "multiplyBy": "1",
+  "units": "GJ / GJ",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb993b"
+  },
+  "lookupName": "mile_to_km",
+  "convertFrom": "mile",
+  "convertTo": "km",
+  "multiplyBy": "1.609344",
+  "units": "km / mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb993e"
+  },
+  "lookupName": "nautical mile_to_mile",
+  "convertFrom": "nm",
+  "convertTo": "mile",
+  "multiplyBy": "1.150779",
+  "units": "mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb993f"
+  },
+  "lookupName": "km_to_mile",
+  "convertFrom": "km",
+  "convertTo": "mile",
+  "multiplyBy": "0.621371192",
+  "units": "mile / km",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9947"
+  },
+  "lookupName": "vehicle-mile_to_vehicle-km",
+  "convertFrom": "vehicle-mile",
+  "convertTo": "vehicle-km",
+  "multiplyBy": "1.609344",
+  "units": "vehicle-km / mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9949"
+  },
+  "lookupName": "passenger-km_to_mile",
+  "convertFrom": "passenger-km",
+  "convertTo": "mile",
+  "multiplyBy": "0.621371192",
+  "units": "mile / passenger-km",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb994e"
+  },
+  "lookupName": "gal (US)_to_ccf",
+  "convertFrom": "gal (US)",
+  "convertTo": "ccf",
+  "multiplyBy": "0.001336806",
+  "units": "",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb995a"
+  },
+  "lookupName": "passenger-mile_to_vehicle-km",
+  "convertFrom": "passenger-mile",
+  "convertTo": "vehicle-km",
+  "multiplyBy": "1.609344",
+  "units": "vehicle-km / passenger-mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb98f6"
+  },
+  "lookupName": "g_to_kg",
+  "convertFrom": "g",
+  "convertTo": "kg",
+  "multiplyBy": "0.001",
+  "units": "kg",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb98fb"
+  },
+  "lookupName": "kg_to_lb",
+  "convertFrom": "kg",
+  "convertTo": "lb",
+  "multiplyBy": "2.20462262",
+  "units": "pound per kilogram",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9902"
+  },
+  "lookupName": "scf_to_gal (US)",
+  "convertFrom": "scf",
+  "convertTo": "gal (US)",
+  "multiplyBy": "7.48051948",
+  "units": "US gallon per standard cubic foot",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9904"
+  },
+  "lookupName": "scf_to_L",
+  "convertFrom": "scf",
+  "convertTo": "L",
+  "multiplyBy": "28.3168466",
+  "units": "liter per standard cubic foot",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9906"
+  },
+  "lookupName": "gal (US)_to_bbl",
+  "convertFrom": "gal (US)",
+  "convertTo": "bbl",
+  "multiplyBy": "0.0238",
+  "units": "barrel per US gallon",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9908"
+  },
+  "lookupName": "gal (US)_to_m3",
+  "convertFrom": "gal (US)",
+  "convertTo": "m3",
+  "multiplyBy": "0.003785412",
+  "units": "cubic meter per US gallon",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9909"
+  },
+  "lookupName": "bbl_to_gal (US)",
+  "convertFrom": "bbl",
+  "convertTo": "gal (US)",
+  "multiplyBy": "42",
+  "units": "US gallon per barrel",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb990d"
+  },
+  "lookupName": "L_to_gal (US)",
+  "convertFrom": "L",
+  "convertTo": "gal (US)",
+  "multiplyBy": "0.264172052",
+  "units": "US gallon per liter",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb990f"
+  },
+  "lookupName": "m3_to_gal (US)",
+  "convertFrom": "m3",
+  "convertTo": "gal (US)",
+  "multiplyBy": "264.172052",
+  "units": "US gallon per cubic meter",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9911"
+  },
+  "lookupName": "gal (US)_to_gal (US)",
+  "convertFrom": "gal (US)",
+  "convertTo": "gal (US)",
+  "multiplyBy": "1",
+  "units": "",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9915"
+  },
+  "lookupName": "L_to_scf",
+  "convertFrom": "L",
+  "convertTo": "scf",
+  "multiplyBy": "0.035314667",
+  "units": "",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9917"
+  },
+  "lookupName": "m3_to_scf",
+  "convertFrom": "m3",
+  "convertTo": "scf",
+  "multiplyBy": "35.31466671",
+  "units": "",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9918"
+  },
+  "lookupName": "kWh_to_Btu",
+  "convertFrom": "kWh",
+  "convertTo": "Btu",
+  "multiplyBy": "3412.14163",
+  "units": "Btu / kWh",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb991c"
+  },
+  "lookupName": "GJ_to_mmBtu",
+  "convertFrom": "GJ",
+  "convertTo": "mmBtu",
+  "multiplyBy": "0.94781712",
+  "units": "mmBtu / GJ",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9921"
+  },
+  "lookupName": "GJ_to_kWh",
+  "convertFrom": "GJ",
+  "convertTo": "kWh",
+  "multiplyBy": "277.777778",
+  "units": "kWh / GJ",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9925"
+  },
+  "lookupName": "therm_to_Btu",
+  "convertFrom": "therm",
+  "convertTo": "Btu",
+  "multiplyBy": "100000",
+  "units": "Btu / therm",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9929"
+  },
+  "lookupName": "MWh_to_MWh",
+  "convertFrom": "MWh",
+  "convertTo": "MWh",
+  "multiplyBy": "1",
+  "units": "MWh / MWh",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9936"
+  },
+  "lookupName": "mmBtu_to_mmBtu",
+  "convertFrom": "mmBtu",
+  "convertTo": "mmBtu",
+  "multiplyBy": "1",
+  "units": "mmBtu / mmBtu",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9937"
+  },
+  "lookupName": "kWh_to_kWh",
+  "convertFrom": "kWh",
+  "convertTo": "kWh",
+  "multiplyBy": "1",
+  "units": "kWh / kWh",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb993c"
+  },
+  "lookupName": "mile_to_mile",
+  "convertFrom": "mile",
+  "convertTo": "mile",
+  "multiplyBy": "1",
+  "units": "mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb993d"
+  },
+  "lookupName": "mile_to_nautical mile",
+  "convertFrom": "mile",
+  "convertTo": "nautical mile",
+  "multiplyBy": "0.868976",
+  "units": "nautical mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9940"
+  },
+  "lookupName": "mile_to_passenger-mile",
+  "convertFrom": "mile",
+  "convertTo": "passenger-mile",
+  "multiplyBy": "1",
+  "units": "passenger-mile / mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb994d"
+  },
+  "lookupName": "tonne-km_to_ton-mile",
+  "convertFrom": "tonne-km",
+  "convertTo": "ton-mile",
+  "multiplyBy": "0.684944643",
+  "units": "tonne-km / ton-mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb994f"
+  },
+  "lookupName": "scf_to_ccf",
+  "convertFrom": "scf",
+  "convertTo": "ccf",
+  "multiplyBy": "0.01",
+  "units": "",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9953"
+  },
+  "lookupName": "mmBtu_to_MJ",
+  "convertFrom": "mmBtu",
+  "convertTo": "MJ",
+  "multiplyBy": "1000",
+  "units": "MJ / mmBtu",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9955"
+  },
+  "lookupName": "therm_to_mmBtu",
+  "convertFrom": "therm",
+  "convertTo": "mmBtu",
+  "multiplyBy": "0.1",
+  "units": "mmBtu / therm",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9956"
+  },
+  "lookupName": "passenger-mile_to_vehicle-mile",
+  "convertFrom": "passenger-mile",
+  "convertTo": "vehicle-mile",
+  "multiplyBy": "1",
+  "units": "vehicle-mile / passenger-mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9957"
+  },
+  "lookupName": "vehicle-mile_to_passenger-mile",
+  "convertFrom": "vehicle-mile",
+  "convertTo": "passenger-mile",
+  "multiplyBy": "1",
+  "units": "passenger-mile / vehicle-mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb995b"
+  },
+  "lookupName": "vehicle-mile_to_passenger-km",
+  "convertFrom": "vehicle-mile",
+  "convertTo": "passenger-km",
+  "multiplyBy": "1.609344",
+  "units": "passenger-km / vehicle-mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb995c"
+  },
+  "lookupName": "passenger-km_to_vehicle-mile",
+  "convertFrom": "passenger-km",
+  "convertTo": "vehicle-mile",
+  "multiplyBy": "0.621371192",
+  "units": "vehicle-mile / passenger-km",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb98f9"
+  },
+  "lookupName": "lb_to_kg",
+  "convertFrom": "lb",
+  "convertTo": "kg",
+  "multiplyBy": "0.45359237",
+  "units": "kilogram per pound",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb98fa"
+  },
+  "lookupName": "lb_to_metric ton",
+  "convertFrom": "lb",
+  "convertTo": "metric ton",
+  "multiplyBy": "0.000453592",
+  "units": "metric ton / pound",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb98fc"
+  },
+  "lookupName": "kg_to_metric ton",
+  "convertFrom": "kg",
+  "convertTo": "metric ton",
+  "multiplyBy": "0.001",
+  "units": "kilogram per metric ton",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb98fd"
+  },
+  "lookupName": "short ton_to_lb",
+  "convertFrom": "short ton",
+  "convertTo": "lb",
+  "multiplyBy": "2000",
+  "units": "lb / short ton",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb990b"
+  },
+  "lookupName": "bbl_to_m3",
+  "convertFrom": "bbl",
+  "convertTo": "m3",
+  "multiplyBy": "0.158987295",
+  "units": "cubic meter per barrel",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb990c"
+  },
+  "lookupName": "L_to_m3",
+  "convertFrom": "L",
+  "convertTo": "m3",
+  "multiplyBy": "0.001",
+  "units": "cubic meter per liter",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9914"
+  },
+  "lookupName": "gal (US)_to_scf",
+  "convertFrom": "gal (US)",
+  "convertTo": "scf",
+  "multiplyBy": "0.133680556",
+  "units": "",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9916"
+  },
+  "lookupName": "ccf_to_scf",
+  "convertFrom": "ccf",
+  "convertTo": "scf",
+  "multiplyBy": "100",
+  "units": "",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb991a"
+  },
+  "lookupName": "MJ_to_GJ",
+  "convertFrom": "MJ",
+  "convertTo": "GJ",
+  "multiplyBy": "0.001",
+  "units": "GJ / MJ",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb991f"
+  },
+  "lookupName": "Btu_to_mmBtu",
+  "convertFrom": "Btu",
+  "convertTo": "mmBtu",
+  "multiplyBy": "0.000001",
+  "units": "mmBtu / Btu",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9931"
+  },
+  "lookupName": "BTU_to_therm",
+  "convertFrom": "BTU",
+  "convertTo": "therm",
+  "multiplyBy": "0.00001",
+  "units": "therm / BTU",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9933"
+  },
+  "lookupName": "MJ_to_therm",
+  "convertFrom": "MJ",
+  "convertTo": "therm",
+  "multiplyBy": "0.009478171",
+  "units": "therm / MJ",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9939"
+  },
+  "lookupName": "MJ_to_MJ",
+  "convertFrom": "MJ",
+  "convertTo": "MJ",
+  "multiplyBy": "1",
+  "units": "MJ / MJ",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb993a"
+  },
+  "lookupName": "mmBtu_to_Btu",
+  "convertFrom": "mmBtu",
+  "convertTo": "Btu",
+  "multiplyBy": "1000000",
+  "units": "Btu / mmBtu",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9942"
+  },
+  "lookupName": "mile_to_vehicle-mile",
+  "convertFrom": "mile",
+  "convertTo": "vehicle-mile",
+  "multiplyBy": "1",
+  "units": "vehicle-mile / mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9943"
+  },
+  "lookupName": "km_to_vehicle-mile",
+  "convertFrom": "km",
+  "convertTo": "vehicle-mile",
+  "multiplyBy": "0.621371192",
+  "units": "vehicle-mile / km",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9944"
+  },
+  "lookupName": "passenger-km_to_passenger-mile",
+  "convertFrom": "passenger-km",
+  "convertTo": "passenger-mile",
+  "multiplyBy": "0.621371192",
+  "units": "vehicle-mile / km",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9945"
+  },
+  "lookupName": "vehicle-km_to_vehicle-mile",
+  "convertFrom": "vehicle-km",
+  "convertTo": "vehicle-mile",
+  "multiplyBy": "0.621371192",
+  "units": "vehicle-mile / km",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb994b"
+  },
+  "lookupName": "passenger-mile_to_km",
+  "convertFrom": "passenger-mile",
+  "convertTo": "km",
+  "multiplyBy": "1.609344",
+  "units": "km / passenger-mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb995d"
+  },
+  "lookupName": "vehicle-km_to_passenger-mile",
+  "convertFrom": "vehicle-km",
+  "convertTo": "passenger-mile",
+  "multiplyBy": "0.621371192",
+  "units": "passenger-mile / vehicle-km",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb98fe"
+  },
+  "lookupName": "short ton_to_kg",
+  "convertFrom": "short ton",
+  "convertTo": "kg",
+  "multiplyBy": "907.18474",
+  "units": "kg / short ton",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb98ff"
+  },
+  "lookupName": "metric ton_to_lb",
+  "convertFrom": "metric ton",
+  "convertTo": "lb",
+  "multiplyBy": "2204.62262",
+  "units": "lb / metric ton",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9900"
+  },
+  "lookupName": "metric ton_to_kg",
+  "convertFrom": "metric ton",
+  "convertTo": "kg",
+  "multiplyBy": "1000",
+  "units": "kg / metric ton",
+  "unitType": "Mass"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9903"
+  },
+  "lookupName": "scf_to_bbl",
+  "convertFrom": "scf",
+  "convertTo": "bbl",
+  "multiplyBy": "0.178107607",
+  "units": "barrel per standard cubic foot",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9907"
+  },
+  "lookupName": "gal (US)_to_L",
+  "convertFrom": "gal (US)",
+  "convertTo": "L",
+  "multiplyBy": "3.78541178",
+  "units": "liter per US gallon",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb990a"
+  },
+  "lookupName": "bbl_to_L",
+  "convertFrom": "bbl",
+  "convertTo": "L",
+  "multiplyBy": "158.987295",
+  "units": "liter per barrel",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb990e"
+  },
+  "lookupName": "m3_to_bbl",
+  "convertFrom": "m3",
+  "convertTo": "bbl",
+  "multiplyBy": "6.28981077",
+  "units": "barrel per cubic meter",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9913"
+  },
+  "lookupName": "L_to_L",
+  "convertFrom": "L",
+  "convertTo": "L",
+  "multiplyBy": "1",
+  "units": "",
+  "unitType": "Volume"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb991b"
+  },
+  "lookupName": "MJ_to_mmBtu",
+  "convertFrom": "MJ",
+  "convertTo": "mmBtu",
+  "multiplyBy": "0.000947817",
+  "units": "mmBtu / MJ",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb991d"
+  },
+  "lookupName": "kWh_to_mmBtu",
+  "convertFrom": "kWh",
+  "convertTo": "mmBtu",
+  "multiplyBy": "0.003412142",
+  "units": "mmBtu / kWh",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb991e"
+  },
+  "lookupName": "MWh_to_mmBtu",
+  "convertFrom": "MWh",
+  "convertTo": "mmBtu",
+  "multiplyBy": "3.41214163",
+  "units": "mmBtu / MWh",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9920"
+  },
+  "lookupName": "MJ_to_kWh",
+  "convertFrom": "MJ",
+  "convertTo": "kWh",
+  "multiplyBy": "0.277777778",
+  "units": "kWh / MJ",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9922"
+  },
+  "lookupName": "mmBtu_to_GJ",
+  "convertFrom": "mmBtu",
+  "convertTo": "GJ",
+  "multiplyBy": "1.05505585",
+  "units": "GJ / mmBtu",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9923"
+  },
+  "lookupName": "mmBtu_to_kWh",
+  "convertFrom": "mmBtu",
+  "convertTo": "kWh",
+  "multiplyBy": "293.07107",
+  "units": "kWh / mmBtu",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9924"
+  },
+  "lookupName": "MWh_to_kWh",
+  "convertFrom": "MWh",
+  "convertTo": "kWh",
+  "multiplyBy": "1000",
+  "units": "kWh / MWh",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9926"
+  },
+  "lookupName": "therm_to_GJ",
+  "convertFrom": "therm",
+  "convertTo": "GJ",
+  "multiplyBy": "0.105505585",
+  "units": "GJ / therm",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9927"
+  },
+  "lookupName": "therm_to_kWh",
+  "convertFrom": "therm",
+  "convertTo": "kWh",
+  "multiplyBy": "29.307107",
+  "units": "kWh / therm",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb992a"
+  },
+  "lookupName": "BTU_to_MWh",
+  "convertFrom": "BTU",
+  "convertTo": "MWh",
+  "multiplyBy": "2.93071E-07",
+  "units": "MWh / BTU",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb992d"
+  },
+  "lookupName": "GJ_to_MWh",
+  "convertFrom": "GJ",
+  "convertTo": "MWh",
+  "multiplyBy": "0.277777778",
+  "units": "MWh / GJ",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb992f"
+  },
+  "lookupName": "kWh_to_therm",
+  "convertFrom": "kWh",
+  "convertTo": "therm",
+  "multiplyBy": "0.034121416",
+  "units": "therm / kWh",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9930"
+  },
+  "lookupName": "MWh_to_therm",
+  "convertFrom": "MWh",
+  "convertTo": "therm",
+  "multiplyBy": "34.12141635",
+  "units": "therm / MWh",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9932"
+  },
+  "lookupName": "mmBtu_to_therm",
+  "convertFrom": "mmBtu",
+  "convertTo": "therm",
+  "multiplyBy": "10",
+  "units": "therm / mmBtu",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9934"
+  },
+  "lookupName": "GJ_to_therm",
+  "convertFrom": "GJ",
+  "convertTo": "therm",
+  "multiplyBy": "9.4781712",
+  "units": "therm / GJ",
+  "unitType": "Energy"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9941"
+  },
+  "lookupName": "km_to_passenger-mile",
+  "convertFrom": "km",
+  "convertTo": "passenger-mile",
+  "multiplyBy": "0.621371192",
+  "units": "passenger-mile / km",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9946"
+  },
+  "lookupName": "passenger-mile_to_passenger-km",
+  "convertFrom": "passenger-mile",
+  "convertTo": "passenger-km",
+  "multiplyBy": "1.609344",
+  "units": "vehicle-km / mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9948"
+  },
+  "lookupName": "passenger-mile_to_mile",
+  "convertFrom": "passenger-mile",
+  "convertTo": "mile",
+  "multiplyBy": "1",
+  "units": "mile / passenger-mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb994a"
+  },
+  "lookupName": "mile_to_vehicle-km",
+  "convertFrom": "mile",
+  "convertTo": "vehicle-km",
+  "multiplyBy": "1.609344",
+  "units": "vehicle-km / mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb994c"
+  },
+  "lookupName": "ton-mile_to_tonne-km",
+  "convertFrom": "ton-mile",
+  "convertTo": "tonne-km",
+  "multiplyBy": "1.459972",
+  "units": "tonne-km / ton-mile",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9950"
+  },
+  "lookupName": "kWh_to_MJ",
+  "convertFrom": "kWh",
+  "convertTo": "MJ",
+  "multiplyBy": "3.6",
+  "units": "MJ / kWh",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9951"
+  },
+  "lookupName": "kWh_to_GJ",
+  "convertFrom": "kWh",
+  "convertTo": "GJ",
+  "multiplyBy": "0.0036",
+  "units": "GJ / kWh",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9952"
+  },
+  "lookupName": "lbCO2e/MWh_to_kgCO2e/kWh",
+  "convertFrom": "lbCO2e/MWh",
+  "convertTo": "kgCO2e/kWh",
+  "multiplyBy": "0.000453592",
+  "units": "",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9954"
+  },
+  "lookupName": "Btu_to_mmBtu",
+  "convertFrom": "Btu",
+  "convertTo": "mmBtu",
+  "multiplyBy": "0.000001",
+  "units": "mmBtu / Btu",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9958"
+  },
+  "lookupName": "passenger-km_to_vehicle-km",
+  "convertFrom": "passenger-km",
+  "convertTo": "vehicle-km",
+  "multiplyBy": "1",
+  "units": "vehicle-km / passenger-km",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "61c0993249824c2599cb9959"
+  },
+  "lookupName": "vehicle-km_to_passenger-km",
+  "convertFrom": "vehicle-km",
+  "convertTo": "passenger-km",
+  "multiplyBy": "1",
+  "units": "passenger-km / vehicle-km",
+  "unitType": "Distance"
+},{
+  "_id": {
+    "$oid": "6246eaba510170e81430da4b"
+  },
+  "lookupName": "USD_to_USD",
+  "convertFrom": "USD",
+  "convertTo": "USD",
+  "multiplyBy": "1",
+  "units": "USD / USD",
+  "unitType": "Currency"
+}]

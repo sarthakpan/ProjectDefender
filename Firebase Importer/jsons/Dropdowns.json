@@ -1,0 +1,1499 @@
+[{
+  "_id": {
+    "$oid": "6273bd64a7c9dd8867651763"
+  },
+  "location": [
+    {
+      "country": "USA",
+      "city": [
+        "AKGD",
+        "AKMS",
+        "AZNM",
+        "CAMX",
+        "ERCT",
+        "FRCC",
+        "HIMS",
+        "HIOA",
+        "MROE",
+        "MROW",
+        "NEWE",
+        "NWPP",
+        "NYCW",
+        "NYLI",
+        "NYUP",
+        "RFCE",
+        "RFCM",
+        "RFCW",
+        "RMPA",
+        "SPNO",
+        "SPSO",
+        "SRMV",
+        "SRMW",
+        "SRSO",
+        "SRTV",
+        "SRVC",
+        "U.S."
+      ]
+    },
+    {
+      "country": "Australia",
+      "city": [
+        "New South Wales and ACT",
+        "Victoria",
+        "Queensland",
+        "South Australia",
+        "SWIS in Western Australia",
+        "Tasmania",
+        "Northern Territory"
+      ]
+    },
+    {
+      "country": "Canada",
+      "city": [
+        "Newfoundland and Labrador",
+        "Prince Edward Island",
+        "Nova Scotia",
+        "New Brunswick",
+        "Quebec",
+        "Ontario",
+        "Manitoba",
+        "Saskatchewan",
+        "Alberta",
+        "British Columbia",
+        "Yukon",
+        "Northwest Territories and Nunavut"
+      ]
+    },
+    {
+      "country": "China",
+      "city": [
+        "North China Grid",
+        "China Northeast Grid",
+        "East China Grid",
+        "Central China Grid",
+        "China Northwest Grid",
+        "China Southern Grid",
+        "Hainan Province China Power Grid "
+      ]
+    },
+    {
+      "country": "Austria",
+      "city": [
+        "Austria"
+      ]
+    },
+    {
+      "country": "Belgium",
+      "city": [
+        "Belgium"
+      ]
+    },
+    {
+      "country": "Bulgaria",
+      "city": [
+        "Bulgaria"
+      ]
+    },
+    {
+      "country": "Croatia",
+      "city": [
+        "Croatia"
+      ]
+    },
+    {
+      "country": "Cyprus",
+      "city": [
+        "Cyprus"
+      ]
+    },
+    {
+      "country": "Czech Republic",
+      "city": [
+        "Czech Republic"
+      ]
+    },
+    {
+      "country": "Denmark",
+      "city": [
+        "Denmark"
+      ]
+    },
+    {
+      "country": "Estonia",
+      "city": [
+        "Estonia"
+      ]
+    },
+    {
+      "country": "Finland",
+      "city": [
+        "Finland"
+      ]
+    },
+    {
+      "country": "France",
+      "city": [
+        "France"
+      ]
+    },
+    {
+      "country": "Germany",
+      "city": [
+        "Germany"
+      ]
+    },
+    {
+      "country": "United Kingdom",
+      "city": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "country": "Greece",
+      "city": [
+        "Greece"
+      ]
+    },
+    {
+      "country": "Hungary",
+      "city": [
+        "Hungary"
+      ]
+    },
+    {
+      "country": "AustIcelandralia",
+      "city": [
+        "Iceland"
+      ]
+    },
+    {
+      "country": "Ireland",
+      "city": [
+        "Ireland"
+      ]
+    },
+    {
+      "country": "Italy",
+      "city": [
+        "Italy"
+      ]
+    },
+    {
+      "country": "Latvia",
+      "city": [
+        "Latvia"
+      ]
+    },
+    {
+      "country": "Lithuania",
+      "city": [
+        "Lithuania"
+      ]
+    },
+    {
+      "country": "Luxembourg",
+      "city": [
+        "Luxembourg"
+      ]
+    },
+    {
+      "country": "Malta",
+      "city": [
+        "Malta"
+      ]
+    },
+    {
+      "country": "Netherlands",
+      "city": [
+        "Netherlands"
+      ]
+    },
+    {
+      "country": "Norway",
+      "city": [
+        "Norway"
+      ]
+    },
+    {
+      "country": "Poland",
+      "city": [
+        "Poland"
+      ]
+    },
+    {
+      "country": "Portugal",
+      "city": [
+        "Portugal"
+      ]
+    },
+    {
+      "country": "Romania",
+      "city": [
+        "Romania"
+      ]
+    },
+    {
+      "country": "Slovakia",
+      "city": [
+        "Slovakia"
+      ]
+    },
+    {
+      "country": "Slovenia",
+      "city": [
+        "Slovenia"
+      ]
+    },
+    {
+      "country": "Spain",
+      "city": [
+        "Spain"
+      ]
+    },
+    {
+      "country": "Sweden",
+      "city": [
+        "Sweden"
+      ]
+    },
+    {
+      "country": "Switzerland",
+      "city": [
+        "Switzerland"
+      ]
+    }
+  ],
+  "scope": [
+    {
+      "scopeType": "Scope 1",
+      "scopeCategory": [
+        "Stationary Combustion",
+        "Mobile Combustion",
+        "Refrigerants"
+      ]
+    },
+    {
+      "scopeType": "Scope 2",
+      "scopeCategory": [
+        "Purchased Electricity - Market Based",
+        "Purchased Electricity - Location Based",
+        "Heat"
+      ]
+    },
+    {
+      "scopeType": "Scope 3",
+      "scopeCategory": [
+        "Transportation"
+      ]
+    }
+  ],
+  "fuelSource": [
+    {
+      "fuelType": "Motor Gasoline",
+      "fuelCategory": [
+        "Gasoline Passenger Cars",
+        "Gasoline Light-duty Trucks (Vans, Pickup Trucks, SUVs)",
+        "Gasoline Heavy-duty Vehicles",
+        "Hybrid (Gasoline) Passenger Cars",
+        "Gasoline Agricultural Equipment",
+        "Gasoline Ships and Boats",
+        "Gasoline Motorcycles",
+        "Other Gasoline Non-Road Vehicles"
+      ]
+    },
+    {
+      "fuelType": "Diesel Fuel",
+      "fuelCategory": [
+        "Diesel Passenger Cars",
+        "Diesel Light-duty Trucks",
+        "Diesel Medium- and Heavy-duty Vehicles",
+        "Diesel Agricultural Equipment",
+        "Diesel Ships and Boats",
+        "Diesel Medium- and Heavy-duty Vehicles",
+        "Other Diesel Non-Road Vehicles"
+      ]
+    },
+    {
+      "fuelType": "Biodiesel (100%)",
+      "fuelCategory": [
+        "Biodiesel Passenger Cars",
+        "Biodiesel Light-duty Vehicles",
+        "Biodiesel Medium- and Heavy-duty Vehicles",
+        "Biodiesel Medium- and Heavy-duty Vehicles"
+      ]
+    },
+    {
+      "fuelType": "Compressed Natural Gas",
+      "fuelCategory": [
+        "CNG Light-duty Vehicles",
+        "CNG Medium- and Heavy-duty Vehicles"
+      ]
+    },
+    {
+      "fuelType": "Ethanol (100%)",
+      "fuelCategory": [
+        "Ethanol Light-duty Vehicles",
+        "Ethanol Medium- and Heavy-duty Vehicles"
+      ]
+    },
+    {
+      "fuelType": "Jet Fuel",
+      "fuelCategory": [
+        "Jet Fuel Aircraft"
+      ]
+    },
+    {
+      "fuelType": "Aviation Gasoline",
+      "fuelCategory": [
+        "Aviation Gasoline Aircraft"
+      ]
+    }
+  ],
+  "purchasedEnergy": [
+    {
+      "purchasedEnergyType": "Purchased Electricity - Market Based",
+      "purchasedEnergyCategory": [
+        "Custom emission factor",
+        "Residual Mix",
+        "Grid Average/Location Based"
+      ]
+    },
+    {
+      "purchasedEnergyType": "Purchased Electricity - Location Based",
+      "purchasedEnergyCategory": [
+        "Custom emission factor",
+        "Grid Average/Location Based"
+      ]
+    },
+    {
+      "purchasedEnergyType": "Heat/Steam",
+      "purchasedEnergyCategory": [
+        "Custom emission factor",
+        "Grid Average/Location Based"
+      ]
+    }
+  ],
+  "energyUnits": [
+    "Btu",
+    "mmBtu",
+    "therm",
+    "kWh",
+    "MWh",
+    "MJ",
+    "GJ"
+  ],
+  "fuelConsumptionUnits": [
+    "gal (US)",
+    "L",
+    "bbl",
+    "scf",
+    "ccf",
+    "m3"
+  ],
+  "s3Units": [
+    "nautical mile",
+    "mile",
+    "km",
+    "passenger-mile",
+    "passenger-km",
+    "vehicle-mile",
+    "vehicle-km",
+    "ton-mile",
+    "tonne-km",
+    "short ton",
+    "kg",
+    "USD"
+  ],
+  "customNumeratorUnit": [
+    "g",
+    "kg",
+    "tonne"
+  ],
+  "stationaryCombustionType": [
+    "Anthracite Coal",
+    "Bituminous Coal",
+    "Sub-bituminous Coal",
+    "Lignite Coal",
+    "Mixed (Commercial Sector)",
+    "Mixed (Electric Power Sector)",
+    "Mixed (Industrial Coking)",
+    "Mixed (Industrial Sector)",
+    "Coal Coke",
+    "Municipal Solid Waste",
+    "Petroleum Coke (Solid)",
+    "Plastics",
+    "Tires",
+    "Agricultural Byproducts",
+    "Peat",
+    "Solid Byproducts",
+    "Wood and Wood Residuals",
+    "Natural Gas",
+    "Blast Furnace Gas",
+    "Coke Oven Gas",
+    "Fuel Gas",
+    "Propane Gas",
+    "Landfill Gas",
+    "Other Biomass Gases",
+    "Asphalt and Road Oil",
+    "Aviation Gasoline",
+    "Butane",
+    "Butylene",
+    "Crude Oil",
+    "Distillate Fuel Oil No. 1",
+    "Distillate Fuel Oil No. 2",
+    "Distillate Fuel Oil No. 4",
+    "Ethane",
+    "Ethylene",
+    "Heavy Gas Oils",
+    "Isobutane",
+    "Isobutylene",
+    "Kerosene",
+    "Kerosene-Type Jet Fuel",
+    "Liquefied Petroleum Gases (LPG)",
+    "Lubricants",
+    "Motor Gasoline",
+    "Naphtha (<401 deg F)",
+    "Natural Gasoline",
+    "Other Oil (>401 deg F)",
+    "Pentanes Plus",
+    "Petrochemical Feedstocks",
+    "Petroleum Coke",
+    "Propane",
+    "Propylene",
+    "Residual Fuel Oil No. 5",
+    "Residual Fuel Oil No. 6",
+    "Special Naphtha",
+    "Unfinished Oils",
+    "Used Oil",
+    "Biodiesel (100%)",
+    "Ethanol (100%)",
+    "Rendered Animal Fat",
+    "Vegetable Oil"
+  ],
+  "s1ActivityType": [
+    {
+      "name": "Fuel Use",
+      "units": [
+        "gal (US)",
+        "L",
+        "bbl",
+        "scf",
+        "ccf",
+        "m3"
+      ]
+    },
+    {
+      "name": "Distance Activity",
+      "units": [
+        "nautical mile",
+        "mile",
+        "km"
+      ]
+    },
+    {
+      "name": "Custom emission factor",
+      "units": [
+        "gal (US)",
+        "L",
+        "bbl",
+        "scf",
+        "ccf",
+        "m3"
+      ]
+    }
+  ],
+  "s3Category": [
+    "Purchased Goods and Services",
+    "Capital Goods",
+    "Fuel- and Energy-Related Activities Not Included in Scope 1 or Scope 2",
+    "Upstream T&D",
+    "Waste Generated in Operations",
+    "Business Travel",
+    "Employee Commute",
+    "Upstream Leased Assets",
+    "Downstream Transportation and Distribution",
+    "Processing of Sold Products",
+    "Use of Sold Products",
+    "End-of-Life Treatment of Sold Products",
+    "Downstream Leased Assets",
+    "Franchises",
+    "Investments"
+  ],
+  "s3Dataset": [
+    "US EPA",
+    "UK DEFRA",
+    "Custom emission factor"
+  ],
+  "transportType": [
+    "Car",
+    "Air",
+    "Bus",
+    "Rail",
+    "Ferry"
+  ],
+  "s3ActivityType": [
+    "Distance",
+    "Passenger Distance",
+    "Vehicle Distance",
+    "Weight Distance"
+  ],
+  "s3VehicleType": [
+    {
+      "name": "Employee Commute_US EPA_Car",
+      "type": [
+        "Passenger Car A",
+        "Light-Duty Truck B",
+        "Motorcycle"
+      ]
+    },
+    {
+      "name": "Employee Commute_US EPA_Rail",
+      "type": [
+        "Intercity Rail (i.e. Amtrak) C",
+        "Commuter Rail D",
+        "Transit Rail (i.e. Subway, Tram) E"
+      ]
+    },
+    {
+      "name": "Employee Commute_US EPA_Bus",
+      "type": [
+        "Bus"
+      ]
+    },
+    {
+      "name": "Employee Commute_US EPA_Air",
+      "type": [
+        "Air Travel - Short Haul (< 300 miles)",
+        "Air Travel - Medium Haul (>= 300 miles, < 2300 miles)",
+        "Air Travel - Long Haul (>= 2300 miles)"
+      ]
+    },
+    {
+      "name": "Employee Commute_UK DEFRA_Car",
+      "type": [
+        "Average Car - Diesel",
+        "Average Car - Petrol",
+        "Average Car - Hybrid",
+        "Average Car - CNG",
+        "Average Car - LPG",
+        "Average Car - Plug-in Hybrid Electric Vehicle",
+        "Average Car - Battery Electric Vehicle",
+        "Average Car - Unknown",
+        "Motorbike",
+        "Taxi - regular"
+      ]
+    },
+    {
+      "name": "Employee Commute_UK DEFRA_Bus",
+      "type": [
+        "Local Bus"
+      ]
+    },
+    {
+      "name": "Employee Commute_UK DEFRA_Rail",
+      "type": [
+        "National rail",
+        "International rail",
+        "Light rail and tram"
+      ]
+    },
+    {
+      "name": "Employee Commute_UK DEFRA_Air",
+      "type": [
+        "Air Travel - Domestic, to/from UK - Average passenger",
+        "Air Travel - Short-haul, to/from UK - Average passenger",
+        "Air Travel - Short-haul, to/from UK - Economy class",
+        "Air Travel - Short-haul, to/from UK - Business class",
+        "Air Travel - Long-haul, to/from UK - Average passenger",
+        "Air Travel - Long-haul, to/from UK - Economy class",
+        "Air Travel - Long-haul, to/from UK - Premium economy class",
+        "Air Travel - Long-haul, to/from UK - Business class",
+        "Air Travel - Long-haul, to/from UK - First class",
+        "Air Travel - International, to/from non-UK - Average passenger",
+        "Air Travel - International, to/from non-UK - Economy class",
+        "Air Travel - International, to/from non-UK - Premium economy class",
+        "Air Travel - International, to/from non-UK - Business class",
+        "Air Travel - International, to/from non-UK - First class"
+      ]
+    },
+    {
+      "name": "Employee Commute_UK DEFRA_Ferry",
+      "type": [
+        "Ferry - Average (all passenger)"
+      ]
+    },
+    {
+      "name": "Business Travel_US EPA_Car",
+      "type": [
+        "Passenger Car A",
+        "Light-Duty Truck B",
+        "Motorcycle"
+      ]
+    },
+    {
+      "name": "Business Travel_US EPA_Rail",
+      "type": [
+        "Intercity Rail (i.e. Amtrak) C",
+        "Commuter Rail D",
+        "Transit Rail (i.e. Subway, Tram) E"
+      ]
+    },
+    {
+      "name": "Business Travel_US EPA_Bus",
+      "type": [
+        "Bus"
+      ]
+    },
+    {
+      "name": "Business Travel_US EPA_Air",
+      "type": [
+        "Air Travel - Short Haul (< 300 miles)",
+        "Air Travel - Medium Haul (>= 300 miles, < 2300 miles)",
+        "Air Travel - Long Haul (>= 2300 miles)"
+      ]
+    },
+    {
+      "name": "Business Travel_UK DEFRA_Car",
+      "type": [
+        "Average Car - Diesel",
+        "Average Car - Petrol",
+        "Average Car - Hybrid",
+        "Average Car - CNG",
+        "Average Car - LPG",
+        "Average Car - Plug-in Hybrid Electric Vehicle",
+        "Average Car - Battery Electric Vehicle",
+        "Average Car - Unknown",
+        "Motorbike",
+        "Taxi - regular"
+      ]
+    },
+    {
+      "name": "Business Travel_UK DEFRA_Bus",
+      "type": [
+        "Local Bus"
+      ]
+    },
+    {
+      "name": "Business Travel_UK DEFRA_Rail",
+      "type": [
+        "National rail",
+        "International rail",
+        "Light rail and tram"
+      ]
+    },
+    {
+      "name": "Business Travel_UK DEFRA_Air",
+      "type": [
+        "Air Travel - Domestic, to/from UK - Average passenger",
+        "Air Travel - Short-haul, to/from UK - Average passenger",
+        "Air Travel - Short-haul, to/from UK - Economy class",
+        "Air Travel - Short-haul, to/from UK - Business class",
+        "Air Travel - Long-haul, to/from UK - Average passenger",
+        "Air Travel - Long-haul, to/from UK - Economy class",
+        "Air Travel - Long-haul, to/from UK - Premium economy class",
+        "Air Travel - Long-haul, to/from UK - Business class",
+        "Air Travel - Long-haul, to/from UK - First class",
+        "Air Travel - International, to/from non-UK - Average passenger",
+        "Air Travel - International, to/from non-UK - Economy class",
+        "Air Travel - International, to/from non-UK - Premium economy class",
+        "Air Travel - International, to/from non-UK - Business class",
+        "Air Travel - International, to/from non-UK - First class"
+      ]
+    },
+    {
+      "name": "Business Travel_UK DEFRA_Ferry",
+      "type": [
+        "Ferry - Average (all passenger)"
+      ]
+    },
+    {
+      "name": "Upstream T&D_US EPA_Car",
+      "type": [
+        "Medium- and Heavy-Duty Truck",
+        "Passenger Car A1",
+        "Light-Duty Truck B1"
+      ]
+    },
+    {
+      "name": "Upstream T&D_US EPA_Rail",
+      "type": [
+        "Rail"
+      ]
+    },
+    {
+      "name": "Upstream T&D_US EPA_Ferry",
+      "type": [
+        "Waterborne Craft"
+      ]
+    },
+    {
+      "name": "Upstream T&D_US EPA_Air",
+      "type": [
+        "Aircraft"
+      ]
+    },
+    {
+      "name": "Upstream T&D_UK DEFRA_Car",
+      "type": [
+        "Vans - Average (up to 3.5 tonnes) - Diesel",
+        "Vans - Average (up to 3.5 tonnes) - Petrol",
+        "Vans - Average (up to 3.5 tonnes) - CNG",
+        "Vans - Average (up to 3.5 tonnes) - LPG",
+        "Vans - Average (up to 3.5 tonnes) - Unknown",
+        "Vans - Average (up to 3.5 tonnes) - Battery Electric Vehicle",
+        "HGV (all diesel) - tonne.km",
+        "HGV (all diesel) - km",
+        "HGV (all diesel) - miles",
+        "HGV refrigerated (all diesel) - tonne.km",
+        "HGV refrigerated (all diesel) - km",
+        "HGV refrigerated (all diesel) - miles"
+      ]
+    },
+    {
+      "name": "Upstream T&D_UK DEFRA_Air",
+      "type": [
+        "Freight flights - Domestic, to/from UK",
+        "Freight flights - Short-haul, to/from UK",
+        "Freight flights - Long-haul, to/from UK",
+        "Freight flights - International, to/from non-UK"
+      ]
+    },
+    {
+      "name": "Upstream T&D_UK DEFRA_Rail",
+      "type": [
+        "Rail - Freight train"
+      ]
+    },
+    {
+      "name": "Upstream T&D_UK DEFRA_Ferry",
+      "type": [
+        "Sea Tanker - Crude Tanker - Average",
+        "Sea Tanker - Products Tanker - Average",
+        "Sea Tanker - Chemical Tanker - Average",
+        "Sea Tanker - LNG Tanker - Average",
+        "Sea Tanker - LPG Tanker - Average",
+        "Cargo Ship - Bulk Carrier - Average",
+        "Cargo Ship - General Cargo - Average",
+        "Cargo Ship - Container Ship - Average",
+        "Cargo Ship - Vehicle Transport - Average",
+        "Cargo Ship - RoRo-Ferry - Average",
+        "Cargo Ship - Large RoPax Ferry - Average",
+        "Cargo Ship - Refrigerated Cargo -  All dwt"
+      ]
+    },
+    {
+      "name": "Downstream Transportation and Distribution_US EPA_Car",
+      "type": [
+        "Medium- and Heavy-Duty Truck",
+        "Passenger Car A1",
+        "Light-Duty Truck B1"
+      ]
+    },
+    {
+      "name": "Downstream Transportation and Distribution_US EPA_Rail",
+      "type": [
+        "Rail"
+      ]
+    },
+    {
+      "name": "Downstream Transportation and Distribution_US EPA_Ferry",
+      "type": [
+        "Waterborne Craft"
+      ]
+    },
+    {
+      "name": "Downstream Transportation and Distribution_US EPA_Air",
+      "type": [
+        "Aircraft"
+      ]
+    },
+    {
+      "name": "Downstream Transportation and Distribution_UK DEFRA_Car",
+      "type": [
+        "Vans - Average (up to 3.5 tonnes) - Diesel",
+        "Vans - Average (up to 3.5 tonnes) - Petrol",
+        "Vans - Average (up to 3.5 tonnes) - CNG",
+        "Vans - Average (up to 3.5 tonnes) - LPG",
+        "Vans - Average (up to 3.5 tonnes) - Unknown",
+        "Vans - Average (up to 3.5 tonnes) - Battery Electric Vehicle",
+        "HGV (all diesel) - tonne.km",
+        "HGV (all diesel) - km",
+        "HGV (all diesel) - miles",
+        "HGV refrigerated (all diesel) - tonne.km",
+        "HGV refrigerated (all diesel) - km",
+        "HGV refrigerated (all diesel) - miles"
+      ]
+    },
+    {
+      "name": "Downstream Transportation and Distribution_UK DEFRA_Air",
+      "type": [
+        "Freight flights - Domestic, to/from UK",
+        "Freight flights - Short-haul, to/from UK",
+        "Freight flights - Long-haul, to/from UK",
+        "Freight flights - International, to/from non-UK"
+      ]
+    },
+    {
+      "name": "Downstream Transportation and Distribution_UK DEFRA_Rail",
+      "type": [
+        "Rail - Freight train"
+      ]
+    },
+    {
+      "name": "Downstream Transportation and Distribution_UK DEFRA_Ferry",
+      "type": [
+        "Sea Tanker - Crude Tanker - Average",
+        "Sea Tanker - Products Tanker - Average",
+        "Sea Tanker - Chemical Tanker - Average",
+        "Sea Tanker - LNG Tanker - Average",
+        "Sea Tanker - LPG Tanker - Average",
+        "Cargo Ship - Bulk Carrier - Average",
+        "Cargo Ship - General Cargo - Average",
+        "Cargo Ship - Container Ship - Average",
+        "Cargo Ship - Vehicle Transport - Average",
+        "Cargo Ship - RoRo-Ferry - Average",
+        "Cargo Ship - Large RoPax Ferry - Average",
+        "Cargo Ship - Refrigerated Cargo -  All dwt"
+      ]
+    },
+    {
+      "name": "Purchased Goods and Services_Industry_#",
+      "type": [
+        "Accommodation",
+        "Administrative and support services",
+        "Air transportation",
+        "Ambulatory health care services",
+        "Amusements, gambling, and recreation industries",
+        "Apparel and leather and allied products",
+        "Broadcasting and telecommunications",
+        "Chemical products",
+        "Computer and electronic products",
+        "Computer systems design and related services",
+        "Construction",
+        "Data processing, internet publishing, and other information services",
+        "Educational services",
+        "Electrical equipment, appliances, and components",
+        "Fabricated metal products",
+        "Farms",
+        "Federal Reserve banks, credit intermediation, and related activities",
+        "Food and beverage and tobacco products",
+        "Food and beverage stores",
+        "Food services and drinking places",
+        "Forestry, fishing, and related activities",
+        "Funds, trusts, and other financial vehicles",
+        "Furniture and related products",
+        "General merchandise stores",
+        "Hospitals",
+        "Housing",
+        "Insurance carriers and related activities",
+        "Legal services",
+        "Machinery",
+        "Management of companies and enterprises",
+        "Mining, except oil and gas",
+        "Miscellaneous manufacturing",
+        "Miscellaneous professional, scientific, and technical services",
+        "Motion picture and sound recording industries",
+        "Motor vehicle and parts dealers",
+        "Motor vehicles, bodies and trailers, and parts",
+        "Nonmetallic mineral products",
+        "Nursing and residential care facilities",
+        "Oil and gas extraction",
+        "Other real estate",
+        "Other retail",
+        "Other services, except government",
+        "Other transportation and support activities",
+        "Other transportation equipment",
+        "Paper products",
+        "Performing arts, spectator sports, museums, and related activities",
+        "Petroleum and coal products",
+        "Pipeline transportation",
+        "Plastics and rubber products",
+        "Primary metals",
+        "Printing and related support activities",
+        "Publishing industries, except internet (includes software)",
+        "Rail transportation",
+        "Rental and leasing services and lessors of intangible assets",
+        "Securities, commodity contracts, and investments",
+        "Social assistance",
+        "Support activities for mining",
+        "Textile mills and textile product mills",
+        "Transit and ground passenger transportation",
+        "Truck transportation",
+        "Utilities",
+        "Warehousing and storage",
+        "Waste management and remediation services",
+        "Water transportation",
+        "Wholesale trade",
+        "Wood products"
+      ]
+    },
+    {
+      "name": "Purchased Goods and Services_Commodity_#",
+      "type": [
+        "Farms",
+        "Forestry, fishing, and related activities",
+        "Oil and gas extraction",
+        "Mining, except oil and gas",
+        "Support activities for mining",
+        "Utilities",
+        "Construction",
+        "Food and beverage and tobacco products",
+        "Textile mills and textile product mills",
+        "Apparel and leather and allied products",
+        "Wood products",
+        "Paper products",
+        "Printing and related support activities",
+        "Petroleum and coal products",
+        "Chemical products",
+        "Plastics and rubber products",
+        "Nonmetallic mineral products",
+        "Primary metals",
+        "Fabricated metal products",
+        "Machinery",
+        "Computer and electronic products",
+        "Electrical equipment, appliances, and components",
+        "Motor vehicles, bodies and trailers, and parts",
+        "Other transportation equipment",
+        "Furniture and related products",
+        "Miscellaneous manufacturing",
+        "Wholesale trade",
+        "Motor vehicle and parts dealers",
+        "Food and beverage stores",
+        "General merchandise stores",
+        "Air transportation",
+        "Rail transportation",
+        "Water transportation",
+        "Truck transportation",
+        "Transit and ground passenger transportation",
+        "Pipeline transportation",
+        "Other transportation and support activities",
+        "Warehousing and storage",
+        "Other retail",
+        "Publishing industries, except internet (includes software)",
+        "Motion picture and sound recording industries",
+        "Broadcasting and telecommunications",
+        "Data processing, internet publishing, and other information services",
+        "Federal Reserve banks, credit intermediation, and related activities",
+        "Securities, commodity contracts, and investments",
+        "Insurance carriers and related activities",
+        "Funds, trusts, and other financial vehicles",
+        "Rental and leasing services and lessors of intangible assets",
+        "Legal services",
+        "Miscellaneous professional, scientific, and technical services",
+        "Computer systems design and related services",
+        "Management of companies and enterprises",
+        "Administrative and support services",
+        "Waste management and remediation services",
+        "Educational services",
+        "Ambulatory health care services",
+        "Hospitals",
+        "Nursing and residential care facilities",
+        "Social assistance",
+        "Performing arts, spectator sports, museums, and related activities",
+        "Amusements, gambling, and recreation industries",
+        "Accommodation",
+        "Food services and drinking places",
+        "Other services, except government",
+        "Housing",
+        "Other real estate"
+      ]
+    },
+    {
+      "name": "Capital Goods_Industry_#",
+      "type": [
+        "Accommodation",
+        "Administrative and support services",
+        "Air transportation",
+        "Ambulatory health care services",
+        "Amusements, gambling, and recreation industries",
+        "Apparel and leather and allied products",
+        "Broadcasting and telecommunications",
+        "Chemical products",
+        "Computer and electronic products",
+        "Computer systems design and related services",
+        "Construction",
+        "Data processing, internet publishing, and other information services",
+        "Educational services",
+        "Electrical equipment, appliances, and components",
+        "Fabricated metal products",
+        "Farms",
+        "Federal Reserve banks, credit intermediation, and related activities",
+        "Food and beverage and tobacco products",
+        "Food and beverage stores",
+        "Food services and drinking places",
+        "Forestry, fishing, and related activities",
+        "Funds, trusts, and other financial vehicles",
+        "Furniture and related products",
+        "General merchandise stores",
+        "Hospitals",
+        "Housing",
+        "Insurance carriers and related activities",
+        "Legal services",
+        "Machinery",
+        "Management of companies and enterprises",
+        "Mining, except oil and gas",
+        "Miscellaneous manufacturing",
+        "Miscellaneous professional, scientific, and technical services",
+        "Motion picture and sound recording industries",
+        "Motor vehicle and parts dealers",
+        "Motor vehicles, bodies and trailers, and parts",
+        "Nonmetallic mineral products",
+        "Nursing and residential care facilities",
+        "Oil and gas extraction",
+        "Other real estate",
+        "Other retail",
+        "Other services, except government",
+        "Other transportation and support activities",
+        "Other transportation equipment",
+        "Paper products",
+        "Performing arts, spectator sports, museums, and related activities",
+        "Petroleum and coal products",
+        "Pipeline transportation",
+        "Plastics and rubber products",
+        "Primary metals",
+        "Printing and related support activities",
+        "Publishing industries, except internet (includes software)",
+        "Rail transportation",
+        "Rental and leasing services and lessors of intangible assets",
+        "Securities, commodity contracts, and investments",
+        "Social assistance",
+        "Support activities for mining",
+        "Textile mills and textile product mills",
+        "Transit and ground passenger transportation",
+        "Truck transportation",
+        "Utilities",
+        "Warehousing and storage",
+        "Waste management and remediation services",
+        "Water transportation",
+        "Wholesale trade",
+        "Wood products"
+      ]
+    },
+    {
+      "name": "Capital Goods_Commodity_#",
+      "type": [
+        "Farms",
+        "Forestry, fishing, and related activities",
+        "Oil and gas extraction",
+        "Mining, except oil and gas",
+        "Support activities for mining",
+        "Utilities",
+        "Construction",
+        "Food and beverage and tobacco products",
+        "Textile mills and textile product mills",
+        "Apparel and leather and allied products",
+        "Wood products",
+        "Paper products",
+        "Printing and related support activities",
+        "Petroleum and coal products",
+        "Chemical products",
+        "Plastics and rubber products",
+        "Nonmetallic mineral products",
+        "Primary metals",
+        "Fabricated metal products",
+        "Machinery",
+        "Computer and electronic products",
+        "Electrical equipment, appliances, and components",
+        "Motor vehicles, bodies and trailers, and parts",
+        "Other transportation equipment",
+        "Furniture and related products",
+        "Miscellaneous manufacturing",
+        "Wholesale trade",
+        "Motor vehicle and parts dealers",
+        "Food and beverage stores",
+        "General merchandise stores",
+        "Air transportation",
+        "Rail transportation",
+        "Water transportation",
+        "Truck transportation",
+        "Transit and ground passenger transportation",
+        "Pipeline transportation",
+        "Other transportation and support activities",
+        "Warehousing and storage",
+        "Other retail",
+        "Publishing industries, except internet (includes software)",
+        "Motion picture and sound recording industries",
+        "Broadcasting and telecommunications",
+        "Data processing, internet publishing, and other information services",
+        "Federal Reserve banks, credit intermediation, and related activities",
+        "Securities, commodity contracts, and investments",
+        "Insurance carriers and related activities",
+        "Funds, trusts, and other financial vehicles",
+        "Rental and leasing services and lessors of intangible assets",
+        "Legal services",
+        "Miscellaneous professional, scientific, and technical services",
+        "Computer systems design and related services",
+        "Management of companies and enterprises",
+        "Administrative and support services",
+        "Waste management and remediation services",
+        "Educational services",
+        "Ambulatory health care services",
+        "Hospitals",
+        "Nursing and residential care facilities",
+        "Social assistance",
+        "Performing arts, spectator sports, museums, and related activities",
+        "Amusements, gambling, and recreation industries",
+        "Accommodation",
+        "Food services and drinking places",
+        "Other services, except government",
+        "Housing",
+        "Other real estate"
+      ]
+    },
+    {
+      "name": "Waste Generated in Operations_#_#",
+      "type": [
+        "Aluminum Cans",
+        "Aluminum Ingot",
+        "Steel Cans",
+        "Copper Wire",
+        "Glass",
+        "HDPE",
+        "LDPE",
+        "PET",
+        "LLDPE",
+        "PP",
+        "PS",
+        "PVC",
+        "PLA",
+        "Corrugated Containers",
+        "Magazines/Third-class mail",
+        "Newspaper",
+        "Office Paper",
+        "Phonebooks",
+        "Textbooks",
+        "Dimensional Lumber",
+        "Medium-density Fiberboard",
+        "Food Waste (non-meat)",
+        "Food Waste (meat only)",
+        "Beef",
+        "Poultry",
+        "Grains",
+        "Bread",
+        "Fruits and Vegetables",
+        "Dairy Products",
+        "Yard Trimmings",
+        "Grass",
+        "Leaves",
+        "Branches",
+        "Mixed Paper (general)",
+        "Mixed Paper (primarily residential)",
+        "Mixed Paper (primarily from offices)",
+        "Mixed Metals",
+        "Mixed Plastics",
+        "Mixed Recyclables",
+        "Food Waste",
+        "Mixed Organics",
+        "Mixed MSW",
+        "Carpet",
+        "Desktop CPUs",
+        "Portable Electronic Devices",
+        "Flat-panel Displays",
+        "CRT Displays",
+        "Electronic Peripherals",
+        "Hard-copy Devices",
+        "Mixed Electronics",
+        "Clay Bricks",
+        "Concrete",
+        "Fly Ash",
+        "Tires",
+        "Asphalt Concrete",
+        "Asphalt Shingles",
+        "Drywall",
+        "Fiberglass Insulation",
+        "Vinyl Flooring",
+        "Wood Flooring"
+      ]
+    },
+    {
+      "name": "Fuel- and Energy-Related Activities Not Included in Scope 1 or Scope 2_#_#",
+      "type": [
+        "Sample1",
+        "Sample2",
+        "Sample3"
+      ]
+    },
+    {
+      "name": "Upstream Leased Assets_#_#",
+      "type": [
+        "Sample1",
+        "Sample2",
+        "Sample3"
+      ]
+    },
+    {
+      "name": "Downstream Transportation and Distribution_#_#",
+      "type": [
+        "Medium- and Heavy-Duty Truck",
+        "Passenger Car A",
+        "Light-Duty Truck B",
+        "Rail",
+        "Waterborne Craft",
+        "Aircraft"
+      ]
+    },
+    {
+      "name": "Processing of Sold Products_#_#",
+      "type": [
+        "Sample1",
+        "Sample2",
+        "Sample3"
+      ]
+    },
+    {
+      "name": "Use of Sold Products_#_#",
+      "type": [
+        "Sample1",
+        "Sample2",
+        "Sample3"
+      ]
+    },
+    {
+      "name": "End-of-Life Treatment of Sold Products_#_#",
+      "type": [
+        "Aluminum Cans",
+        "Aluminum Ingot",
+        "Steel Cans",
+        "Copper Wire",
+        "Glass",
+        "HDPE",
+        "LDPE",
+        "PET",
+        "LLDPE",
+        "PP",
+        "PS",
+        "PVC",
+        "PLA",
+        "Corrugated Containers",
+        "Magazines/Third-class mail",
+        "Newspaper",
+        "Office Paper",
+        "Phonebooks",
+        "Textbooks",
+        "Dimensional Lumber",
+        "Medium-density Fiberboard",
+        "Food Waste (non-meat)",
+        "Food Waste (meat only)",
+        "Beef",
+        "Poultry",
+        "Grains",
+        "Bread",
+        "Fruits and Vegetables",
+        "Dairy Products",
+        "Yard Trimmings",
+        "Grass",
+        "Leaves",
+        "Branches",
+        "Mixed Paper (general)",
+        "Mixed Paper (primarily residential)",
+        "Mixed Paper (primarily from offices)",
+        "Mixed Metals",
+        "Mixed Plastics",
+        "Mixed Recyclables",
+        "Food Waste",
+        "Mixed Organics",
+        "Mixed MSW",
+        "Carpet",
+        "Desktop CPUs",
+        "Portable Electronic Devices",
+        "Flat-panel Displays",
+        "CRT Displays",
+        "Electronic Peripherals",
+        "Hard-copy Devices",
+        "Mixed Electronics",
+        "Clay Bricks",
+        "Concrete",
+        "Fly Ash",
+        "Tires",
+        "Asphalt Concrete",
+        "Asphalt Shingles",
+        "Drywall",
+        "Fiberglass Insulation",
+        "Vinyl Flooring",
+        "Wood Flooring"
+      ]
+    },
+    {
+      "name": "Downstream Leased Assets_#_#",
+      "type": [
+        "Sample1",
+        "Sample2",
+        "Sample3"
+      ]
+    },
+    {
+      "name": "Franchises_#_#",
+      "type": [
+        "Sample1",
+        "Sample2",
+        "Sample3"
+      ]
+    },
+    {
+      "name": "Investments_#_#",
+      "type": [
+        "Sample1",
+        "Sample2",
+        "Sample3"
+      ]
+    }
+  ],
+  "refCommonName": [
+    "Carbon dioxide",
+    "Methane",
+    "Nitrous oxide",
+    "Nitrogen trifluoride",
+    "Sulfur hexafluoride",
+    "HFC-23 (R-23)",
+    "HFC-32 (R-32)",
+    "HFC-41 (R-41)",
+    "HFC-125 (R-125)",
+    "HFC-134 (R-134)",
+    "HFC-134a (R-134a)",
+    "HFC-143 (R-143)",
+    "HFC-143a (R-143a)",
+    "HFC-152 (R-152)",
+    "HFC-152a (R-152a)",
+    "HFC-161 (R-161)",
+    "HFC-227ea (R-227ea)",
+    "HFC-236cb (R-236cb)",
+    "HFC-236ea (R-236ea)",
+    "HFC-236fa (R-236fa)",
+    "HFC-245ca (R-245ca)",
+    "HFC-245fa (R-245fa)",
+    "HFC-365mfc",
+    "HFC-43-10mee (R-4310)",
+    "PFC-14 (Perfluoromethane)",
+    "PFC-116 (Perfluoroethane)",
+    "PFC-218 (Perfluoropropane)",
+    "PFC-318 (Perfluorocyclobutane)",
+    "PFC-3-1-10 (Perfluorobutane)",
+    "PFC-4-1-12 (Perfluoropentane)",
+    "PFC-5-1-14 (Perfluorohexane)",
+    "PFC-9-1-18 (Perfluorodecalin)",
+    "R-401A",
+    "R-401B",
+    "R-401C",
+    "R-402A",
+    "R-402B",
+    "R-403A",
+    "R-403B",
+    "R-404A",
+    "R-407A",
+    "R-407B",
+    "R-407C",
+    "R-407D",
+    "R-407E",
+    "R-407F",
+    "R-408A",
+    "R-410A",
+    "R-410B",
+    "R-411A",
+    "R-411B",
+    "R-412A",
+    "R-415A",
+    "R-415B",
+    "R-416A",
+    "R-417A",
+    "R-417B",
+    "R-417C",
+    "R-418A",
+    "R-419A",
+    "R-419B",
+    "R-420A",
+    "R-421A",
+    "R-421B",
+    "R-422A",
+    "R-422B",
+    "R-422C",
+    "R-422D",
+    "R-422E",
+    "R-423A",
+    "R-424A",
+    "R-425A",
+    "R-426A",
+    "R-427A",
+    "R-428A",
+    "R-429A",
+    "R-430A",
+    "R-431A",
+    "R-434A",
+    "R-435A",
+    "R-437A",
+    "R-438A",
+    "R-439A",
+    "R-439A",
+    "R-439A",
+    "R-444A",
+    "R-445A",
+    "R-500",
+    "R-503",
+    "R-504",
+    "R-507",
+    "R-507A",
+    "R-509",
+    "R-509A",
+    "R-512A",
+    "CFC-11",
+    "CFC-12",
+    "CFC-13",
+    "CFC-113",
+    "CFC-114",
+    "CFC-115",
+    "Halon-1301",
+    "Halon-1211",
+    "Halon-2402",
+    "Carbon tetrachloride",
+    "Methyl bromide",
+    "Methyl chloroform",
+    "HCFC-21",
+    "R-22 (HCFC-22)",
+    "HCFC-123",
+    "HCFC-124",
+    "HCFC-141b",
+    "HCFC-142b",
+    "HCFC-225ca",
+    "HCFC-225cb",
+    "HFE-125",
+    "HFE-134",
+    "HFE-143a",
+    "HCFE-235da2",
+    "HFE-245cb2",
+    "HFE-245fa2",
+    "HFE-254cb2",
+    "HFE-347mcc3",
+    "HFE-347mmy",
+    "HFE-347pcf2",
+    "HFE-356pcc3",
+    "HFE-356pcf3",
+    "HFE-374pc2",
+    "HFE-449sl (HFE-7100)",
+    "HFE-569sf2 (HFE-7200)",
+    "HFE-43-10pccc124 (H-Galden 1040x)",
+    "HFE-236ca12 (HG-10)",
+    "HFE-338pcc13 (HG-01)",
+    "PFPMIE (perfluoropolymethylisopropyl ether)",
+    "Dimethylether",
+    "Methylene chloride",
+    "Methyl chloride",
+    "Trichloromethane (Chloroform)",
+    "Dibromomethane",
+    "Bromodifluoromethane",
+    "Trifluoroiodomethane",
+    "1,1,1,3,3,3-hexafluoro-2-propanol",
+    "2,2,2-trifluoroethanol",
+    "2,2,3,3,3-pentafluoro-1-propanol",
+    "Trifluoromethyl sulphur pentafluoride",
+    "Ethane",
+    "Propane",
+    "Butane",
+    "Ethylene",
+    "Propylene",
+    "Toluene",
+    "Isoprene",
+    "Methanol",
+    "Acetaldehyde",
+    "Acetone",
+    "Unknown"
+  ]
+}]

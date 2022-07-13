@@ -18,7 +18,7 @@
             <li id="confirm">
               <strong>Scope 2 - Purchased Electricity</strong>
             </li>
-            <li id="confirm"><strong>Scope 3 - Transportation</strong></li>
+            <li id="confirm"><strong>Scope 3 -  Supply Chain</strong></li>
             <li id="confirm"><strong>Submit</strong></li>
           </ul>
           <div class="progress">
@@ -1239,7 +1239,7 @@
                       field.get('category')?.value ===
                         'Downstream Leased Assets'
                     ">
-                    <div class="form-group row">
+                    <div class="form-group row mb-2">
                       <label class="col-md-8">Does the leased asset contribute significantly to scope
                         3 emissions (based on screening) or are emissions from
                         leased assets otherwise relevant to the business
@@ -1253,7 +1253,7 @@
                         <label class="form-check-label" for="options1id2{{ i }}">No</label>
                       </section>
                     </div>
-                    <div class="form-group row" *ngIf="field.get('options1')?.value">
+                    <div class="form-group row mb-2" *ngIf="field.get('options1')?.value">
                       <label class="col-md-8">Is asset-specific (e.g.,site-specific) fuel and energy
                         data or scope 1 and scope 2 emissions data
                         available?</label>
@@ -1266,7 +1266,7 @@
                         <label class="form-check-label" for="options2id2{{ i }}">No</label>
                       </section>
                     </div>
-                    <div class="form-group row" *ngIf="field.get('options2')?.value == false">
+                    <div class="form-group row mb-2" *ngIf="field.get('options2')?.value == false">
                       <label class="col-md-8">Can the lessor provide scope 1 and scope 2 emissions
                         data, allocated to the relevant leased asset?</label>
                       <section id="unitbtn" class="form-group col-md-4">
@@ -1888,7 +1888,7 @@
                     </div>
                   </ng-container>
                   <ng-container *ngIf="field.get('category')?.value === 'Franchises'">
-                    <div class="form-group row">
+                    <div class="form-group row mb-2">
                       <label class="col-md-8">Is Franchisee Specific fuel and energy data or Scope 2
                         & Scope 2 emission data available?</label>
                       <section id="unitbtn" class="form-group col-md-4">
@@ -1900,7 +1900,7 @@
                         <label class="form-check-label" for="options1Fid2{{ i }}">No</label>
                       </section>
                     </div>
-                    <div class="form-group row" *ngIf="field.get('options1F')?.value == false">
+                    <div class="form-group row mb-2" *ngIf="field.get('options1F')?.value == false">
                       <label class="col-md-8">Can the Franchisee provide Scope 1 & Scope 2 emission
                         data allocated to the relivant Franchisor?</label>
                       <section id="unitbtn" class="form-group col-md-4">
@@ -2589,7 +2589,7 @@
                     </div>
                   </ng-container>
                 </ng-container>
-                <pre>{{ field.value | json }}</pre>
+                <!-- <pre>{{ field.value | json }}</pre> -->
                 <hr />
               </div>
             </div>

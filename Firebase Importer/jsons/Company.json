@@ -1,0 +1,25 @@
+[{
+  "_id": {
+    "$oid": "61cc5d23c803cf1f592be740"
+  },
+  "name": "Tata Consultancy Service",
+  "parentCompanyName": "Tata"
+},{
+  "_id": {
+    "$oid": "61cc5d60c803cf1f592be741"
+  },
+  "name": "Tata Steel",
+  "parentCompanyName": "Tata"
+},{
+  "_id": {
+    "$oid": "61ef8544552dc6e7bd0aad4e"
+  },
+  "name": "Tata",
+  "parentCompanyName": "Tata"
+},{
+  "_id": {
+    "$oid": "61fa1042b62f043d8c55a8c6"
+  },
+  "name": "SDW",
+  "parentCompanyName": "SDW"
+}]
