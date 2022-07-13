@@ -73,16 +73,6 @@ public class DataController extends BaseController {
 		this.scopeServices = scopeServices;
 	}
 
-//	@Autowired
-//	BusinessRepository BusinessRepository;
-//	@Autowired
-//	UsersRepository UsersRepository;
-//	@Autowired
-//	ScopeUserDataRepository ScopeUserDataRepository;
-//	@Autowired
-//	DropdownRepository DropdownRepository;
-//	@Autowired
-//	CompanyRepository CompanyRepository;
 	@Autowired
 	private JavaMailSender emailSender;
 	@Autowired
@@ -125,25 +115,12 @@ public class DataController extends BaseController {
 
 	@GetMapping("/firebase")
 	public Flux<Dropdown> getTest() {
-//		Flux<Users> udata = UsersRepositoryFirebase.findByIdAndCompanyId("61cc859e70d27116bf85f4b6",
-//				"61cc5d23c803cf1f592be740");
-//		List<Users> list = new ArrayList<>();
-//		udata.collectList().subscribe(list::addAll);
-//		List<Users> list = udata.collectList().block();
-//		udata.map(x -> x.getName()).subscribe(name -> System.out.print(name));
-//		return ScopeUserDataRepositoryFirebase.findBycompanyId("61cc5d23c803cf1f592be740");
-//		System.out.println(DropdownRepositoryFirebase.findAll().collectList().block());
 		return DropdownRepositoryFirebase.findAll();
-//		return EmissionFactorRepositoryFirebase.findAll();
 	}
 
 	@PostMapping("/firebase")
 	public Mono<Users> getTestPost(@RequestBody Users user) {
-//		System.out.println(user.getName());
-//		firestore.collection("scopeUserData").add(user);
 
-//		scopeServices.addScopeUserData(user);
-//		Users data = new Users(user);
 		Mono<Users> temp = UsersRepositoryFirebase.save(user);
 		return temp;
 	}
@@ -153,10 +130,8 @@ public class DataController extends BaseController {
 		try {
 			List<Business> businessData = new ArrayList<Business>();
 			if (companyId == null)
-//				BusinessRepository.findAll().forEach(businessData::add);
 				businessData = BusinessRepositoryFirebase.findAll().collectList().block();
 			else
-//				businessData.add(BusinessRepository.findByCompanyId(companyId));
 				businessData = BusinessRepositoryFirebase.findByCompanyId(companyId).collectList().block();
 
 			if (businessData.isEmpty()) {
@@ -173,7 +148,6 @@ public class DataController extends BaseController {
 	@PutMapping("/business/inventorydata/{companyId}")
 	public ResponseEntity<Business> updateInventory(@PathVariable("companyId") String companyId,
 			@RequestBody InventoryData reqData) {
-//		Business bData = BusinessRepository.findByCompanyId(companyId);
 		Business bData = BusinessRepositoryFirebase.findByCompanyId(companyId).blockFirst();
 
 		List<InventoryData> iData = bData.getInventoryData();
@@ -182,10 +156,8 @@ public class DataController extends BaseController {
 		}
 		iData.add(reqData);
 		bData.setInventoryData(iData);
-//		BusinessRepository.save(bData);
 		BusinessRepositoryFirebase.save(bData).block();
 		businessData.clear();
-//		BusinessRepository.findAll().forEach(businessData::add);
 		businessData = BusinessRepositoryFirebase.findAll().collectList().block();
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
@@ -193,7 +165,6 @@ public class DataController extends BaseController {
 	@PutMapping("/business/facilityinfo/{companyId}")
 	public ResponseEntity<Business> updateFacilityInfo(@PathVariable("companyId") String companyId,
 			@RequestBody FacilityInformation reqData) {
-//		Business bData = BusinessRepository.findByCompanyId(companyId);
 		Business bData = BusinessRepositoryFirebase.findByCompanyId(companyId).blockFirst();
 
 		List<FacilityInformation> fData = bData.getFacilityInformation();
@@ -202,10 +173,8 @@ public class DataController extends BaseController {
 		}
 		fData.add(reqData);
 		bData.setFacilityInformation(fData);
-//		BusinessRepository.save(bData);
 		BusinessRepositoryFirebase.save(bData).block();
 		businessData.clear();
-//		BusinessRepository.findAll().forEach(businessData::add);
 		businessData = BusinessRepositoryFirebase.findAll().collectList().block();
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
@@ -213,7 +182,6 @@ public class DataController extends BaseController {
 	@PutMapping("/business/customef/{companyId}")
 	public ResponseEntity<Business> updateCustomeEF(@PathVariable("companyId") String companyId,
 			@RequestBody CustomEmissionFactors reqData) {
-//		Business bData = BusinessRepository.findByCompanyId(companyId);
 		Business bData = BusinessRepositoryFirebase.findByCompanyId(companyId).blockFirst();
 
 		List<CustomEmissionFactors> cData = bData.getCustomEmissionFactors();
@@ -222,10 +190,8 @@ public class DataController extends BaseController {
 		}
 		cData.add(reqData);
 		bData.setCustomEmissionFactors(cData);
-//		BusinessRepository.save(bData);
 		BusinessRepositoryFirebase.save(bData).block();
 		businessData.clear();
-//		BusinessRepository.findAll().forEach(businessData::add);
 		businessData = BusinessRepositoryFirebase.findAll().collectList().block();
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
@@ -233,7 +199,6 @@ public class DataController extends BaseController {
 	@DeleteMapping("/business/inventorydata")
 	public ResponseEntity<Business> deleteInventory(@RequestParam(required = true) String companyId,
 			@RequestParam(required = true) String id) {
-//		Business bData = BusinessRepository.findByCompanyId(companyId);
 		Business bData = BusinessRepositoryFirebase.findByCompanyId(companyId).blockFirst();
 
 		List<InventoryData> iData = bData.getInventoryData();
@@ -241,10 +206,8 @@ public class DataController extends BaseController {
 		iData.removeIf(obj -> obj.getId().equals(id));
 
 		bData.setInventoryData(iData);
-//		BusinessRepository.save(bData);
 		BusinessRepositoryFirebase.save(bData).block();
 		businessData.clear();
-//		BusinessRepository.findAll().forEach(businessData::add);
 		businessData = BusinessRepositoryFirebase.findAll().collectList().block();
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
@@ -252,7 +215,6 @@ public class DataController extends BaseController {
 	@DeleteMapping("/business/facilityinfo")
 	public ResponseEntity<Business> deleteFacility(@RequestParam(required = true) String companyId,
 			@RequestParam(required = true) String id) {
-//		Business bData = BusinessRepository.findByCompanyId(companyId);
 		Business bData = BusinessRepositoryFirebase.findByCompanyId(companyId).blockFirst();
 
 		List<FacilityInformation> fData = bData.getFacilityInformation();
@@ -260,10 +222,8 @@ public class DataController extends BaseController {
 		fData.removeIf(obj -> obj.getId().equals(id));
 
 		bData.setFacilityInformation(fData);
-//		BusinessRepository.save(bData);
 		BusinessRepositoryFirebase.save(bData).block();
 		businessData.clear();
-//		BusinessRepository.findAll().forEach(businessData::add);
 		businessData = BusinessRepositoryFirebase.findAll().collectList().block();
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
@@ -271,7 +231,6 @@ public class DataController extends BaseController {
 	@DeleteMapping("/business/customef")
 	public ResponseEntity<Business> deleteCustomeEF(@RequestParam(required = true) String companyId,
 			@RequestParam(required = true) String id) {
-//		Business bData = BusinessRepository.findByCompanyId(companyId);
 		Business bData = BusinessRepositoryFirebase.findByCompanyId(companyId).blockFirst();
 
 		List<CustomEmissionFactors> cData = bData.getCustomEmissionFactors();
@@ -279,10 +238,8 @@ public class DataController extends BaseController {
 		cData.removeIf(obj -> obj.getId().equals(id));
 
 		bData.setCustomEmissionFactors(cData);
-//		BusinessRepository.save(bData);
 		BusinessRepositoryFirebase.save(bData).block();
 		businessData.clear();
-//		BusinessRepository.findAll().forEach(businessData::add);
 		businessData = BusinessRepositoryFirebase.findAll().collectList().block();
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
@@ -293,23 +250,12 @@ public class DataController extends BaseController {
 		try {
 			List<Users> userData = new ArrayList<Users>();
 			if (userId == null && companyId == null)
-//				UsersRepository.findAll().forEach(userData::add);
 				userData = UsersRepositoryFirebase.findAll().collectList().block();
 			else if (userId != null && companyId == null)
-//				userData.add(UsersRepository.findById(userId).get());
 				userData.add(UsersRepositoryFirebase.findById(userId).block());
 			else if (userId == null && companyId != null)
-//				UsersRepository.findBycompanyId(companyId).forEach(userData::add);
 				userData = UsersRepositoryFirebase.findBycompanyId(companyId).collectList().block();
 
-//			else {
-//				userData.add(UsersRepository.findByIdAndCompanyId(userId, companyId));
-//				for (Users var : UsersRepository.findById(userId)) {
-//					if ((var.getCompanyId()).equals(companyId)) {
-//						userData.add(var);
-//					}
-//				}
-//			}
 
 			if (userData.isEmpty()) {
 				return new ResponseEntity<>(HttpStatus.NO_CONTENT);
@@ -326,7 +272,6 @@ public class DataController extends BaseController {
 	public ResponseEntity<Object> validateLogin(@RequestParam(required = true) String emailId,
 			@RequestParam(required = true) String password) {
 		try {
-//			Users user = UsersRepository.findByEmailIdAndPassword(emailId, password);
 			Users user = UsersRepositoryFirebase.findByEmailIdAndPassword(emailId, password).block();
 
 			if (user == null) {
@@ -345,10 +290,8 @@ public class DataController extends BaseController {
 	@PostMapping("/user")
 	public ResponseEntity<Object> addUser(@RequestBody Users user) {
 		if (user.getCompanyId() != null && user.getEmailId() != null && user.getPassword() != null) {
-//			if (UsersRepository.existsByemailId(user.getEmailId()))
 			if (UsersRepositoryFirebase.existsByemailId(user.getEmailId()).block() != null)
 				return ResponseEntity.status(HttpStatus.CONFLICT).body("emailid");
-//			usersServices.addUser(user);
 			UsersRepositoryFirebase.save(user).block();
 			return new ResponseEntity<Object>(user, HttpStatus.CREATED);
 		}
@@ -357,7 +300,6 @@ public class DataController extends BaseController {
 
 	@PutMapping("/userupdate")
 	public ResponseEntity<Object> updateUser(@RequestBody Map<String, String> reqData) {
-//		List<Users> udata = UsersRepository.findByemailId(reqData.get("emailId"));
 		List<Users> udata = UsersRepositoryFirebase.findByemailId(reqData.get("emailId")).collectList().block();
 		if (udata.isEmpty()) {
 			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -365,7 +307,6 @@ public class DataController extends BaseController {
 			Users u = udata.get(0);
 			u.setName(reqData.get("name"));
 			u.setPhoneNumber(reqData.get("phno"));
-//			UsersRepository.save(u);
 			UsersRepositoryFirebase.save(u).block();
 			return new ResponseEntity<>(u, HttpStatus.OK);
 		}
@@ -373,9 +314,7 @@ public class DataController extends BaseController {
 
 	@GetMapping("/validateemail")
 	public ResponseEntity checkEmail(@RequestParam(required = true) String emailId) {
-//		boolean udata = UsersRepository.existsByemailId(emailId);
 		Mono udata = UsersRepositoryFirebase.existsByemailId(emailId);
-//		if (!udata) {
 		if (udata.block() == null) {
 			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
 		} else {
@@ -388,14 +327,12 @@ public class DataController extends BaseController {
 	@PutMapping("/resetpassword")
 	public ResponseEntity getresetpassword(@RequestParam(required = true) String emailId,
 			@RequestParam(required = true) String password) {
-//		List<Users> udata = UsersRepository.findByemailId(emailId);
 		List<Users> udata = UsersRepositoryFirebase.findByemailId(emailId).collectList().block();
 		if (udata.isEmpty()) {
 			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 		} else {
 			Users u = udata.get(0);
 			u.setPassword(password);
-//			UsersRepository.save(u);
 			UsersRepositoryFirebase.save(u).block();
 			return new ResponseEntity<>(u, HttpStatus.OK);
 		}
@@ -404,7 +341,6 @@ public class DataController extends BaseController {
 	@PutMapping("/changepassword")
 	public ResponseEntity getresetpassword(@RequestParam(required = true) String emailId,
 			@RequestBody Map<String, String> passData) {
-//		List<Users> udata = UsersRepository.findByemailId(emailId);
 		List<Users> udata = UsersRepositoryFirebase.findByemailId(emailId).collectList().block();
 		if (udata.isEmpty()) {
 			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -412,7 +348,6 @@ public class DataController extends BaseController {
 			Users u = udata.get(0);
 			if (u.getPassword().equals(passData.get("oldpassword"))) {
 				u.setPassword(passData.get("newpassword"));
-//				UsersRepository.save(u);
 				UsersRepositoryFirebase.save(u).block();
 				return ResponseEntity.status(HttpStatus.OK).body(Collections.singletonMap("status", "true"));
 			} else {
@@ -421,33 +356,17 @@ public class DataController extends BaseController {
 		}
 	}
 
-//	@PutMapping("/resetusername")
-//	public ResponseEntity resetusername(@RequestParam(required = true) String emailId,
-//			@RequestParam(required = true) String userName) {
-//		List<Users> udata = UsersRepository.findByemailId(emailId);
-//		if (udata.isEmpty()) {
-//			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-//		} else {
-//			Users u = udata.get(0);
-//			u.setUserName(userName);
-//			UsersRepository.save(u);
-//			return new ResponseEntity<>(HttpStatus.OK);
-//		}
-//	}
 
 	@PutMapping("/scopeuserdata")
 	public ResponseEntity setisApproved(@RequestParam(required = true) String Id,
 			@RequestBody Map<String, Object> reqData) {
-//		Optional<ScopeUserData> sdata = ScopeUserDataRepository.findById(Id);
 		ScopeUserData sdata = ScopeUserDataRepositoryFirebase.findById(Id).block();
 		if (sdata == null) {
 			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
 		} else {
-//			ScopeUserData s = sdata.get();
 			ScopeUserData s = sdata;
 			s.setStatus((String) reqData.get("status"));
 			s.setMessage((String) reqData.get("message"));
-//			ScopeUserDataRepository.save(s);
 			ScopeUserDataRepositoryFirebase.save(s).block();
 			return ResponseEntity.status(HttpStatus.OK).build();
 		}
@@ -458,19 +377,14 @@ public class DataController extends BaseController {
 	public ResponseEntity<List<ScopeUserData>> getAllScopeUserData(@RequestParam(required = false) String userId,
 			@RequestParam(required = false) String CompanyId) {
 		try {
-//			System.out.println(ScopeUserDataRepository.findAll());
 			List<ScopeUserData> sudData = new ArrayList<ScopeUserData>();
 			if (userId == null && CompanyId == null)
-//				ScopeUserDataRepository.findAll().forEach(sudData::add);
 				sudData = ScopeUserDataRepositoryFirebase.findAll().collectList().block();
 			else if (userId != null && CompanyId == null)
-//				ScopeUserDataRepository.findByuserId(userId).forEach(sudData::add);
 				sudData = ScopeUserDataRepositoryFirebase.findByuserId(userId).collectList().block();
 			else if (userId == null && CompanyId != null)
-//				ScopeUserDataRepository.findBycompanyId(CompanyId).forEach(sudData::add);
 				sudData = ScopeUserDataRepositoryFirebase.findBycompanyId(CompanyId).collectList().block();
 			else {
-//				for (ScopeUserData var : ScopeUserDataRepository.findByuserId(userId)) {
 				for (ScopeUserData var : ScopeUserDataRepositoryFirebase.findByuserId(userId).collectList().block()) {
 					if ((var.getCompanyId()).equals(CompanyId)) {
 						sudData.add(var);
@@ -509,7 +423,6 @@ public class DataController extends BaseController {
 		String facilityName = data.getFacilityName();
 
 		List<MobileCombustionUD> mobileData = data.getMobileCombustion();
-//		System.out.println(mobileData.toString());
 		flag = 1;
 		for (int i = 0; i < mobileData.size(); i++) {
 			if (mobileData.get(i).getActType() != null && !mobileData.get(i).getActType().equals("")) {
@@ -533,7 +446,6 @@ public class DataController extends BaseController {
 			mobileData.set(0, new MobileCombustionUD());
 
 		List<StationaryCombustionUD> stationaryData = data.getStationaryCombustion();
-//		System.out.println(stationaryData.toString());
 		flag = 1;
 		for (int i = 0; i < stationaryData.size(); i++) {
 			if (stationaryData.get(i).getFuel() != null && !stationaryData.get(i).getFuel().equals("")) {
@@ -557,7 +469,6 @@ public class DataController extends BaseController {
 			stationaryData.set(0, new StationaryCombustionUD());
 
 		List<TransportUD> transportData = data.getTransportation();
-//		System.out.println(transportData.toString());
 		flag = 1;
 		for (int i = 0; i < transportData.size(); i++) {
 			if (transportData.get(i).getCategory() != null && !transportData.get(i).getCategory().equals("")) {
@@ -753,7 +664,6 @@ public class DataController extends BaseController {
 			transportData.set(0, new TransportUD());
 
 		List<PurchasedElectricityUD> purchasedData = data.getPurchasedElectricity();
-//		System.out.println(purchasedData.toString());
 		flag = 1;
 		for (int i = 0; i < purchasedData.size(); i++) {
 			if (purchasedData.get(i).getCalcAppr() != null && !purchasedData.get(i).getCalcAppr().equals("")) {
@@ -777,7 +687,6 @@ public class DataController extends BaseController {
 			purchasedData.set(0, new PurchasedElectricityUD());
 
 		List<RefrigerantsUD> refrigerantData = data.getRefrigerants();
-//		System.out.println(refrigerantData.toString());
 		flag = 1;
 		for (int i = 0; i < refrigerantData.size(); i++) {
 			if (refrigerantData.get(i).getRefUsed() != null && !refrigerantData.get(i).getRefUsed().equals("")) {
@@ -807,7 +716,6 @@ public class DataController extends BaseController {
 				data.getTimestamp(), data.getNameOfCreator(), data.getYear(), data.getDataset(), facilityName,
 				stationaryData, mobileData, refrigerantData, purchasedData, transportData, data.getStatus(),
 				data.getMessage());
-//		scopeServices.addScopeUserData(sudobj);
 		ScopeUserDataRepositoryFirebase.save(sudobj).block();
 
 		return ResponseEntity.status(HttpStatus.CREATED).build();
@@ -823,7 +731,6 @@ public class DataController extends BaseController {
 		String facilityName = data.getFacilityName();
 
 		List<MobileCombustionUD> mobileData = data.getMobileCombustion();
-//		System.out.println(mobileData.toString());
 		flag = 1;
 		for (int i = 0; i < mobileData.size(); i++) {
 			if (mobileData.get(i).getActType() != null && !mobileData.get(i).getActType().equals("")) {
@@ -847,7 +754,6 @@ public class DataController extends BaseController {
 			mobileData.set(0, new MobileCombustionUD());
 
 		List<StationaryCombustionUD> stationaryData = data.getStationaryCombustion();
-//		System.out.println(stationaryData.toString());
 		flag = 1;
 		for (int i = 0; i < stationaryData.size(); i++) {
 			if (stationaryData.get(i).getFuel() != null && !stationaryData.get(i).getFuel().equals("")) {
@@ -871,7 +777,6 @@ public class DataController extends BaseController {
 			stationaryData.set(0, new StationaryCombustionUD());
 
 		List<TransportUD> transportData = data.getTransportation();
-//		System.out.println(transportData.toString());
 		flag = 1;
 		for (int i = 0; i < transportData.size(); i++) {
 			if (transportData.get(i).getCategory() != null && !transportData.get(i).getCategory().equals("")) {
@@ -1067,7 +972,6 @@ public class DataController extends BaseController {
 			transportData.set(0, new TransportUD());
 
 		List<PurchasedElectricityUD> purchasedData = data.getPurchasedElectricity();
-//		System.out.println(purchasedData.toString());
 		flag = 1;
 		for (int i = 0; i < purchasedData.size(); i++) {
 			if (purchasedData.get(i).getCalcAppr() != null && !purchasedData.get(i).getCalcAppr().equals("")) {
@@ -1091,7 +995,6 @@ public class DataController extends BaseController {
 			purchasedData.set(0, new PurchasedElectricityUD());
 
 		List<RefrigerantsUD> refrigerantData = data.getRefrigerants();
-//		System.out.println(refrigerantData.toString());
 		flag = 1;
 		for (int i = 0; i < refrigerantData.size(); i++) {
 			if (refrigerantData.get(i).getRefUsed() != null && !refrigerantData.get(i).getRefUsed().equals("")) {
@@ -1122,12 +1025,10 @@ public class DataController extends BaseController {
 				stationaryData, mobileData, refrigerantData, purchasedData, transportData, data.getStatus(),
 				data.getMessage());
 
-//		if (ScopeUserDataRepository.findById(Id).isEmpty()) {
 		if (ScopeUserDataRepositoryFirebase.existsById(Id).block() == false) {
 			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
 		} else {
 			sudobj.setId(Id);
-//			ScopeUserDataRepository.save(sudobj);
 			ScopeUserDataRepositoryFirebase.save(sudobj).block();
 			return ResponseEntity.status(HttpStatus.OK).build();
 		}
@@ -1139,7 +1040,6 @@ public class DataController extends BaseController {
 		try {
 			List<Dropdown> dropdownData = new ArrayList<Dropdown>();
 
-//			DropdownRepository.findAll().forEach(dropdownData::add);
 			dropdownData = DropdownRepositoryFirebase.findAll().collectList().block();
 
 			List<String> refCommonName = new ArrayList<String>();
@@ -1164,7 +1064,6 @@ public class DataController extends BaseController {
 		try {
 			List<Company> companyData = new ArrayList<Company>();
 
-//			CompanyRepository.findAll().forEach(companyData::add);
 			companyData = CompanyRepositoryFirebase.findAll().collectList().block();
 
 			if (companyData.isEmpty()) {
@@ -1184,11 +1083,9 @@ public class DataController extends BaseController {
 			if (companyData.getName() == null) {
 				return new ResponseEntity<>(HttpStatus.NO_CONTENT);
 			}
-//			Company newCompanyData = CompanyRepository.insert(companyData);
 			Company newCompanyData = CompanyRepositoryFirebase.save(companyData).block();
 			Business bobj = new Business();
 			bobj.setCompanyId(newCompanyData.getId());
-//			BusinessRepository.save(bobj);
 			BusinessRepositoryFirebase.save(bobj).block();
 			return new ResponseEntity<Company>(newCompanyData, HttpStatus.OK);
 		} catch (Exception e) {
@@ -1239,18 +1136,12 @@ public class DataController extends BaseController {
 			data.setStatus((String) map.get("status"));
 			data.setMessage((String) map.get("message"));
 
-//			for (Row row : sheet) {
-//				String key = df.formatCellValue(row.getCell(0));
-//				String value = df.formatCellValue(row.getCell(1));
-//				System.out.println(key + " " + value);
-//			}
 
 			data.setYear(df.formatCellValue(sheet.getRow(0).getCell(1)));
 			data.setDataset(df.formatCellValue(sheet.getRow(1).getCell(1)));
 			data.setFacilityName(df.formatCellValue(sheet.getRow(2).getCell(1)));
 
 			ArrayList<StationaryCombustionUD> scData = new ArrayList<StationaryCombustionUD>();
-//			scData.setFacilityId(df.formatCellValue(sheet.getRow(3).getCell(1)));
 			if (df.formatCellValue(sheet.getRow(4).getCell(1)).equals("true"))
 				scData.get(0).setCustomEF(true);
 			else
@@ -1260,10 +1151,8 @@ public class DataController extends BaseController {
 			scData.get(0).setUnits(df.formatCellValue(sheet.getRow(7).getCell(1)));
 			data.setStationaryCombustion(scData);
 
-//			System.out.println(scData);
 
 			ArrayList<MobileCombustionUD> mcData = new ArrayList<MobileCombustionUD>();
-//			mcData.setFacilityId(df.formatCellValue(sheet.getRow(9).getCell(1)));
 			mcData.get(0).setActType(df.formatCellValue(sheet.getRow(9).getCell(1)));
 			mcData.get(0).setFuelSource(df.formatCellValue(sheet.getRow(10).getCell(1)));
 			mcData.get(0).setVehicleType(df.formatCellValue(sheet.getRow(11).getCell(1)));
@@ -1272,10 +1161,8 @@ public class DataController extends BaseController {
 			mcData.get(0).setDescription(df.formatCellValue(sheet.getRow(14).getCell(1)));
 			data.setMobileCombustion(mcData);
 
-//			System.out.println(mcData);
 
 			ArrayList<RefrigerantsUD> rData = new ArrayList<RefrigerantsUD>();
-//			rData.setFacilityId(df.formatCellValue(sheet.getRow(17).getCell(1)));
 			rData.get(0).setTypeACandRefEquip(df.formatCellValue(sheet.getRow(16).getCell(1)));
 			rData.get(0).setRefUsed(df.formatCellValue(sheet.getRow(17).getCell(1)));
 			rData.get(0).setRefInvtryBgnYear(df.formatCellValue(sheet.getRow(18).getCell(1)));
@@ -1293,10 +1180,8 @@ public class DataController extends BaseController {
 			rData.get(0).setFullCharge(df.formatCellValue(sheet.getRow(30).getCell(1)));
 			data.setRefrigerants(rData);
 
-//			System.out.println(rData);
 
 			ArrayList<PurchasedElectricityUD> pData = new ArrayList<PurchasedElectricityUD>();
-//			pData.setFacilityId(df.formatCellValue(sheet.getRow(34).getCell(1)));
 			pData.get(0).setCalcAppr(df.formatCellValue(sheet.getRow(32).getCell(1)));
 			pData.get(0).setTypeEF(df.formatCellValue(sheet.getRow(33).getCell(1)));
 			pData.get(0).setCustomEF(df.formatCellValue(sheet.getRow(34).getCell(1)));
@@ -1304,7 +1189,6 @@ public class DataController extends BaseController {
 			pData.get(0).setUnits(df.formatCellValue(sheet.getRow(36).getCell(1)));
 			data.setPurchasedElectricity(pData);
 
-//			System.out.println(pData);
 
 			ArrayList<TransportUD> tData = new ArrayList<TransportUD>();
 			tData.get(0).setCategory(df.formatCellValue(sheet.getRow(38).getCell(1)));
@@ -1317,12 +1201,9 @@ public class DataController extends BaseController {
 			tData.get(0).setDescription(df.formatCellValue(sheet.getRow(45).getCell(1)));
 			data.setTransportation(tData);
 
-//			System.out.println(tData);
 
 			addScopedata(data);
-//			Files.copy(file.getInputStream(), root.resolve(file.getOriginalFilename()));
 
-//			System.out.println(file.getOriginalFilename());
 			return ResponseEntity.status(HttpStatus.OK).build();
 		} catch (Exception e) {
 			System.out.println(e);

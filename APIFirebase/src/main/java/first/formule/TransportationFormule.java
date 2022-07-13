@@ -122,7 +122,6 @@ public class TransportationFormule {
 				searchResult = tableData.get(i);
 			}
 		}
-//		System.out.println(searchResult);
 		co2e = (amtRyc * Double.parseDouble(searchResult.get(1)) + amtLfl * Double.parseDouble(searchResult.get(2))
 				+ amtComb * Double.parseDouble(searchResult.get(3)) + amtComp * Double.parseDouble(searchResult.get(4))
 				+ amtADd * Double.parseDouble(searchResult.get(5)) + amtADw * Double.parseDouble(searchResult.get(6)))

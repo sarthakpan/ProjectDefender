@@ -20,10 +20,7 @@ import first.model.EmissionFactor.TransportEF;
 public class BaseController {
 	static List<EmissionFactor> efData;
 	static List<Business> businessData;
-//	static List<Dropdown> dropdownData;
 	static List<Conversions> conversionsData;
-//	static List<Users> userData;
-//	static List<ScopeUserData> sudData;
 
 	public Business getBusinessByCompany(String companyId) {
 		for (Business each : businessData) {
