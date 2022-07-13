@@ -169,7 +169,7 @@
                         Amount of fuel is required.
                       </span>
                       <input type="number" min="0" formControlName="amtFuel" [required]="
-                          field.get('fuel')?.value == null ? false : true
+                          field.get('fuel')?.value == null || field.get('fuel')?.value == '0' ? false : true
                         " />
                     </div>
                     <div class="form-group col-md-2">
@@ -181,7 +181,7 @@
                         Units is required.
                       </span>
                       <select formControlName="units" [required]="
-                          field.get('fuel')?.value == null ? false : true
+                          field.get('fuel')?.value == null || field.get('fuel')?.value == '' ? false : true
                         ">
                         <option *ngFor="let item of dropdowns?.energyUnits" [value]="item">
                           {{ item }}
@@ -193,6 +193,7 @@
                 <hr />
               </div>
             </div>
+            <!-- <pre>{{ ScopeForm.get("stationaryCombustion")?.value | json }}</pre> -->
             <!-- <pre>{{ ScopeForm.get("stationaryCombustion")?.status }}</pre> -->
             <input type="button" name="next" class="next action-button icon" value="Next &#xf101;" [disabled]="
                 ScopeForm.get('stationaryCombustion')?.status === 'INVALID'

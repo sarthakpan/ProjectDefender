@@ -17,6 +17,7 @@ import first.repository.EmissionFactorRepositoryFirebase;
 
 @RestController
 public class BackendController extends BaseController {
+
 	@Autowired
 	EmissionFactorRepositoryFirebase EmissionFactorRepositoryFirebase;
 	@Autowired
@@ -31,7 +32,7 @@ public class BackendController extends BaseController {
 		System.out.println("\n\n\nInitializer:\n\n\n\n");
 
 		efData = new ArrayList<EmissionFactor>();
-		efData = EmissionFactorRepositoryFirebase.findAll().collectList().block();
+		efData = EmissionFactorRepositoryFirebase.findByVersion("1.0").collectList().block();
 
 		conversionsData = new ArrayList<Conversions>();
 		conversionsData = ConversionsRepositoryFirebase.findAll().collectList().block();
@@ -39,6 +40,13 @@ public class BackendController extends BaseController {
 		businessData = new ArrayList<Business>();
 		businessData = BusinessRepositoryFirebase.findAll().collectList().block();
 
+		// Auto create documents for business collection of new company
+
 		return null;
 	}
+
+
+
+
+
 }

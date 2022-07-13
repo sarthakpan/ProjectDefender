@@ -9,7 +9,7 @@ import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.google.cloud.firestore.annotation.DocumentId;
 import com.google.cloud.firestore.annotation.PropertyName;
 
-@Document(collectionName = "emissionFactors")
+@Document(collectionName = "emissionFactor")
 public class EmissionFactor {
 
 	@JsonSerialize(using = ToStringSerializer.class)

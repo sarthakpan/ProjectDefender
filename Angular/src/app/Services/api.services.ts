@@ -44,8 +44,6 @@ export class APIService {
     }
 
     getBusiness(companyId: String): Observable<any> {
-        console.log(API_URL + 'business?companyId=' + companyId);
-        
         return this.http.get(API_URL + 'business?companyId=' + companyId);
     }
 

@@ -9,7 +9,7 @@ import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.google.cloud.firestore.annotation.DocumentId;
 import com.google.cloud.firestore.annotation.PropertyName;
 
-@Document(collectionName = "dropdowns")
+@Document(collectionName = "dropdown")
 public class Dropdown {
 	@JsonSerialize(using = ToStringSerializer.class)
 
